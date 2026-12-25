@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Surface &amp; Light Lab — 界面光影与层级实验室</title>
+    <meta
+      name="description"
+      content="An interactive design-engineering essay on light, shadow, elevation, dark surfaces, coloured shadows and glass refraction — with 8 live labs and an export workbench."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://surface-light-lab.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://surface-light-lab.vercel.app/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://surface-light-lab.vercel.app/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://surface-light-lab.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Surface &amp; Light Lab — 界面光影与层级实验室" />
+    <meta
+      property="og:description"
+      content="Eight tactile labs on light, shadow, elevation and glass — plus an export suite for CSS, Tailwind v4, design tokens, SVG filters and share links."
+    />
+    <meta name="theme-color" content="#fafaf9" />
+    <script>
+      // Boot script: apply the saved / preferred theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = null;
+          var q = window.location.search;
+          if (q && q.length > 1) {
+            var m = /(?:^|[?&])t=([^&]*)/.exec(q);
+            if (m) t = m[1] === 'd' ? 'dark' : m[1] === 'l' ? 'light' : null;
+          }
+          if (!t) {
+            var s = window.localStorage.getItem('sl-theme');
+            t = s === 'light' || s === 'dark' ? s : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', t === 'dark' ? '#111216' : '#fafaf9');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
