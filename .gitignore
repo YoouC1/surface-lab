@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+
+# test / coverage
+coverage/
+.vitest/
+test-results/
+playwright-report/
+
+# vercel
+.vercel/
+
+# logs & env
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
