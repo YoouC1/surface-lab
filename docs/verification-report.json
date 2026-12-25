@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-12-25T13:22:06.931Z",
+  "total": 27,
+  "failed": 0,
+  "results": [
+    {
+      "name": "render / [light/desktop]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"en\",\"dataTheme\":\"light\",\"title\":\"Surface & Light Lab — 界面光影与层级实验室\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render / [light/mobile]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"en\",\"dataTheme\":\"light\",\"title\":\"Surface & Light Lab — 界面光影与层级实验室\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render / [dark/desktop]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"en\",\"dataTheme\":\"dark\",\"title\":\"Surface & Light Lab — 界面光影与层级实验室\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render / [dark/mobile]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"en\",\"dataTheme\":\"dark\",\"title\":\"Surface & Light Lab — 界面光影与层级实验室\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh [light/desktop]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"light\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh [light/mobile]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"light\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh [dark/desktop]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"dark\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh [dark/mobile]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"dark\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh/ [light/desktop]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"light\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh/ [light/mobile]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"light\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh/ [dark/desktop]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"dark\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "render /zh/ [dark/mobile]",
+      "ok": true,
+      "detail": "{\"status\":200,\"htmlLang\":\"zh-CN\",\"dataTheme\":\"dark\",\"title\":\"界面光影与层级实验室 · Surface & Light Lab\",\"labCount\":8,\"overflow\":0,\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "theme toggle flips data-theme and persists",
+      "ok": true,
+      "detail": "light → dark (stored dark)"
+    },
+    {
+      "name": "language switch updates URL + lang and preserves lab state",
+      "ok": true,
+      "detail": "{\"urlAfter\":\"/zh/\",\"langAfter\":\"zh-CN\",\"angleBefore\":\"210°\",\"angleAfter\":\"210°\",\"levelBefore\":\"L4\",\"levelAfter\":\"L4\"}"
+    },
+    {
+      "name": "export \"复制 CSS\" copies non-empty text",
+      "ok": true,
+      "detail": "3645 chars"
+    },
+    {
+      "name": "export \"复制 Tailwind v4\" copies non-empty text",
+      "ok": true,
+      "detail": "3069 chars"
+    },
+    {
+      "name": "export \"复制 JSON\" copies non-empty text",
+      "ok": true,
+      "detail": "11253 chars"
+    },
+    {
+      "name": "export \"复制 SVG 滤镜\" copies non-empty text",
+      "ok": true,
+      "detail": "2310 chars"
+    },
+    {
+      "name": "export \"复制分享链接\" copies non-empty text",
+      "ok": true,
+      "detail": "268 chars"
+    },
+    {
+      "name": "copied export contains valid-looking output",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "PNG specimen downloads a non-empty image",
+      "ok": true,
+      "detail": "142261 bytes (surface-light-lab-specimen.png)"
+    },
+    {
+      "name": "tokens JSON download parses as valid DTCG JSON",
+      "ok": true,
+      "detail": "11265 bytes"
+    },
+    {
+      "name": "share URL restores state after reload (zh)",
+      "ok": true,
+      "detail": "{\"shareUrl\":\"http://127.0.0.1:4173/zh/?v=1&t=l&an=210&he=0.5&so=0.5&in=0.75&ct=1&am=1&el=3&is=-1&lv=4&co=card&pr=apple&sp=0.035&ri=0.5&hr=0.5&sh=1&hu=250\",\"restoredAngle\":\"210°\",\"restoredLevel\":\"L4\"}"
+    },
+    {
+      "name": "share URL restores state on / as well",
+      "ok": true,
+      "detail": "210°"
+    },
+    {
+      "name": "no console/page errors during functional flow",
+      "ok": true,
+      "detail": "{\"console\":[],\"pageErrors\":[],\"failedRequests\":[],\"badResponses\":[]}"
+    },
+    {
+      "name": "360px has no horizontal overflow and drawer opens/closes",
+      "ok": true,
+      "detail": "{\"mOverflow\":0,\"drawerVisible\":true,\"drawerClosed\":true,\"console\":[]}"
+    },
+    {
+      "name": "vercel.json is valid and keeps SPA rewrites for /, /zh, /zh/",
+      "ok": true,
+      "detail": "/, /zh, /zh/, /((?!assets/|.*\\.[a-zA-Z0-9]+$).*)"
+    }
+  ]
+}
