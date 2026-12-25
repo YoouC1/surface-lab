@@ -8,6 +8,7 @@ import {
   type ShadowLayer,
 } from './shadow';
 import type { AppState } from './state';
+import { buildLensMapDataUrl, CANONICAL_LENS_MAP } from './lens';
 
 const SURFACES_LIGHT = {
   page: 'oklch(0.985 0.002 90)',
@@ -234,29 +235,46 @@ export function generateTokensJson(state: AppState): string {
   return JSON.stringify(generateTokens(state), null, 2);
 }
 
-/** Single shared filter id used by Lab 7 and the stage. */
+/** Filter id used by the exported liquid-glass snippet (stable across versions). */
 export const LIQUID_FILTER_ID = 'sl-liquid-refraction';
 
 export function generateSvgFilter(state: AppState): string {
   const rf = Math.round(state.l7.refraction);
   const blur = state.l7.blur;
   const grain = round(state.l7.grain, 2);
+  const mapUrl = buildLensMapDataUrl(CANONICAL_LENS_MAP.width, CANONICAL_LENS_MAP.height, state.l7.edge);
   const lines: string[] = [];
-  lines.push('<!-- Surface & Light Lab — liquid glass refraction filter -->');
-  lines.push('<!-- Drop this inline in your document. Chromium supports SVG filters in backdrop-filter;');
-  lines.push('     Safari & Firefox fall back to the frosted blur + specular border below. -->');
-  lines.push(`<svg width="0" height="0" style="position:absolute" aria-hidden="true">`);
-  lines.push(`  <filter id="${LIQUID_FILTER_ID}" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">`);
-  lines.push(`    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="11" result="noise" />`);
-  lines.push(`    <feGaussianBlur in="noise" stdDeviation="1.2" result="smooth" />`);
-  lines.push(`    <feDisplacementMap in="SourceGraphic" in2="smooth" scale="${rf}" xChannelSelector="R" yChannelSelector="G" result="refracted" />`);
-  lines.push(`    <feGaussianBlur in="refracted" stdDeviation="${round(blur / 4, 2)}" />`);
-  lines.push(`  </filter>`);
-  lines.push(`  <filter id="sl-glass-grain" x="0" y="0" width="100%" height="100%">`);
-  lines.push(`    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="grain" />`);
-  lines.push(`    <feColorMatrix in="grain" type="saturate" values="0" />`);
-  lines.push(`  </filter>`);
-  lines.push(`</svg>`);
+  lines.push('<!-- Surface & Light Lab — liquid-glass lens filter (same recipe as Lab 7) -->');
+  lines.push(`<!-- Embedded SDF displacement map: ${CANONICAL_LENS_MAP.width}x${CANONICAL_LENS_MAP.height} PNG (R = x displacement, G = y displacement, B = bevel height).`);
+  lines.push('     The map is stretched to the panel by preserveAspectRatio="none"; regenerate larger for big panels.');
+  lines.push('     Chromium renders SVG filters in backdrop-filter; Safari & Firefox fall back to the frosted blur below. -->');
+  lines.push('<svg width="0" height="0" style="position:absolute" aria-hidden="true">');
+  lines.push(`  <filter id="${LIQUID_FILTER_ID}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`);
+  lines.push(`    <feImage href="${mapUrl}" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />`);
+  lines.push('    <!-- chromatic dispersion: three refraction passes at slightly different strengths -->');
+  lines.push(`    <feDisplacementMap in="SourceGraphic" in2="map" scale="${round(rf * 1.08, 2)}" xChannelSelector="R" yChannelSelector="G" result="dispR" />`);
+  lines.push(`    <feDisplacementMap in="SourceGraphic" in2="map" scale="${rf}" xChannelSelector="R" yChannelSelector="G" result="dispG" />`);
+  lines.push(`    <feDisplacementMap in="SourceGraphic" in2="map" scale="${round(rf * 0.92, 2)}" xChannelSelector="R" yChannelSelector="G" result="dispB" />`);
+  lines.push('    <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chR" />');
+  lines.push('    <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chG" />');
+  lines.push('    <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chB" />');
+  lines.push('    <feBlend in="chR" in2="chG" mode="screen" result="rg" />');
+  lines.push('    <feBlend in="rg" in2="chB" mode="screen" result="disp" />');
+  lines.push(`    <feGaussianBlur in="disp" stdDeviation="${round(Math.max(0, blur / 4), 2)}" result="refracted" />`);
+  lines.push('    <!-- specular rim lit from the bevel height in the map’s blue channel -->');
+  lines.push('    <feColorMatrix in="map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="heightA" />');
+  lines.push('    <feGaussianBlur in="heightA" stdDeviation="1.2" result="heightS" />');
+  lines.push(`    <feSpecularLighting in="heightS" surfaceScale="${round(2 + state.l7.edge * 5, 2)}" specularConstant="${round(0.35 + state.l7.specular * 0.75, 2)}" specularExponent="26" lighting-color="#ffffff" result="spec">`);
+  lines.push('      <feDistantLight azimuth="225" elevation="42" />');
+  lines.push('    </feSpecularLighting>');
+  lines.push('    <feComposite in="refracted" in2="spec" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" />');
+  lines.push('  </filter>');
+  lines.push('  <!-- grain only: turbulence is used for the film-grain overlay, never for the lens map -->');
+  lines.push('  <filter id="sl-glass-grain" x="0" y="0" width="100%" height="100%">');
+  lines.push('    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="grain" />');
+  lines.push('    <feColorMatrix in="grain" type="saturate" values="0" />');
+  lines.push('  </filter>');
+  lines.push('</svg>');
   lines.push('');
   lines.push('.glass--liquid {');
   lines.push(`  --glass-blur: ${Math.round(blur)}px;`);
@@ -264,9 +282,9 @@ export function generateSvgFilter(state: AppState): string {
   lines.push(`  -webkit-backdrop-filter: blur(${Math.round(blur)}px) saturate(${round(state.l6.saturate, 2)});`);
   lines.push(`  backdrop-filter: url(#${LIQUID_FILTER_ID}) blur(${Math.round(blur / 3)}px) saturate(${round(state.l6.saturate, 2)});`);
   lines.push('  border-radius: 22px;');
-  lines.push('  background: linear-gradient(135deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.08));');
-  lines.push(`  border: 1px solid rgb(255 255 255 / ${round(0.18 + state.l7.specular * 0.4, 2)});`);
-  lines.push(`  box-shadow: inset 0 1px 0 rgb(255 255 255 / ${round(state.l7.specular * 0.7, 2)}), inset 0 -1px 0 rgb(255 255 255 / 0.08);`);
+  lines.push('  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));');
+  lines.push(`  border: 1px solid rgb(255 255 255 / ${round(0.16 + state.l7.specular * 0.5, 2)});`);
+  lines.push(`  box-shadow: inset 0 1px 0 rgb(255 255 255 / ${round(state.l7.specular * 0.75, 2)}), inset 0 -1px 0 rgb(255 255 255 / 0.08);`);
   lines.push('}');
   lines.push('');
   lines.push('/* Fallback for Safari / Firefox (no SVG backdrop filters) */');
@@ -277,14 +295,14 @@ export function generateSvgFilter(state: AppState): string {
   lines.push('  }');
   lines.push('}');
   lines.push('');
-  lines.push('/* Add grain with a tiny pseudo-element using the grain filter as background */');
+  lines.push('/* Film grain as a tiny pseudo-element (turbulence used only here) */');
   lines.push('.glass--liquid::after {');
   lines.push('  content: "";');
   lines.push('  position: absolute;');
   lines.push('  inset: 0;');
   lines.push('  border-radius: inherit;');
   lines.push('  pointer-events: none;');
-  lines.push(`  opacity: var(--glass-grain);`);
+  lines.push('  opacity: var(--glass-grain);');
   lines.push('  background-image: url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'96\' height=\'96\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'2\'/%3E%3CfeColorMatrix type=\'saturate\' values=\'0\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E");');
   lines.push('}');
   return lines.join('\n');

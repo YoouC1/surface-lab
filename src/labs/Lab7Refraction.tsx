@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
-import { LabFrame, LabSection, Slider, Switch } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, Slider, Switch } from '../components/ui';
+import { buildLensMapDataUrl } from '../core/lens';
+import { REDUCED_TRANSPARENCY_QUERY, useMediaQuery } from '../lib/useMediaQuery';
 import { AnnoLabel } from '../components/annotations';
 
 const GRAIN_URI =
@@ -27,68 +29,6 @@ function detectSvgBackdrop(): boolean {
   } catch {
     return false;
   }
-}
-
-/** Signed distance to a rounded rectangle centred on the origin. */
-function roundedRectSdf(px: number, py: number, hw: number, hh: number, radius: number): number {
-  const qx = Math.abs(px) - (hw - radius);
-  const qy = Math.abs(py) - (hh - radius);
-  const ox = Math.max(qx, 0);
-  const oy = Math.max(qy, 0);
-  return Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - radius;
-}
-
-/**
- * Build the lens displacement map for the panel: a rounded-rect SDF with a
- * convex bevel profile. R encodes x displacement, G encodes y displacement
- * (neutral 0.5), B encodes bevel height for the specular rim.
- */
-export function buildLensMap(width: number, height: number, edge: number): string {
-  const W = 200;
-  const H = Math.max(72, Math.round((W * Math.max(1, height)) / Math.max(1, width)));
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return '';
-  const img = ctx.createImageData(W, H);
-  const data = img.data;
-  const hw = W / 2;
-  const hh = H / 2;
-  const radius = Math.min(hw, hh) * (0.18 + 0.22 * edge);
-  const bevel = Math.max(6, Math.min(hw, hh) * (0.12 + 0.22 * edge));
-  const sdf = (x: number, y: number) => roundedRectSdf(x - hw, y - hh, hw, hh, radius);
-  const eps = 0.75;
-
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const px = x + 0.5;
-      const py = y + 0.5;
-      const d = sdf(px, py);
-      const gx = sdf(px + eps, py) - sdf(px - eps, py);
-      const gy = sdf(px, py + eps) - sdf(px, py - eps);
-      const gl = Math.hypot(gx, gy) || 1;
-      const nx = gx / gl;
-      const ny = gy / gl;
-      let h = 0;
-      if (d < 0 && -d < bevel) {
-        const t = Math.min(1, -d / bevel); // 0 at the outer rim → 1 at the inner bevel edge
-        h = Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t)));
-      }
-      // Convex lens: rays bend inward, so sample from closer to the centre.
-      const mag = h * 0.62 * (h > 0 ? 1 : 0);
-      const r = Math.min(1, Math.max(0, 0.5 - nx * mag * 0.5));
-      const g = Math.min(1, Math.max(0, 0.5 - ny * mag * 0.5));
-      const b = Math.min(1, h);
-      const i = (y * W + x) * 4;
-      data[i] = Math.round(r * 255);
-      data[i + 1] = Math.round(g * 255);
-      data[i + 2] = Math.round(b * 255);
-      data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  return canvas.toDataURL('image/png');
 }
 
 const SCENE_LINES = [
@@ -148,12 +88,18 @@ function GlassPanel({
   showMap,
   mapUrl,
   panelRef,
+  before,
+  reduced,
+  status,
 }: {
   variant: 'frosted' | 'liquid';
   supported: boolean;
   showMap: boolean;
   mapUrl: string;
   panelRef: (el: HTMLDivElement | null) => void;
+  before: boolean;
+  reduced: boolean;
+  status?: string;
 }) {
   const { t } = useT();
   const c = t.labs.l7;
@@ -161,7 +107,7 @@ function GlassPanel({
   const saturate = useAppState((st) => st.l6.saturate);
 
   const isLiquid = variant === 'liquid';
-  const useRefraction = isLiquid && supported;
+  const useRefraction = isLiquid && supported && !before && !reduced;
 
   const blurPx = useRefraction ? Math.round(s.blur / 3) : Math.round(s.blur);
   const filter = useRefraction
@@ -173,11 +119,11 @@ function GlassPanel({
 
   const style: CSSProperties = {
     borderRadius: 20,
-    background: isLiquid
-      ? 'linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04))'
+    background: reduced
+      ? 'var(--sl-specimen)'
       : 'linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04))',
-    backdropFilter: filter,
-    WebkitBackdropFilter: supported ? filter : `blur(${blurPx}px) saturate(${saturate.toFixed(2)})`,
+    backdropFilter: reduced ? undefined : filter,
+    WebkitBackdropFilter: reduced ? undefined : supported ? filter : `blur(${blurPx}px) saturate(${saturate.toFixed(2)})`,
     border: `${1 + edge * 1.5}px solid rgb(255 255 255 / ${(0.16 + spec * 0.5).toFixed(2)})`,
     boxShadow: [
       `inset 0 1px 0 rgb(255 255 255 / ${(spec * 0.75).toFixed(2)})`,
@@ -218,7 +164,7 @@ function GlassPanel({
       {/* captions sit below the plate in normal flow */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-          {isLiquid ? (useRefraction ? c.liquid : `${c.liquid} · fallback`) : c.frosted}
+          {isLiquid ? (useRefraction ? c.liquid : before ? `${c.liquid} · ${t.ui.contrastBefore}` : `${c.liquid} · fallback`) : c.frosted}
         </span>
         {isLiquid && useRefraction ? (
           <AnnoLabel>
@@ -226,6 +172,11 @@ function GlassPanel({
           </AnnoLabel>
         ) : null}
       </div>
+      {status ? (
+        <span className="anno anno-box anno-wrap" role="status" data-anno>
+          {status}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -236,6 +187,8 @@ export function Lab7Refraction() {
   const s = useAppState((st) => st.l7);
   const [supported] = useState(detectSvgBackdrop);
   const [showMap, setShowMap] = useState(false);
+  const [before, setBefore] = useState(false);
+  const reduced = useMediaQuery(REDUCED_TRANSPARENCY_QUERY);
 
   const filterSnippet = useMemo(() => {
     return `backdrop-filter: ${supported ? `url(#${FILTER_ID}) ` : ''}blur(${Math.round(s.blur / 3)}px) saturate(1.6);\nbackground: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));\nborder: 1px solid rgb(255 255 255 / ${(0.16 + s.specular * 0.5).toFixed(2)});\nbox-shadow: inset 0 1px 0 rgb(255 255 255 / ${(s.specular * 0.75).toFixed(2)});`;
@@ -258,7 +211,7 @@ export function Lab7Refraction() {
     return () => ro.disconnect();
   }, [panelEl]);
   const mapUrl = useMemo(
-    () => (supported ? buildLensMap(Math.max(120, panelBox.w || 220), Math.max(90, panelBox.h || 136), s.edge) : ''),
+    () => (supported ? buildLensMapDataUrl(Math.max(120, panelBox.w || 220), Math.max(90, panelBox.h || 136), s.edge) : ''),
     [supported, panelBox.w, panelBox.h, s.edge],
   );
 
@@ -302,18 +255,17 @@ export function Lab7Refraction() {
           </defs>
         </svg>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <GlassPanel variant="frosted" supported={supported} showMap={false} mapUrl="" panelRef={() => {}} />
-          <GlassPanel variant="liquid" supported={supported} showMap={showMap} mapUrl={mapUrl} panelRef={setPanelEl} />
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
+        <div className="grid gap-4 sm:grid-cols-2" data-contrast={before ? 'before' : 'after'}>
+          <GlassPanel variant="frosted" supported={supported} showMap={false} mapUrl="" panelRef={() => {}} before={before} reduced={reduced} />
+          <GlassPanel variant="liquid" supported={supported} showMap={showMap} mapUrl={mapUrl} panelRef={setPanelEl} before={before} reduced={reduced} status={supported && !before ? c.nativeActive : !before ? c.fallbackActive : undefined} />
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="anno anno-box anno-wrap" role="status" data-anno>
-            {supported ? c.nativeActive : c.fallbackActive}
-          </span>
           <Switch label={c.showMap} checked={showMap} onChange={setShowMap} />
         </div>
         {showMap ? <p className="mt-1.5 font-mono text-[10px] text-muted">{c.mapNote}</p> : null}
+        {reduced ? <p className="depth-note">{c.reducedNote}</p> : null}
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="control-panel">

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import {
@@ -8,7 +8,7 @@ import {
   multiLayerShadow,
   type ShadowLayer,
 } from '../core/shadow';
-import { LabFrame, LabSection, PresetPicker, Slider } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, PresetPicker, Slider } from '../components/ui';
 
 function naiveShadow(elevation: number): string {
   const e = elevation / 5;
@@ -16,11 +16,113 @@ function naiveShadow(elevation: number): string {
   return `0px ${(3 + e * 16).toFixed(1)}px ${(6 + e * 30).toFixed(1)}px 0px rgba(0, 0, 0, ${(0.12 + e * 0.14).toFixed(2)})`;
 }
 
-function Specimen({ boxShadow, label }: { boxShadow: string; label: string }) {
+
+function PaintProbe() {
+  const { t } = useT();
+  const c = t.labs.l2;
+  const [res, setRes] = useState<{ shadow: number; opacity: number; n: number } | null>(null);
+  const aRef = useRef<HTMLDivElement | null>(null);
+  const bRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const raf = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+    const run = async () => {
+      await new Promise((resolve) => window.setTimeout(resolve, 350));
+      if (cancelled) return;
+      const frames = 26;
+      for (let i = 0; i < 4; i++) await raf();
+      let prev = await raf();
+      let sumA = 0;
+      let nA = 0;
+      for (let i = 0; i < frames; i++) {
+        const now = await raf();
+        if (i > 0) {
+          sumA += now - prev;
+          nA++;
+        }
+        prev = now;
+        if (aRef.current) {
+          aRef.current.style.boxShadow =
+            i % 2 === 0
+              ? '0 6px 12px rgba(0,0,0,.2), 0 18px 34px -8px rgba(0,0,0,.18)'
+              : '0 10px 22px rgba(0,0,0,.26), 0 30px 50px -10px rgba(0,0,0,.22)';
+        }
+      }
+      prev = await raf();
+      let sumB = 0;
+      let nB = 0;
+      for (let i = 0; i < frames; i++) {
+        const now = await raf();
+        if (i > 0) {
+          sumB += now - prev;
+          nB++;
+        }
+        prev = now;
+        if (bRef.current) bRef.current.style.opacity = i % 2 === 0 ? '1' : '0.35';
+      }
+      if (!cancelled) {
+        setRes({ shadow: sumA / Math.max(1, nA), opacity: sumB / Math.max(1, nB), n: frames - 1 });
+      }
+    };
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <div className="depth-note" data-paint-probe>
+      <p>
+        <b>{c.probeTitle}</b> — {c.paintNote}
+      </p>
+      <div className="relative mt-2 flex items-center gap-3" aria-hidden="true">
+        <div className="relative flex h-7 w-7 items-center justify-center">
+          <div ref={aRef} className="h-4 w-4 rounded-[4px]" style={{ background: 'var(--sl-specimen)' }} />
+        </div>
+        <div className="relative flex h-7 w-7 items-center justify-center">
+          <div
+            className="absolute inset-[6px] rounded-[4px]"
+            style={{ background: 'var(--sl-specimen)', boxShadow: '0 3px 6px rgba(0,0,0,.18), 0 10px 18px -6px rgba(0,0,0,.22)' }}
+          />
+          <div ref={bRef} className="relative h-4 w-4 rounded-[4px]" style={{ background: 'var(--sl-specimen)' }} />
+        </div>
+        <div className="probe-readout flex-1">
+          <span>
+            <em className="not-italic text-muted">{c.probeShadow}</em>
+            <b className="font-medium text-ink">{res ? `${res.shadow.toFixed(1)} ms/frame` : '—'}</b>
+          </span>
+          <span>
+            <em className="not-italic text-muted">{c.probeOpacity}</em>
+            <b className="font-medium text-ink">{res ? `${res.opacity.toFixed(1)} ms/frame` : '—'}</b>
+          </span>
+        </div>
+      </div>
+      <p className="mt-1.5 font-mono text-[10px] text-muted">{res ? c.probeNote.replace('{n}', String(res.n)) : c.probeRunning}</p>
+    </div>
+  );
+}
+
+const RECIPE_SNIPPET = `.card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .26), 0 3px 6px rgb(0 0 0 / .16),
+              0 12px 24px -8px rgb(0 0 0 / .16), 0 24px 48px -12px rgb(0 0 0 / .12);
+  opacity: 0; transition: opacity .25s ease;
+}
+.card:hover::after { opacity: 1; } /* cross-fade — never animate box-shadow */`;
+
+function Specimen({ boxShadow, label, dark }: { boxShadow: string; label: string; dark: boolean }) {
   return (
     <div className="lab-stage relative flex h-[210px] flex-col items-center justify-center overflow-hidden hairline-grid">
+      {dark ? (
+        <div
+          className="absolute left-1/2 top-1/2 h-[132px] w-[216px] -translate-x-1/2 -translate-y-1/2 rounded-2xl"
+          style={{ background: 'oklch(0.62 0.004 270)' }}
+          aria-hidden="true"
+        />
+      ) : null}
       <div
-        data-specimen="card" className="specimen-surface flex h-[92px] w-[164px] items-center justify-center rounded-2xl"
+        data-specimen="card" className="specimen-surface relative flex h-[92px] w-[164px] items-center justify-center rounded-2xl"
         style={{ boxShadow }}
       >
         <div className="space-y-1.5">
@@ -38,8 +140,10 @@ export function Lab2Layers() {
   const c = t.labs.l2;
   const s = useAppState((st) => st.l2);
   const presetId = useAppState((st) => st.l3.preset);
+  const theme = useAppState((st) => st.theme);
   const tint = useAppState((st) => st.l5);
   const preset = ELEVATION_PRESETS[presetId];
+  const [before, setBefore] = useState(false);
 
   const layers = useMemo<ShadowLayer[]>(
     () =>
@@ -77,9 +181,10 @@ export function Lab2Layers() {
       takeaway={c.takeaway}
     >
       <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l2', { elevation: 3, isolated: -1 })}>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Specimen boxShadow={naiveCss} label={c.naive} />
-          <Specimen boxShadow={multiCss || 'none'} label={c.physical} />
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
+        <div className="grid gap-3 sm:grid-cols-2" data-contrast={before ? 'before' : 'after'}>
+          <Specimen boxShadow={naiveCss} label={c.naive} dark={theme === 'dark'} />
+          <Specimen boxShadow={before ? naiveCss : multiCss || 'none'} label={c.physical} dark={theme === 'dark'} />
         </div>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -179,6 +284,18 @@ export function Lab2Layers() {
             ))}
           </div>
         </div>
+
+        <PaintProbe />
+
+        <div className="codeblock mt-3">
+          <div className="codeblock-head">
+            <span>{c.recipeTitle}</span>
+          </div>
+          <pre style={{ maxHeight: 190 }} tabIndex={0}>
+            <code>{RECIPE_SNIPPET}</code>
+          </pre>
+        </div>
+        <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{c.recipeCaption}</p>
       </LabFrame>
     </LabSection>
   );

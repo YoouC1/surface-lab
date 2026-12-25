@@ -191,7 +191,7 @@ export function ExportWorkbench() {
                     <p className="max-w-[360px] text-[12.5px] leading-relaxed text-muted">{e.items.png.body}</p>
                   </div>
                 ) : (
-                  <pre className="overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-[11.5px] leading-relaxed text-ink-soft" style={{ maxHeight: 420, overflowWrap: 'anywhere' }} tabIndex={0} aria-label={item.title}>
+                  <pre className="code-pane px-4 py-3 font-mono text-[11.5px] leading-relaxed text-ink-soft" style={{ maxHeight: 420 }} tabIndex={0} aria-label={item.title}>
                     <code>{previews[active]}</code>
                   </pre>
                 )}

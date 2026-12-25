@@ -118,3 +118,21 @@ What the geometry audit asserts across 1440 (EN light, ZH dark, EN dark, ZH ligh
 - Lab 7: liquid panel computed `backdrop-filter` references the lens filter, the filter contains 3 `feDisplacementMap` passes, 1 `feSpecularLighting` and a generated SDF map image (>2 000 chars); frosted and liquid panels differ at the pixel level (mean absolute difference 12.2 at 1440).
 
 Implementation notes, research sources and before/after pairs are in [`upgrade-phase1-notes.md`](./upgrade-phase1-notes.md).
+
+---
+
+## Phase 2 — Engineering depth (2026-12-25)
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| TypeScript | `npx tsc --noEmit` | 0 errors |
+| Unit tests | `npm test` | 41 / 41 pass (2 files) |
+| Production build | `npm run build` | succeeds, no chunk-size warning |
+| Browser verification | `npm run verify:browser` | 27 / 27 |
+| Geometry & optics audit | `npm run audit:geometry` | 54 / 54 |
+| Phase 2 audit | `npm run audit:phase2` | 38 / 38 → `docs/phase2-audit-report.json` |
+| Phase 2 captures | `node scripts/capture-phase2.mjs` | 40 screenshots in `docs/screenshots/phase2/` |
+
+`audit:phase2` covers: per-lab before/after contrast (one toggle, `after` default, click → `before` with a pixel diff > 2 on the specimen crop or a recipe style change, second click restores, `location.search` untouched); dark Lab 2 shadow band readable on the matte (≥ 1.15:1); live filter and SVG export both carry `feImage` + 3 `feDisplacementMap` + `feSpecularLighting` and no turbulence in the refraction filter; Lab 7 status sits under the liquid panel and names it; Lab 7 prose no longer describes a noise map; export CSS never splits an `oklch()` / `rgba()` token across lines; share-URL keys remain the original 36 with `v=1`.
+
+Notes, research sources and the honest limits list are in [`upgrade-phase2-notes.md`](./upgrade-phase2-notes.md).

@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useT, type Dict } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { stageShadow } from '../core/export';
 import { darkSurface, ELEVATION_PRESETS, elevationScale, type PresetId } from '../core/shadow';
 import type { AppState } from '../core/state';
-import { LabFrame, LabSection, Segmented, Switch } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, Segmented, Switch } from '../components/ui';
 
 const SCOPES: Record<'light' | 'dark', CSSProperties> = {
   light: {
@@ -57,7 +57,7 @@ function glassStyle(state: AppState): CSSProperties {
   };
 }
 
-function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; t: Dict }) {
+function MiniApp({ mode, state, t, before }: { mode: 'light' | 'dark'; state: AppState; t: Dict; before: boolean }) {
   const c = t.labs.l8.app;
   const preset = state.l3.preset;
   const baseLevel = state.l3.level;
@@ -68,13 +68,28 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
   const toastLevel = Math.min(5, baseLevel + 1);
 
   const dark = mode === 'dark';
-  const cardStyle = elevStyle(cardLevel, mode, state, preset);
-  const paletteStyle: CSSProperties = glass
-    ? { ...elevStyle(paletteLevel, mode, state, preset), ...glassStyle(state), background: dark ? 'color-mix(in oklch, oklch(0.3 0.01 270) 55%, transparent)' : 'color-mix(in oklch, white 55%, transparent)' }
-    : elevStyle(paletteLevel, mode, state, preset);
-  const modalStyle = elevStyle(modalLevel, mode, state, preset);
-  const toastStyle = elevStyle(toastLevel, mode, state, preset);
-  const sidebarStyle: CSSProperties = glass
+  const useGlass = glass && !before;
+  // Before: every surface borrows an unrelated shadow with its own blur, offset direction and opacity.
+  const unrelated = (i: number): CSSProperties => {
+    const shadows = [
+      '8px 12px 16px rgba(0, 0, 0, 0.22)',
+      '-10px 4px 26px rgba(0, 0, 0, 0.16)',
+      '0 -6px 12px rgba(0, 0, 0, 0.22)',
+      '14px -8px 30px rgba(0, 0, 0, 0.14)',
+    ];
+    return { boxShadow: shadows[i % shadows.length], border: '1px solid var(--sl-hairline)' };
+  };
+  const flat = { background: mode === 'dark' ? 'oklch(0.27 0.006 270)' : 'var(--sl-specimen)' };
+  const cardStyle = before ? { ...flat, ...unrelated(0) } : elevStyle(cardLevel, mode, state, preset);
+  const card2Style = before ? { ...flat, ...unrelated(1) } : elevStyle(Math.min(5, cardLevel), mode, state, preset);
+  const paletteStyle: CSSProperties = before
+    ? { ...flat, ...unrelated(2) }
+    : useGlass
+      ? { ...elevStyle(paletteLevel, mode, state, preset), ...glassStyle(state), background: dark ? 'color-mix(in oklch, oklch(0.3 0.01 270) 55%, transparent)' : 'color-mix(in oklch, white 55%, transparent)' }
+      : elevStyle(paletteLevel, mode, state, preset);
+  const modalStyle = before ? { ...flat, ...unrelated(3) } : elevStyle(modalLevel, mode, state, preset);
+  const toastStyle = before ? { ...flat, ...unrelated(1) } : elevStyle(toastLevel, mode, state, preset);
+  const sidebarStyle: CSSProperties = useGlass
     ? { ...glassStyle(state), borderRight: '1px solid var(--sl-hairline)', borderLeft: 'none', borderTop: 'none', borderBottom: 'none' }
     : { background: 'var(--sl-subtle)' };
 
@@ -116,7 +131,7 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
                 <div className="text-[11.5px] font-semibold">{c.cardTitle}</div>
                 <div className="mt-1 text-[10.5px] leading-snug text-muted">{c.cardBody}</div>
               </div>
-              <div data-specimen="stage-card" className="rounded-xl p-2.5" style={elevStyle(Math.min(5, cardLevel), mode, state, preset)}>
+              <div data-specimen="stage-card" className="rounded-xl p-2.5" style={card2Style}>
                 <div className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted">{c.statLabel}</div>
                 <div className="mt-1 flex items-baseline gap-1">
                   <span className="text-[22px] font-semibold leading-none tabular">{state.l3.level}</span>
@@ -177,6 +192,7 @@ export function Lab8Stage() {
   const c = t.labs.l8;
   const s = useAppState((st) => st.l8);
   const state = useAppState((st) => st);
+  const [before, setBefore] = useState(false);
 
   const showLight = s.mode === 'split' || s.mode === 'light';
   const showDark = s.mode === 'split' || s.mode === 'dark';
@@ -205,18 +221,19 @@ export function Lab8Stage() {
           <Switch label={c.glass} checked={s.glass} onChange={(v) => setLab('l8', { glass: v })} />
         </div>
 
-        <div className="grid gap-6">
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
+        <div className="grid gap-6" data-contrast={before ? 'before' : 'after'}>
           <div className="grid gap-6">
             {showLight ? (
               <div>
                 <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{c.modeLight}</p>
-                <MiniApp mode="light" state={state} t={t} />
+                <MiniApp mode="light" state={state} t={t} before={before} />
               </div>
             ) : null}
             {showDark ? (
               <div>
                 <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{c.modeDark}</p>
-                <MiniApp mode="dark" state={state} t={t} />
+                <MiniApp mode="dark" state={state} t={t} before={before} />
               </div>
             ) : null}
           </div>

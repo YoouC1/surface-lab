@@ -4,7 +4,7 @@ import { setLab, useAppState } from '../core/store';
 import { stageShadow } from '../core/export';
 import { elevationScale, darkSurface, ELEVATION_PRESETS } from '../core/shadow';
 import { STAGE_COMPONENTS, type StageComponent } from '../core/state';
-import { LabFrame, LabSection, PresetPicker, Segmented, Slider } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, PresetPicker, Segmented, Slider } from '../components/ui';
 import { AnnoLabel, DimLine } from '../components/annotations';
 
 function ComponentSpecimen({
@@ -115,19 +115,25 @@ export function Lab3Elevation() {
   const theme = useAppState((st) => st.theme);
   const l4 = useAppState((st) => st.l4);
   const state = useAppState((st) => st);
-  const preset = ELEVATION_PRESETS[s.preset];
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [geo, setGeo] = useState<Geo>({ w: 0, h: 0, cardRight: 0, cardBottom: 0, cardLeft: 0, cardTop: 0 });
+  const [before, setBefore] = useState(false);
 
-  const tokens = elevationScale(s.level, theme, s.preset);
-  const shadow = stageShadow(s.level, theme, s.preset, state);
-  const surfaceStyle: CSSProperties =
-    theme === 'dark'
-      ? { background: `oklch(${0.32 + s.level * l4.step * 0.5} 0.006 270)` }
+  // Before: one hand-picked shadow + fixed surface, regardless of the level control.
+  const effLevel = s.level;
+  const effPreset = s.preset;
+  const effPresetDef = ELEVATION_PRESETS[effPreset];
+  const tokens = elevationScale(effLevel, theme, effPreset);
+  const fixedShadow = '0 10px 22px 0 rgba(0, 0, 0, 0.26)';
+  const shadow = before ? fixedShadow : stageShadow(effLevel, theme, effPreset, state);
+  const surfaceStyle: CSSProperties = before
+    ? { background: theme === 'dark' ? 'oklch(0.32 0.006 270)' : 'oklch(1 0 0)' }
+    : theme === 'dark'
+      ? { background: `oklch(${0.32 + effLevel * l4.step * 0.5} 0.006 270)` }
       : { background: tokens.surfaceBg };
-  const rimAlpha = theme === 'dark' ? darkSurface(s.level, preset).rimAlpha * l4.rim * 1.6 : 0;
+  const rimAlpha = !before && theme === 'dark' ? darkSurface(effLevel, effPresetDef).rimAlpha * l4.rim * 1.6 : 0;
 
   const extent = useMemo(() => {
     if (tokens.level === 0) return 0;
@@ -157,7 +163,7 @@ export function Lab3Elevation() {
 
   useEffect(() => {
     measure();
-  }, [measure, s.level, s.component, s.preset, theme, l4.step, l4.rim]);
+  }, [measure, s.level, s.component, s.preset, theme, l4.step, l4.rim, before]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -195,8 +201,10 @@ export function Lab3Elevation() {
       takeaway={c.takeaway}
     >
       <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l3', { level: 2, component: 'card', preset: 'apple' })}>
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
         <div
           ref={stageRef}
+          data-contrast={before ? 'before' : 'after'}
           className="lab-stage relative flex h-[300px] items-center justify-center overflow-hidden"
         >
           <div className="translate-y-[-14px]">
@@ -212,11 +220,11 @@ export function Lab3Elevation() {
           </div>
 
           <AnnoLabel className="anno anno-box absolute left-3 top-3">
-            L{s.level} · {t.presets[s.preset]}
+            L{effLevel} · {before ? t.ui.contrastBefore : t.presets[effPreset]}
           </AnnoLabel>
 
           {/* Swiss dimension: from the card's bottom edge to the shadow boundary, with extension lines */}
-          {geo.w > 0 && extent > 0 ? (
+          {!before && geo.w > 0 && extent > 0 ? (
             <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden="true">
               <DimLine
                 orientation="v"
@@ -242,14 +250,14 @@ export function Lab3Elevation() {
             </svg>
           ) : null}
 
-          {!compact && extent > 0 ? (
+          {!before && !compact && extent > 0 ? (
             <AnnoLabel className="anno anno-box absolute" style={{ left: dimX + 10, top: dimMid - 9 }}>
               {c.extent} {extent}px
             </AnnoLabel>
           ) : null}
         </div>
 
-        {compact && extent > 0 ? (
+        {!before && compact && extent > 0 ? (
           <div className="mt-2 flex flex-wrap gap-1.5">
             <AnnoLabel>
               {c.extent} {extent}px

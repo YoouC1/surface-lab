@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify:browser": "node scripts/verify.mjs",
-    "audit:geometry": "node scripts/audit-annotations.mjs"
+    "audit:geometry": "node scripts/audit-annotations.mjs",
+    "audit:phase2": "node scripts/audit-phase2.mjs"
   },
   "dependencies": {
     "@aws-amplifygen3/backend-client-js": "^1.0.0",

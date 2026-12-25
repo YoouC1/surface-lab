@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { lightToShadow, layersToBoxShadow } from '../core/shadow';
 import { useElementSize } from '../lib/useElementSize';
-import { LabFrame, LabSection, Slider, Switch } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, Slider, Switch } from '../components/ui';
 import { AnnoLabel, DimLine } from '../components/annotations';
 
 function normalizeAngle(a: number): number {
@@ -29,6 +29,7 @@ export function Lab1Light() {
   const c = t.labs.l1;
   const s = useAppState((st) => st.l1);
   const [boxRef, size] = useElementSize<HTMLDivElement>();
+  const [before, setBefore] = useState(false);
   const rafRef = useRef<number | null>(null);
   const draggingRef = useRef(false);
 
@@ -56,7 +57,22 @@ export function Lab1Light() {
   const layers = [];
   if (s.contact) layers.push(shadow.contact);
   if (s.ambient) layers.push(shadow.ambient);
-  const boxShadow = layersToBoxShadow(layers);
+  const afterShadow = layersToBoxShadow(layers);
+  const singleShadow = useMemo(
+    () =>
+      layersToBoxShadow([
+        {
+          x: shadow.away.x * shadow.ambientOffset,
+          y: shadow.away.y * shadow.ambientOffset,
+          blur: 20 + s.softness * 16,
+          spread: 0,
+          opacity: 0.26 * s.intensity,
+          color: '#000000',
+        },
+      ]),
+    [shadow.away.x, shadow.away.y, shadow.ambientOffset, s.softness, s.intensity],
+  );
+  const boxShadow = before ? singleShadow : afterShadow;
 
   const commitAngle = useCallback((angle: number) => {
     if (rafRef.current !== null) return;
@@ -144,8 +160,10 @@ export function Lab1Light() {
         caption={c.caption}
         onReset={() => setLab('l1', { angle: 135, height: 0.5, softness: 0.5, intensity: 0.75, contact: true, ambient: true })}
       >
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
         <div
           ref={boxRef}
+          data-contrast={before ? 'before' : 'after'}
           className="lab-stage relative w-full overflow-hidden"
           style={{ height: compact ? 300 : 360 }}
         >

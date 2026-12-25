@@ -3,6 +3,7 @@ import { useT } from '../i18n';
 import { copyText } from '../lib/clipboard';
 import { IconCheck, IconCopy } from './icons';
 import { useToast } from './Toast';
+import { AnnoLabel } from './annotations';
 import { PRESET_IDS } from '../core/shadow';
 import { setLab, useAppState } from '../core/store';
 
@@ -273,6 +274,50 @@ export function PresetPicker() {
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Subtractive before/after contrast (Phase 2)                         */
+/* ------------------------------------------------------------------ */
+
+export function ContrastToggle({
+  before,
+  onToggle,
+  label,
+}: {
+  before: boolean;
+  onToggle: () => void;
+  label: string;
+}) {
+  const { t } = useT();
+  return (
+    <button type="button" data-contrast-toggle aria-pressed={before} onClick={onToggle} className="contrast-toggle">
+      <span className="contrast-pill" data-state={before ? 'before' : 'after'} aria-hidden="true">
+        {before ? t.ui.contrastBefore : t.ui.contrastAfter}
+      </span>
+      <span>{label}</span>
+    </button>
+  );
+}
+
+export function ContrastRow({
+  before,
+  onToggle,
+  label,
+  note,
+}: {
+  before: boolean;
+  onToggle: () => void;
+  label: string;
+  note: string;
+}) {
+  return (
+    <div className="contrast-row">
+      <ContrastToggle before={before} onToggle={onToggle} label={label} />
+      <AnnoLabel>{note}</AnnoLabel>
     </div>
   );
 }

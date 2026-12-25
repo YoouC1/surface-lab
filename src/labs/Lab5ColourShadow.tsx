@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { formatOklchLoose, hexToOklch, oklchToHex } from '../core/color';
 import { layersToBoxShadow, multiLayerShadow } from '../core/shadow';
 import { SHADOW_BACKDROPS, type ShadowBackdrop } from '../core/state';
-import { LabFrame, LabSection, Segmented, Slider, Switch } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, Segmented, Slider, Switch } from '../components/ui';
 
 interface BackdropDef {
   bg: string;
@@ -28,6 +28,7 @@ export function Lab5ColourShadow() {
   const s = useAppState((st) => st.l5);
 
   const backdrop = BACKDROPS[s.backdrop];
+  const [before, setBefore] = useState(false);
   const derivedHue = useMemo(() => {
     const oc = hexToOklch(backdrop.hex);
     return oc.c < 0.012 ? 250 : oc.h;
@@ -66,8 +67,9 @@ export function Lab5ColourShadow() {
       }),
     [],
   );
-  const tintedCss = layersToBoxShadow(tintedLayers);
+  const tintedCssAfter = layersToBoxShadow(tintedLayers);
   const blackCss = layersToBoxShadow(blackLayers);
+  const tintedCss = before ? blackCss : tintedCssAfter;
   const oklchLabel = s.tinted ? formatOklchLoose({ l: 0.22, c: chroma, h: hue }) : 'oklch(0.10 0 0)';
   const swatch = s.tinted ? oklchToHex({ l: 0.22, c: chroma, h: hue }) : '#1a1a1a';
 
@@ -91,7 +93,7 @@ export function Lab5ColourShadow() {
             <div className="h-1.5 w-12 rounded-full" style={{ background: backdrop.muted, opacity: 0.25 }} />
           </div>
         </div>
-        <span className="anno anno-box">{kind === 'tint' ? oklchLabel : 'oklch(0.10 0 0)'}</span>
+        <span className="anno anno-box">{kind === 'tint' ? (before ? 'oklch(0.10 0 0)' : oklchLabel) : 'oklch(0.10 0 0)'}</span>
       </div>
     );
   }
@@ -110,7 +112,8 @@ export function Lab5ColourShadow() {
         caption={c.caption}
         onReset={() => setLab('l5', { hue: 250, chroma: 0.06, derive: true, backdrop: 'paper', tinted: true })}
       >
-        <div className="grid gap-3 sm:grid-cols-2">
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
+        <div className="grid gap-3 sm:grid-cols-2" data-contrast={before ? 'before' : 'after'}>
           <div className="relative overflow-hidden rounded-xl border border-hairline" style={{ background: backdrop.bg }}>
             <span className="anno anno-box absolute left-3 top-3" data-anno>{c.pure}</span>
             {renderCard('black')}

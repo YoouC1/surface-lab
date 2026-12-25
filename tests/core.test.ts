@@ -18,6 +18,7 @@ import {
   shadowDirection,
 } from '../src/core/shadow';
 import { DEFAULT_STATE, type AppState } from '../src/core/state';
+import { buildLensMapDataUrl, computeLensMap, encodePngDataUrl } from '../src/core/lens';
 import { decodeState, encodeState, STATE_VERSION, structuredCloneState } from '../src/core/urlState';
 import {
   generateCss,
@@ -324,13 +325,57 @@ describe('export generators', () => {
     expect(json.length).toBeGreaterThan(500);
   });
 
-  it('SVG filter snippet includes turbulence, displacement, CSS usage and fallback', () => {
+  it('SVG filter snippet emits the SDF lens: feImage map, three displacement passes, specular and fallback', () => {
     const svg = generateSvgFilter(state);
-    expect(svg).toContain('<filter id="sl-liquid-refraction"');
-    expect(svg).toContain('feTurbulence');
-    expect(svg).toContain('feDisplacementMap');
-    expect(svg).toContain('feGaussianBlur');
+    const refraction = svg.match(/<filter id="sl-liquid-refraction"[\s\S]*?<\/filter>/);
+    expect(refraction).toBeTruthy();
+    const filter = refraction![0];
+    expect(filter).toContain('<feImage');
+    expect(filter).toContain('data:image/png;base64,');
+    expect((filter.match(/<feDisplacementMap/g) ?? []).length).toBe(3);
+    expect(filter).toContain('feColorMatrix');
+    expect(filter).toContain('<feBlend');
+    expect(filter).toContain('<feSpecularLighting');
+    // the displacement source must be the SDF map image, never turbulence
+    expect(filter).not.toContain('feTurbulence');
+    // grain may still use turbulence — only inside the grain filter
+    const grain = svg.match(/<filter id="sl-glass-grain"[\s\S]*?<\/filter>/);
+    expect(grain?.[0]).toContain('feTurbulence');
     expect(svg).toContain('backdrop-filter: url(#sl-liquid-refraction)');
     expect(svg).toContain('@supports not');
+    // dispersion pass scales
+    expect(filter).toMatch(/scale="[0-9.]+"/);
+  });
+});
+
+describe('lens displacement map', () => {
+  it('is deterministic and encodes a valid RGBA PNG data URL', () => {
+    const a = encodePngDataUrl(computeLensMap(32, 20, 0.5).data, 32, 20);
+    const b = buildLensMapDataUrl(32, 20, 0.5);
+    expect(a).toBe(b);
+    expect(a.startsWith('data:image/png;base64,')).toBe(true);
+    const bytes = Uint8Array.from(atob(a.split(',')[1]!), (ch) => ch.charCodeAt(0));
+    // PNG signature
+    expect(Array.from(bytes.slice(0, 8))).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    // IHDR width/height
+    const dv = new DataView(bytes.buffer);
+    expect(dv.getUint32(16)).toBe(32);
+    expect(dv.getUint32(20)).toBe(20);
+  });
+
+  it('keeps the centre neutral and displaces only the bevel rim', () => {
+    const map = computeLensMap(64, 40, 0.5);
+    const at = (x: number, y: number) => {
+      const i = (y * 64 + x) * 4;
+      return [map.data[i]!, map.data[i + 1]!, map.data[i + 2]!];
+    };
+    const centre = at(32, 20);
+    expect(Math.abs(centre[0]! - 128)).toBeLessThanOrEqual(1);
+    expect(Math.abs(centre[1]! - 128)).toBeLessThanOrEqual(1);
+    expect(centre[2]).toBe(0);
+    // a pixel on the rim carries a bevel height and a non-neutral offset
+    const rim = at(1, 20);
+    expect(rim[2]).toBeGreaterThan(10);
+    expect(Math.abs(rim[0]! - 128)).toBeGreaterThan(4);
   });
 });

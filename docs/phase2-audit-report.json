@@ -1,0 +1,502 @@
+{
+  "generatedAt": "2026-12-25T16:22:40.287Z",
+  "combos": {
+    "en_light_1440": {
+      "contrasts": {
+        "lab-1": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.36,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-2": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.32,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-3": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 1.24,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-4": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 8.82,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-5": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.35,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-6": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 7.63,
+          "diffRestore": 0,
+          "sigChanged": false
+        },
+        "lab-7": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 29.76,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-8": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 5.93,
+          "diffRestore": 0,
+          "sigChanged": true
+        }
+      },
+      "consoleErrors": [],
+      "liveLens": {
+        "feImage": 1,
+        "disp": 3,
+        "spec": 1,
+        "turbulence": 0
+      },
+      "exportLens": {
+        "feImage": 1,
+        "disp": 3,
+        "spec": 1,
+        "turbulence": 0,
+        "hasMap": true,
+        "grainTurbulence": true
+      },
+      "shareKeys": [
+        "v",
+        "t",
+        "an",
+        "he",
+        "so",
+        "in",
+        "ct",
+        "am",
+        "el",
+        "is",
+        "lv",
+        "co",
+        "pr",
+        "sp",
+        "ri",
+        "hr",
+        "sh",
+        "hu",
+        "ch",
+        "dv",
+        "bg",
+        "tn",
+        "bl",
+        "sa",
+        "sc",
+        "sk",
+        "bk",
+        "gx",
+        "gy",
+        "rf",
+        "rb",
+        "gr",
+        "ed",
+        "pc",
+        "md",
+        "gl"
+      ],
+      "codeWrap": {
+        "broken": [],
+        "scrollable": true,
+        "scrollW": 1392,
+        "clientW": 684
+      }
+    },
+    "zh_dark_1440": {
+      "contrasts": {
+        "lab-1": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.04,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-2": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.17,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-3": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 1.35,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-4": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 7.42,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-5": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.76,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-6": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 7.6,
+          "diffRestore": 0,
+          "sigChanged": false
+        },
+        "lab-7": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 27.94,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-8": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 26.58,
+          "diffRestore": 0,
+          "sigChanged": true
+        }
+      },
+      "consoleErrors": [],
+      "lab2Shadow": {
+        "naive": {
+          "stage": [
+            23,
+            24,
+            26
+          ],
+          "darkest": [
+            19,
+            20,
+            22
+          ],
+          "matte": [
+            125,
+            126,
+            129
+          ],
+          "ratio": 4.541,
+          "stageRatio": 1.037
+        },
+        "layered": {
+          "stage": [
+            23,
+            24,
+            26
+          ],
+          "darkest": [
+            19,
+            20,
+            22
+          ],
+          "matte": [
+            128,
+            129,
+            132
+          ],
+          "ratio": 4.732,
+          "stageRatio": 1.037
+        }
+      }
+    },
+    "en_light_390": {
+      "contrasts": {
+        "lab-1": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.62,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-2": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.44,
+          "diffRestore": 0.01,
+          "sigChanged": true
+        },
+        "lab-3": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 2.92,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-4": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 9.75,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-5": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 0.47,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-6": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 10.48,
+          "diffRestore": 0,
+          "sigChanged": false
+        },
+        "lab-7": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 32.64,
+          "diffRestore": 0,
+          "sigChanged": true
+        },
+        "lab-8": {
+          "afterState": "after",
+          "beforeState": "before",
+          "restored": "after",
+          "diff": 8.21,
+          "diffRestore": 0,
+          "sigChanged": true
+        }
+      },
+      "consoleErrors": []
+    }
+  },
+  "checks": [
+    {
+      "name": "en_light_1440 lab-1: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.36, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-2: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.32, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-3: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 1.24, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-4: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 8.82, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-5: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.35, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-6: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 7.63, recipe style changed false, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-7: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 29.76, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440 lab-8: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 5.93, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_1440: toggle never changes location.search",
+      "ok": true,
+      "detail": "\"\""
+    },
+    {
+      "name": "live Lab 7 filter: feImage + 3 feDisplacementMap + feSpecularLighting, no turbulence",
+      "ok": true,
+      "detail": "{\"feImage\":1,\"disp\":3,\"spec\":1,\"turbulence\":0}"
+    },
+    {
+      "name": "Lab 7 status names the liquid panel and sits under it",
+      "ok": true,
+      "detail": "{\"text\":\"Liquid panel · SDF displacement map active — the backdrop bends at the rim.\",\"statusLeft\":864,\"liquidLeft\":864,\"frostedRight\":848}"
+    },
+    {
+      "name": "Lab 7 prose no longer calls the lens map fractal noise",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SVG export matches the Lab 7 lens (feImage map, 3 displacements, specular, grain-only turbulence)",
+      "ok": true,
+      "detail": "{\"feImage\":1,\"disp\":3,\"spec\":1,\"turbulence\":0,\"hasMap\":true,\"grainTurbulence\":true}"
+    },
+    {
+      "name": "share URL keys unchanged (v=1, same 36 keys)",
+      "ok": true,
+      "detail": "36 keys"
+    },
+    {
+      "name": "export CSS: no value token is split across lines",
+      "ok": true,
+      "detail": "{\"broken\":[],\"scrollW\":1392,\"clientW\":684}"
+    },
+    {
+      "name": "en_light_1440: 0 console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zh_dark_1440 lab-1: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.04, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-2: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.17, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-3: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 1.35, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-4: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 7.42, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-5: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.76, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-6: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 7.6, recipe style changed false, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-7: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 27.94, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440 lab-8: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 26.58, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "zh_dark_1440: toggle never changes location.search",
+      "ok": true,
+      "detail": "\"\""
+    },
+    {
+      "name": "zh_dark_1440 Lab 2: dark shadow band readable on the matte (>= 1.15:1)",
+      "ok": true,
+      "detail": "naive 4.541 (vs stage 1.037), layered 4.732 (vs stage 1.037)"
+    },
+    {
+      "name": "zh_dark_1440: 0 console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "en_light_390 lab-1: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.62, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_390 lab-2: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.44, recipe style changed true, restore diff 0.01"
+    },
+    {
+      "name": "en_light_390 lab-3: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 2.92, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_390 lab-4: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 9.75, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_390 lab-5: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 0.47, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_390 lab-6: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 10.48, recipe style changed false, restore diff 0"
+    },
+    {
+      "name": "en_light_390 lab-7: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 32.64, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_390 lab-8: contrast after → before → after",
+      "ok": true,
+      "detail": "pixel diff 8.21, recipe style changed true, restore diff 0"
+    },
+    {
+      "name": "en_light_390: toggle never changes location.search",
+      "ok": true,
+      "detail": "\"\""
+    },
+    {
+      "name": "en_light_390: 0 console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ZH Lab 7 prose no longer calls the lens map fractal noise",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -3,7 +3,9 @@ import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { apcaLc, clamp, contrastRatio, mixRgb, rgbToCss, type RGB } from '../core/color';
 import { BLUR_BACKDROPS, type BlurBackdrop } from '../core/state';
-import { LabFrame, LabSection, Segmented, Slider } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, Segmented, Slider } from '../components/ui';
+import { useElementSize } from '../lib/useElementSize';
+import { REDUCED_TRANSPARENCY_QUERY, useMediaQuery } from '../lib/useMediaQuery';
 import { AnnoLabel } from '../components/annotations';
 
 const CW = 640;
@@ -150,6 +152,10 @@ export function Lab6BlurScrim() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [mounted, setMounted] = useState(false);
   const rafRef = useRef<number | null>(null);
+  const [before, setBefore] = useState(false);
+  const reduced = useMediaQuery(REDUCED_TRANSPARENCY_QUERY);
+  const [stageRef, stageSize] = useElementSize<HTMLDivElement>();
+  const effScrim = before || reduced ? 0 : s.scrim;
   const draggingRef = useRef(false);
   const startRef = useRef({ px: 0, py: 0, x: 50, y: 50 });
 
@@ -168,12 +174,12 @@ export function Lab6BlurScrim() {
     let composited = mixRgb(region, scene, blurPull);
     composited = saturateRgb(composited, s.saturate);
     const scrimRgb: RGB = s.scrimColor === 'light' ? { r: 255, g: 255, b: 255 } : { r: 10, g: 10, b: 12 };
-    composited = mixRgb(composited, scrimRgb, s.scrim);
+    composited = mixRgb(composited, scrimRgb, effScrim);
     const textRgb: RGB = s.scrimColor === 'light' ? { r: 17, g: 17, b: 19 } : { r: 248, g: 248, b: 250 };
     const wcag = contrastRatio(textRgb, composited);
     const lc = apcaLc(textRgb, composited);
     return { region, scene, composited, textRgb, wcag, lc };
-  }, [mounted, s.backdrop, s.x, s.y, s.blur, s.saturate, s.scrim, s.scrimColor]);
+  }, [mounted, s.backdrop, s.x, s.y, s.blur, s.saturate, effScrim, s.scrimColor]);
 
   useEffect(() => {
     // The canvas ref is only available after mount; the memo repaints and samples it.
@@ -244,6 +250,11 @@ export function Lab6BlurScrim() {
   }
 
   const sceneBg = s.backdrop === 'stripes' ? '#fff' : s.backdrop === 'checker' ? '#f7f7f8' : '#1c2a55';
+  const panelWpx = (stageSize.w || 640) * PANEL_W;
+  const panelHpx = (stageSize.h || 360) * PANEL_H;
+  // Chromium grows the captured backdrop by roughly 3× the blur radius per side (Will Chan, 2026 — author approximation).
+  const costW = Math.round(panelWpx + 6 * s.blur);
+  const costH = Math.round(panelHpx + 6 * s.blur);
 
   return (
     <LabSection
@@ -259,7 +270,10 @@ export function Lab6BlurScrim() {
         caption={c.caption}
         onReset={() => setLab('l6', { blur: 14, saturate: 1.6, scrim: 0.35, scrimColor: 'light', backdrop: 'gradient', x: 50, y: 50 })}
       >
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote.replace('{n}', String(Math.round(effScrim * 100)))} />
         <div
+          ref={stageRef}
+          data-contrast={before ? 'before' : 'after'}
           className="lab-stage relative w-full overflow-hidden"
           style={{ height: 360, background: sceneBg }}
         >
@@ -303,11 +317,15 @@ export function Lab6BlurScrim() {
               minWidth: 200,
               height: `${PANEL_H * 100}%`,
               transform: 'translate(-50%, -50%)',
-              background: s.scrimColor === 'light' ? `rgba(255,255,255,${s.scrim})` : `rgba(10,10,12,${s.scrim})`,
-              backdropFilter: `blur(${s.blur}px) saturate(${s.saturate})`,
-              WebkitBackdropFilter: `blur(${s.blur}px) saturate(${s.saturate})`,
+              background: reduced
+                ? 'var(--sl-specimen)'
+                : s.scrimColor === 'light'
+                  ? `rgba(255,255,255,${effScrim})`
+                  : `rgba(10,10,12,${effScrim})`,
+              backdropFilter: reduced ? undefined : `blur(${s.blur}px) saturate(${s.saturate})`,
+              WebkitBackdropFilter: reduced ? undefined : `blur(${s.blur}px) saturate(${s.saturate})`,
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.55), 0 14px 36px -12px rgba(0,0,0,0.45)',
-              color: s.scrimColor === 'light' ? '#111113' : '#f8f8fa',
+              color: reduced ? 'var(--sl-ink)' : s.scrimColor === 'light' ? '#111113' : '#f8f8fa',
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -355,7 +373,14 @@ export function Lab6BlurScrim() {
             </div>
           </div>
         </div>
-        <p className="mt-2 font-mono text-[10px] text-muted">{c.thresholdNote}</p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <p className="font-mono text-[10px] text-muted">{c.thresholdNote}</p>
+          <AnnoLabel>
+            {c.costTitle}: {c.costLabel.replace('{w}', String(costW)).replace('{h}', String(costH))}
+          </AnnoLabel>
+        </div>
+        <p className="depth-note">{c.costNote}</p>
+        {reduced ? <p className="depth-note">{c.reducedNote}</p> : null}
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="control-panel">

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T14:58:53.016Z",
+  "generatedAt": "2026-12-25T16:27:59.489Z",
   "combos": {
     "en_light_1440": {
-      "labelCount": 58,
+      "labelCount": 67,
       "issues": [],
       "dimChecks": [
         {
@@ -162,7 +162,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 3698
+        "mapHrefLength": 204126
       },
       "scrollW": 1440,
       "clientW": 1440,
@@ -170,11 +170,11 @@
       "opticsDiff": {
         "w": 281,
         "h": 137,
-        "meanAbsDiff": 12.15
+        "meanAbsDiff": 12.32
       }
     },
     "zh_dark_1440": {
-      "labelCount": 58,
+      "labelCount": 67,
       "issues": [],
       "dimChecks": [
         {
@@ -334,7 +334,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 3698
+        "mapHrefLength": 204126
       },
       "scrollW": 1440,
       "clientW": 1440,
@@ -346,7 +346,7 @@
       }
     },
     "en_dark_1440": {
-      "labelCount": 58,
+      "labelCount": 67,
       "issues": [],
       "dimChecks": [
         {
@@ -506,7 +506,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 3698
+        "mapHrefLength": 204126
       },
       "scrollW": 1440,
       "clientW": 1440,
@@ -514,7 +514,7 @@
       "opticsDiff": null
     },
     "zh_light_1440": {
-      "labelCount": 58,
+      "labelCount": 67,
       "issues": [],
       "dimChecks": [
         {
@@ -674,7 +674,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 3698
+        "mapHrefLength": 204126
       },
       "scrollW": 1440,
       "clientW": 1440,
@@ -682,7 +682,7 @@
       "opticsDiff": null
     },
     "en_light_768": {
-      "labelCount": 58,
+      "labelCount": 67,
       "issues": [],
       "dimChecks": [
         {
@@ -842,7 +842,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 5362
+        "mapHrefLength": 153346
       },
       "scrollW": 768,
       "clientW": 768,
@@ -850,7 +850,7 @@
       "opticsDiff": null
     },
     "zh_dark_768": {
-      "labelCount": 58,
+      "labelCount": 67,
       "issues": [],
       "dimChecks": [
         {
@@ -1010,7 +1010,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 5362
+        "mapHrefLength": 153346
       },
       "scrollW": 768,
       "clientW": 768,
@@ -1018,7 +1018,7 @@
       "opticsDiff": null
     },
     "en_light_390": {
-      "labelCount": 59,
+      "labelCount": 68,
       "issues": [],
       "dimChecks": [
         {
@@ -1178,7 +1178,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 5418
+        "mapHrefLength": 150446
       },
       "scrollW": 390,
       "clientW": 390,
@@ -1186,7 +1186,7 @@
       "opticsDiff": null
     },
     "zh_dark_390": {
-      "labelCount": 59,
+      "labelCount": 68,
       "issues": [],
       "dimChecks": [
         {
@@ -1346,7 +1346,7 @@
         "frostedFilter": "blur(8px) saturate(1.6)",
         "displacementMaps": 3,
         "specular": 1,
-        "mapHrefLength": 5418
+        "mapHrefLength": 150446
       },
       "scrollW": 390,
       "clientW": 390,
@@ -1360,7 +1360,7 @@
       {
         "name": "en_light_1440: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "58 labels"
+        "detail": "67 labels"
       },
       {
         "name": "en_light_1440: no horizontal overflow",
@@ -1385,17 +1385,17 @@
       {
         "name": "en_light_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+        "detail": "displacementMaps 3, specular 1, map 204126 chars"
       },
       {
         "name": "en_light_1440: Lab 7 liquid vs frosted rendered pixels differ",
         "ok": true,
-        "detail": "{\"w\":281,\"h\":137,\"meanAbsDiff\":12.15}"
+        "detail": "{\"w\":281,\"h\":137,\"meanAbsDiff\":12.32}"
       },
       {
         "name": "zh_dark_1440: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "58 labels"
+        "detail": "67 labels"
       },
       {
         "name": "zh_dark_1440: no horizontal overflow",
@@ -1425,7 +1425,7 @@
       {
         "name": "zh_dark_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+        "detail": "displacementMaps 3, specular 1, map 204126 chars"
       },
       {
         "name": "zh_dark_1440: Lab 7 liquid vs frosted rendered pixels differ",
@@ -1435,7 +1435,7 @@
       {
         "name": "en_dark_1440: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "58 labels"
+        "detail": "67 labels"
       },
       {
         "name": "en_dark_1440: no horizontal overflow",
@@ -1465,12 +1465,12 @@
       {
         "name": "en_dark_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+        "detail": "displacementMaps 3, specular 1, map 204126 chars"
       },
       {
         "name": "zh_light_1440: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "58 labels"
+        "detail": "67 labels"
       },
       {
         "name": "zh_light_1440: no horizontal overflow",
@@ -1495,12 +1495,12 @@
       {
         "name": "zh_light_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+        "detail": "displacementMaps 3, specular 1, map 204126 chars"
       },
       {
         "name": "en_light_768: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "58 labels"
+        "detail": "67 labels"
       },
       {
         "name": "en_light_768: no horizontal overflow",
@@ -1525,12 +1525,12 @@
       {
         "name": "en_light_768: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 5362 chars"
+        "detail": "displacementMaps 3, specular 1, map 153346 chars"
       },
       {
         "name": "zh_dark_768: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "58 labels"
+        "detail": "67 labels"
       },
       {
         "name": "zh_dark_768: no horizontal overflow",
@@ -1560,12 +1560,12 @@
       {
         "name": "zh_dark_768: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 5362 chars"
+        "detail": "displacementMaps 3, specular 1, map 153346 chars"
       },
       {
         "name": "en_light_390: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "59 labels"
+        "detail": "68 labels"
       },
       {
         "name": "en_light_390: no horizontal overflow",
@@ -1590,12 +1590,12 @@
       {
         "name": "en_light_390: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 5418 chars"
+        "detail": "displacementMaps 3, specular 1, map 150446 chars"
       },
       {
         "name": "zh_dark_390: 0 label overlaps / clipping / viewport overflow",
         "ok": true,
-        "detail": "59 labels"
+        "detail": "68 labels"
       },
       {
         "name": "zh_dark_390: no horizontal overflow",
@@ -1625,7 +1625,7 @@
       {
         "name": "zh_dark_390: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
         "ok": true,
-        "detail": "displacementMaps 3, specular 1, map 5418 chars"
+        "detail": "displacementMaps 3, specular 1, map 150446 chars"
       }
     ]
   }

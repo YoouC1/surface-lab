@@ -844,3 +844,128 @@ input[type='range'].range:focus-visible {
   border-color: var(--sl-hairline-strong);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
+
+/* ------------------------------------------------------------------ */
+/* Phase 2 — contrast toggle, engineering notes, token-safe code       */
+/* ------------------------------------------------------------------ */
+
+.contrast-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 12px;
+}
+
+.contrast-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--sl-ink-soft);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+}
+
+.contrast-toggle:hover {
+  color: var(--sl-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contrast-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 3px;
+  border: 1px solid var(--sl-hairline-strong);
+  background: var(--sl-specimen);
+  font-family: var(--sl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sl-muted);
+}
+
+.contrast-pill[data-state='before'] {
+  border-color: var(--sl-ink);
+  color: var(--sl-ink);
+}
+
+.depth-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in oklch, var(--sl-ink) 10%, transparent);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--sl-muted);
+}
+
+.depth-note b {
+  color: var(--sl-ink-soft);
+  font-weight: 600;
+}
+
+.probe-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  margin-top: 6px;
+  font-family: var(--sl-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--sl-ink-soft);
+}
+
+.probe-readout span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Token-safe code: never break inside a value; scroll horizontally when needed. */
+.codeblock pre,
+.code-pane {
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sl-hairline-strong) transparent;
+}
+
+.codeblock pre::-webkit-scrollbar,
+.code-pane::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.codeblock pre::-webkit-scrollbar-thumb,
+.code-pane::-webkit-scrollbar-thumb {
+  background: var(--sl-hairline-strong);
+  border-radius: 99px;
+}
+
+.codeblock pre::-webkit-scrollbar-track,
+.code-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-scroll-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  pointer-events: none;
+  font-family: var(--sl-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sl-muted);
+  opacity: 0.7;
+}

@@ -30,3 +30,4 @@ npm-debug.log*
 # phase audit scratch (not for commit)
 docs/audit-phase1/
 docs/upgrade-phase1-visual-craft.md
+docs/upgrade-phase2-engineering-depth.md

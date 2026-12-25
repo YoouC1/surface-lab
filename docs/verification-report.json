@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T14:58:52.651Z",
+  "generatedAt": "2026-12-25T16:29:04.719Z",
   "total": 27,
   "failed": 0,
   "results": [
@@ -91,7 +91,7 @@
     {
       "name": "export \"svg\" copies non-empty text",
       "ok": true,
-      "detail": "复制 SVG 滤镜: 2310 chars"
+      "detail": "复制 SVG 滤镜: 89457 chars"
     },
     {
       "name": "export \"share\" copies non-empty text",
@@ -101,7 +101,7 @@
     {
       "name": "all five text exports produced output",
       "ok": true,
-      "detail": "{\"复制 CSS\":3645,\"复制 Tailwind v4\":3069,\"复制 JSON\":11253,\"复制 SVG 滤镜\":2310,\"复制分享链接\":268}"
+      "detail": "{\"复制 CSS\":3645,\"复制 Tailwind v4\":3069,\"复制 JSON\":11253,\"复制 SVG 滤镜\":89457,\"复制分享链接\":268}"
     },
     {
       "name": "PNG specimen downloads a non-empty image",

@@ -3,7 +3,7 @@ import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { elevationScale } from '../core/shadow';
 import { round } from '../core/color';
-import { LabFrame, LabSection, Slider, Switch } from '../components/ui';
+import { ContrastRow, LabFrame, LabSection, Slider, Switch } from '../components/ui';
 import { AnnoLabel, Leader } from '../components/annotations';
 
 const LEVELS = [0, 1, 2, 3, 4, 5];
@@ -13,6 +13,7 @@ export function Lab4DarkDepth() {
   const c = t.labs.l4;
   const s = useAppState((st) => st.l4);
   const preset = useAppState((st) => st.l3.preset);
+  const [before, setBefore] = useState(false);
 
   const darkL = (i: number) => round(0.3 + i * s.step, 4);
   const rimAlpha = (i: number) => round(Math.min(0.65, (0.025 + 0.055 * i) * s.rim), 3);
@@ -70,7 +71,8 @@ export function Lab4DarkDepth() {
       takeaway={c.takeaway}
     >
       <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l4', { step: 0.035, rim: 0.5, hairline: 0.5, shadow: true })}>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <ContrastRow before={before} onToggle={() => setBefore((v) => !v)} label={c.toggleLabel} note={before ? c.beforeNote : c.afterNote} />
+        <div className="grid gap-4 lg:grid-cols-2" data-contrast={before ? 'before' : 'after'}>
           {/* Light side */}
           <div className="relative overflow-hidden rounded-[10px] border border-hairline p-4" style={{ background: 'oklch(0.92 0.003 90)' }}>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.5 0.005 90)' }}>
@@ -113,9 +115,11 @@ export function Lab4DarkDepth() {
               <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.68 0.004 270)' }}>
                 {c.darkSide}
               </span>
-              <AnnoLabel className="anno anno-box" style={{ opacity: 1 }}>
-                <span ref={labelRef}>{c.rimCallout}</span>
-              </AnnoLabel>
+              {!before ? (
+                <AnnoLabel className="anno anno-box" style={{ opacity: 1 }}>
+                  <span ref={labelRef}>{c.rimCallout}</span>
+                </AnnoLabel>
+              ) : null}
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {LEVELS.map((i) => {
@@ -127,13 +131,22 @@ export function Lab4DarkDepth() {
                       ref={i === 5 ? l5Ref : undefined}
                       data-specimen="dark-tile"
                       className="relative flex h-[74px] w-full flex-col justify-between rounded-xl p-2"
-                      style={{
-                        background: `oklch(${darkL(i)} 0.006 270)`,
-                        border: `1px solid oklch(1 0 0 / ${round(ha + 0.04, 3)})`,
-                        boxShadow: s.shadow
-                          ? `inset 0 1px 0 oklch(1 0 0 / ${ra}), inset 0 0 0 1px oklch(1 0 0 / 0.04), 0 ${4 + i * 2}px ${10 + i * 4}px -2px rgb(0 0 0 / ${round(0.5 * (1 - i * 0.1), 2)})`
-                          : `inset 0 1px 0 oklch(1 0 0 / ${ra}), inset 0 0 0 1px oklch(1 0 0 / 0.04)`,
-                      }}
+                      style={
+                        before
+                          ? {
+                              // Before: the flipped light-mode recipe — no lightness step, no rim, just a black shadow
+                              background: 'oklch(0.3 0.004 270)',
+                              border: '1px solid oklch(1 0 0 / 0.06)',
+                              boxShadow: i === 0 ? 'none' : `0 ${4 + i * 2}px ${14 + i * 5}px ${round(0.28 + i * 0.04, 2)}px rgb(0 0 0 / 0.55)`,
+                            }
+                          : {
+                              background: `oklch(${darkL(i)} 0.006 270)`,
+                              border: `1px solid oklch(1 0 0 / ${round(ha + 0.04, 3)})`,
+                              boxShadow: s.shadow
+                                ? `inset 0 1px 0 oklch(1 0 0 / ${ra}), inset 0 0 0 1px oklch(1 0 0 / 0.04), 0 ${4 + i * 2}px ${10 + i * 4}px -2px rgb(0 0 0 / ${round(0.5 * (1 - i * 0.1), 2)})`
+                                : `inset 0 1px 0 oklch(1 0 0 / ${ra}), inset 0 0 0 1px oklch(1 0 0 / 0.04)`,
+                            }
+                      }
                     >
                       <span
                         className="h-1.5 w-8 rounded-full"
@@ -151,7 +164,7 @@ export function Lab4DarkDepth() {
               })}
             </div>
 
-            {leader ? (
+            {leader && !before ? (
               <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${leader.w} ${leader.h}`} aria-hidden="true">
                 <Leader from={leader.from} to={leader.to} />
               </svg>

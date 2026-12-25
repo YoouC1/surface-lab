@@ -103,6 +103,12 @@ More captures (full-page, 360 px drawer) are in [`docs/screenshots/`](docs/scree
 - Typography: 680px measure, 17px/1.75 prose with `text-wrap: pretty`, `hanging-punctuation`, and CJK `font-feature-settings: "halt"`; code previews wrap instead of clipping.
 - Automated geometry + optics audit: `npm run audit:geometry` (54 checks across 8 viewport/theme/language combos).
 
+## Engineering depth (Phase 2)
+
+- **One-click contrasts:** every lab has a quiet before/after toggle that flips the *same* specimen to the naive recipe (why a shadow is two layers, why black shadows vanish on dark, why blur alone doesn't make text readable, why liquid glass bends at the rim) — state stays local, share-URL keys unchanged.
+- **Measured, not slogans:** a frame-timing probe in Lab 2 compares animating `box-shadow` with cross-fading a pre-painted shadow layer (labelled “measured in this browser”); Lab 6 prints the backdrop read-area arithmetic (`w + 6·blur` × `h + 6·blur`, Chromium ≈ 3× radius per side, Will Chan 2026); Lab 4 carries production teardowns (Atlassian, Persona); Lab 6/7 honour `prefers-reduced-transparency`.
+- **Export = screen:** the SVG export now embeds the same SDF lens map (pure-TS PNG encoder, canonical 160×100), three-pass chromatic dispersion and specular rim that Lab 7 renders. `npm run audit:phase2` gates contrasts, dark shadow band, lens structure, prose truth, token-safe code and share-key stability.
+
 ## Tech stack
 
 - **AWS Amplify Gen 3** (`amplify.jsonc`, `aws amplifygen3`, `@aws-amplifygen3/backend-client-js`) — Hosting + Managed Postgres + PostgREST Data API + Row Level Security.
