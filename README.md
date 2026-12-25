@@ -1,18 +1,57 @@
 # Surface & Light Lab · 界面光影与层级实验室
 
-> **English** · [中文](#中文说明)
->
-> An interactive, bilingual design-engineering essay about how interfaces create depth — light, shadow, elevation, dark-mode surfaces, coloured shadows, backdrop blur and glass refraction — with **8 live, tactile labs** and an **export suite** that turns what you tune into production-ready code.
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![AWS Amplify Gen 3](https://img.shields.io/badge/AWS%20Amplify-Gen%203%20Live-FF9900?logo=amazonaws&logoColor=white)](https://preview-p7ul--surface-lab.amplify.app)
+[![Region: ap-southeast-2](https://img.shields.io/badge/Region-ap--southeast--2-232F3E.svg)](docs/aws-amplify-proof/amplify-deployment-proof.txt)
+[![Free Tier: $0.00/mo](https://img.shields.io/badge/AWS%20Cost-%240.00%2Fmo%20Free%20Tier-16a34a.svg)](docs/aws-amplify-proof/cost-breakdown.md)
 
-![Surface & Light Lab — desktop, light](docs/screenshots/en_light_desktop.png)
+> **Live Demo (AWS Amplify Gen 3):** [English](https://preview-p7ul--surface-lab.amplify.app) · [中文](https://preview-p7ul--surface-lab.amplify.app/zh/)  
+> **Jump to:** **English** · [中文说明](#中文说明)
+>
+> An interactive, bilingual design-engineering essay about how interfaces create depth — light, shadow, elevation, dark-mode surfaces, coloured shadows, backdrop blur and glass refraction — with **8 live, tactile labs**, an **export suite**, and a full-stack **Cloud Surface Preset Gallery** powered by **AWS Amplify Gen 3 (Managed Postgres + PostgREST Data API + Row Level Security)**.
+
+![Surface & Light Lab — Cloud Surface Preset Gallery live on AWS Amplify Gen 3](docs/screenshots/live_amplify_cloud_gallery.png)
 
 ## What it is
 
 A touchable book about light. The essay is set in monochrome OKLCH paper surfaces, with a fixed chapter TOC, EN / 中文 routing without reload, a flash-free light/dark theme, and **one bright-red accent reserved exclusively for live technical annotations** (light vectors, measurement guides, readouts, contrast calls).
 
-Every lab carries its state into the next, into the shareable URL, and into the export workbench.
+Every lab carries its state into the next, into the shareable URL, into the export workbench, and into the **AWS Amplify Gen 3 Cloud Surface Preset Gallery** where designers can publish, browse, upvote, and deep-link (`?preset=<slug>`) full 8-lab recipes.
 
-## The eight labs
+## AWS Amplify Gen 3 Full-Stack Architecture
+
+Deployed in **`ap-southeast-2` (Sydney)** on the **AWS Amplify Gen 3 Basic Plan (Free Tier, $0.00/mo)** using the official **AWS Agent Toolkit `aws-amplify` v3 skill**:
+
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│  Browser (Vite 7 + React 19 + TypeScript + Tailwind CSS v4)             │
+│  • 8 real-time optical/shadow/refraction labs (60 fps client-side)      │
+│  • @aws-amplifygen3/backend-client-js (createClient + publishable key)  │
+│  • Graceful offline/localStorage fallback when backend env is unset     │
+└───────────────────────────────┬──────────────────────────────────────────┘
+                                │ HTTPS (SPA + PostgREST Data API)
+┌───────────────────────────────▼──────────────────────────────────────────┐
+│  AWS Amplify Gen 3 (ap-southeast-2 · Managed WAF · SCOPED IAM Role)     │
+│  ├── Web Hosting & Global CDN (dist/, spa_fallback: "/index.html")      │
+│  └── Managed Postgres Backend (maxBackendCapacityUnits: 1, Free Tier)   │
+│      ├── migrations/20261225140000_create_surface_presets.sql           │
+│      │   • public.surface_presets (UUID PK, slug, state_query, JSONB)   │
+│      │   • Row Level Security (RLS) enabled + explicit column grants    │
+│      │     (anon/authenticated UPDATE restricted solely to likes_count) │
+│      └── migrations/20261225140100_seed_curated_presets.sql             │
+│          • Idempotent editorial starter recipes                         │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+### AWS Agent Toolkit & Amplify Skill Usage Proof
+
+All deployment, schema migration, RLS security lint, and live E2E verification artifacts are preserved in [`docs/aws-amplify-proof/`](docs/aws-amplify-proof/):
+
+- [`docs/aws-amplify-proof/agent-toolkit-skills.txt`](docs/aws-amplify-proof/agent-toolkit-skills.txt) — `aws agent-toolkit list-installed-skills` output, `aws-amplify` v3 skill metadata, and references consulted.
+- [`docs/aws-amplify-proof/amplify-deployment-proof.txt`](docs/aws-amplify-proof/amplify-deployment-proof.txt) — sanitized `aws sts get-caller-identity`, `aws amplifygen3 deploy`, migration list, `db lint`, HTTP 200 headers, and headless Chrome live Postgres E2E round-trip results.
+- [`docs/aws-amplify-proof/cost-breakdown.md`](docs/aws-amplify-proof/cost-breakdown.md) — complete Free Tier resource inventory and projected **$0.00/month** cost breakdown.
+
+## The eight labs + Cloud Preset Gallery
 
 | # | Lab | What you can do |
 | --- | --- | --- |
@@ -24,6 +63,7 @@ Every lab carries its state into the next, into the shareable URL, and into the 
 | 6 | **Backdrop Blur & Scrim Readability** | Drag a glass panel over stripes, checker, gradient or a procedurally drawn photo scene; live WCAG 2.x and APCA Lc readouts on the sampled composited colour. |
 | 7 | **Glass & Refraction Optics** | Frosted Glass vs Liquid Glass (SVG `feTurbulence` → `feDisplacementMap` → `feGaussianBlur`), with refraction scale, edge lensing, specular border, grain and a runtime-checked fallback. |
 | 8 | **Unified Component Stage** | A miniature app — sidebar, cards, command palette, modal, toast — in Light and Dark, running on your preset, elevation scale, tint, rim light and glass settings. |
+| 9 | **Cloud Surface Preset Gallery** | Publish your tuned 8-lab recipe to AWS Amplify Gen 3 Managed Postgres, browse by Newest or Most Upvoted, upvote via RLS column grants, load into all labs, or share `?preset=<slug>` links. |
 
 ## Export suite
 
@@ -37,6 +77,10 @@ Everything reflects the **live** lab state:
 - **Export PNG Specimen Card** — a 1600×900 canvas-rendered share card with specimen, red annotations, parameters and CJK support.
 
 ## Screenshots
+
+| Live AWS Amplify · EN Light (Cloud Gallery) | Live AWS Amplify · 中文 Dark (Cloud Gallery) |
+| --- | --- |
+| ![Live Amplify EN](docs/screenshots/live_amplify_cloud_gallery.png) | ![Live Amplify ZH Dark](docs/screenshots/live_amplify_zh_dark_desktop.png) |
 
 | English · light | English · dark |
 | --- | --- |
@@ -52,53 +96,39 @@ More captures (full-page, 360 px drawer) are in [`docs/screenshots/`](docs/scree
 
 ## Tech stack
 
+- **AWS Amplify Gen 3** (`amplify.jsonc`, `aws amplifygen3`, `@aws-amplifygen3/backend-client-js`) — Hosting + Managed Postgres + PostgREST Data API + Row Level Security.
 - **Vite 7** + **React 19** + **TypeScript (strict)** — `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`.
 - **Tailwind CSS v4** via `@tailwindcss/vite`, CSS-first tokens (`@theme inline`) on top of OKLCH custom properties.
-- **Vitest** + jsdom + Testing Library for unit tests.
-- **playwright-core** driving `/usr/bin/google-chrome` for the browser verification script.
-- No runtime network requests: system font stacks, inline SVG, procedural canvas art.
+- **Vitest** + jsdom + Testing Library for unit tests (39 passing tests).
+- **playwright-core** driving headless Google Chrome for end-to-end verification against both local builds and the live Amplify URL.
 
 ### Project layout
 
-```
+```text
+amplify.jsonc  AWS Amplify Gen 3 app, SPA fallback, and Free Tier Postgres config
+migrations/    Ordered SQL migrations (table, indexes, RLS policies, curated seed)
 src/
   core/        colour (sRGB ↔ OKLab ↔ OKLCH, WCAG, APCA), shadow math, URL state, export generators, store
   i18n/        typed en / zh dictionaries + context
   components/  sidebar, controls, code block, toast, icons
-  labs/        Lab1Light … Lab8Stage, ExportWorkbench
-  lib/         clipboard, PNG card renderer, element-size hook
-tests/         Vitest unit tests for the core
+  labs/        Lab1Light … Lab8Stage, ExportWorkbench, CloudPresetGallery
+  lib/         amplifyBackend (Gen 3 SDK + offline fallback), clipboard, PNG card renderer, element-size hook
+tests/         Vitest unit tests (core math + Cloud Preset Gallery)
 scripts/       verify.mjs — headless Chrome verification + screenshots
-docs/          VERIFICATION.md, verification-report.json, screenshots/
+docs/          aws-amplify-proof/, VERIFICATION.md, verification-report.json, screenshots/
 ```
 
-## Local development
+## Local development & AWS Amplify deployment
 
 ```bash
 npm install
-npm run dev        # Vite dev server
-npm run build      # tsc --noEmit && vite build
-npm run preview    # serve the production build on :4173
+npm run dev                                     # Vite dev server (graceful local fallback)
+npx tsc --noEmit && npm test                    # Type check + 39 unit tests
+npm run build                                   # Production bundle -> dist/
+aws amplifygen3 deploy --region ap-southeast-2  # Deploy web + Postgres migrations
 ```
 
-Routes: English at `/`, Chinese at `/zh/` (also accepts `/zh`). The SPA fallback is handled by `vercel.json` in production and by the verification server locally.
-
-## Testing & verification
-
-```bash
-npx tsc --noEmit
-npm test
-npm run build
-node scripts/verify.mjs      # uses /usr/bin/google-chrome, writes docs/screenshots/ + docs/verification-report.json
-```
-
-The browser script checks `/`, `/zh`, `/zh/` in light and dark at 1440 px and 390 px, verifies zero console / page errors and zero failed requests, exercises the theme toggle, language switch with state preservation, every export button, the PNG download, share-URL restoration and 360 px overflow. Full results and known limitations are in [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
-
-## Deployment notes
-
-- **Vercel** — framework `vite`, build `npm run build`, output `dist`. `vercel.json` already keeps SPA rewrites for `/`, `/zh`, `/zh/` and any non-asset path, with long-lived cache headers for `/assets/*`.
-- **Any static host** — serve `dist/` and rewrite unknown paths to `index.html`.
-- `index.html` ships placeholder `https://surface-light-lab.vercel.app` URLs for `canonical` and `hreflang`; canonical is corrected at runtime, so update the static tags if you deploy to another domain.
+Routes: English at `/`, Chinese at `/zh/` (also accepts `/zh`). SPA fallback is configured via `"spa_fallback": "/index.html"` in `amplify.jsonc`.
 
 ## License
 
@@ -108,37 +138,29 @@ The browser script checks `/`, `/zh`, `/zh/` in light and dark at 1440 px and 39
 
 ## 中文说明
 
-> 一篇可以动手的交互式设计工程长文：讲界面如何营造深度——光、阴影、层级、暗色表面、彩色阴影、背景模糊与玻璃折射——内含 **8 个实时实验室** 与一套 **导出工作台**，把调好的参数直接变成可上线的代码。
+> **线上地址（AWS Amplify Gen 3）：** [中文版](https://preview-p7ul--surface-lab.amplify.app/zh/) · [English](https://preview-p7ul--surface-lab.amplify.app)
+>
+> 一篇可以动手的交互式设计工程长文：讲界面如何营造深度——光、阴影、层级、暗色表面、彩色阴影、背景模糊与玻璃折射——内含 **8 个实时实验室**、**导出工作台**，以及基于 **AWS Amplify Gen 3（托管 Postgres + PostgREST Data API + 行级安全 RLS）** 的**云端光影配方库**。
 
-![界面光影与层级实验室 — 桌面 · 浅色](docs/screenshots/zh_light_desktop.png)
+![云端光影配方库 — AWS Amplify Gen 3 深色模式实机截图](docs/screenshots/live_amplify_zh_dark_desktop.png)
 
 ### 特色
 
-- **双语即时切换**：英文位于 `/`，中文位于 `/zh/`（同时兼容 `/zh`）。切换语言通过 History API 完成，不刷新页面，并完整保留全部实验室状态、主题与当前位置；`lang`、标题、描述、canonical 与 `hreflang` 同步更新。
+- **全栈 AWS Amplify Gen 3 云端配方库**：使用 `aws amplifygen3` 与 `@aws-amplifygen3/backend-client-js` 接入托管 Postgres（`ap-southeast-2`），通过 SQL 迁移创建 `public.surface_presets` 并启用行级安全（RLS）与列级更新授权（匿名仅可更新 `likes_count`），支持发布、排序、赞同、一键加载与 `?preset=<slug>` 深度分享，并具备优雅的离线本地回退能力。
+- **双语即时切换**：英文位于 `/`，中文位于 `/zh/`（`amplify.jsonc` 已配置 `spa_fallback`）。切换语言不刷新页面，完整保留全部实验室状态与主题。
 - **单一红色强调**：所有表面采用 OKLCH 单色纸感配色，亮红只用于实时技术标注——光线向量、测量辅助线、数值读数与对比度判定。
-- **8 个实验室**：光源与阴影解剖、单层 vs 多层阴影、层级刻度 0–5、暗色深度与边缘高光、OKLCH 彩色阴影、背景模糊与遮罩可读性（WCAG + APCA 实时读数）、毛玻璃与折射光学（SVG 滤镜 + 优雅降级）、组件舞台。
-- **导出套件**：CSS 自定义属性、Tailwind v4 `@theme`、W3C DTCG 设计令牌 JSON、SVG 折射滤镜、可分享且带版本的 URL（`v=1`）、1600×900 PNG 标本卡片（支持中文渲染）。
-- **主题**：浅色 / 深色切换，写入 `localStorage`，首次访问尊重 `prefers-color-scheme`，引导脚本在首帧前应用主题，无闪烁。
-
-### 技术栈
-
-Vite 7 · React 19 · TypeScript（strict）· Tailwind CSS v4 · Vitest · playwright-core（无头 Chrome 验证）。核心数学（sRGB ↔ OKLab ↔ OKLCH、WCAG 2.x、APCA-W3 0.1.9、阴影模型、URL 编解码、导出生成器）全部为纯函数并有单元测试。
+- **8 个实验室 + 导出套件**：光源与阴影、多层阴影、层级刻度 0–5、暗色深度与边缘光、OKLCH 彩色阴影、模糊与遮罩（WCAG + APCA）、折射光学、组件舞台，支持导出 CSS、Tailwind v4、W3C DTCG JSON、SVG 滤镜、版本化 URL 与 1600×900 PNG 标本卡。
+- **AWS Free Tier 零成本设计**：严格限制在 Basic 免费计划（`maxBackendCapacityUnits: 1`、`backupRetentionDays: 1`、无付费实例），详见 [`docs/aws-amplify-proof/cost-breakdown.md`](docs/aws-amplify-proof/cost-breakdown.md)。
 
 ### 本地运行与验证
 
 ```bash
 npm install
 npm run dev              # 本地开发
-npm run build            # tsc --noEmit && vite build
-npm test                 # 35 个单元测试
-node scripts/verify.mjs  # 浏览器验证，截图写入 docs/screenshots/
+npx tsc --noEmit         # 严格 TypeScript 检查
+npm test                 # 39 个单元测试
+npm run build            # 构建 dist/
 ```
-
-详细结果与已知限制见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
-
-### 部署
-
-`vercel.json` 已配置 Vite 构建与 `/`、`/zh`、`/zh/` 的 SPA 重写；任意静态托管只需把未知路径回退到 `index.html`。
 
 ### 许可
 

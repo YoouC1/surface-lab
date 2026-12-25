@@ -1,0 +1,41 @@
+# AWS Agent Toolkit & aws-amplify Skill Installation Proof
+Captured: 2026-12-25 (UTC+8, Asia/Shanghai)
+
+## Command: aws --version
+aws-cli/2.44.8 Python/3.14.10 Linux/6.12.115+ exe/x86_64.debian.13
+
+## Command: aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Cursor",
+            "name": "aws-amplify",
+            "path": "/home/box/.cursor/skills/aws-amplify/SKILL.md"
+        },
+        {
+            "agent": "Pi",
+            "name": "aws-amplify",
+            "path": "/home/box/.pi/agent/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+## Skill Metadata (.aws-skill-metadata)
+{"version": "v3"}
+
+## Skill Reference Files Consulted (AWS Amplify Gen 3 v3)
+- SKILL.md (version: 3)
+- references/getting-started.md
+- references/core-app.md
+- references/core-env.md
+- references/core-routes.md
+- references/deployment-deploy.md
+- references/backend-start.md
+- references/backend-add.md
+- references/backend-available.md
+- references/backend-deploy.md
+- references/backend-sdk-client.md
+- references/backend-auth-grants-rls.md
+- references/backend-auth-policies.md
+- references/backend-migrations-create.md
+- references/backend-page-with-login.md

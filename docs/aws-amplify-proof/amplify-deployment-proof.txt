@@ -1,0 +1,82 @@
+# AWS Amplify Gen 3 Deployment & Live Verification Proof
+Captured: 2026-12-25 (UTC+8, Asia/Shanghai)
+App Name: surface-lab
+Region: ap-southeast-2 (Sydney)
+Live Public URL: https://preview-p7ul--surface-lab.amplify.app
+Console Monitor URL: https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/surface-lab/deployments/preview/anoiqhrhh7
+Deployment ID: anoiqhrhh7
+Environment: preview (AUTO_ROUTE_TO_LATEST)
+
+## 1. AWS Caller Identity (aws sts get-caller-identity)
+{
+    "Account": "062472745494",
+    "Arn": "arn:aws:sts::062472745494:assumed-role/AccountFullAccessRole/9458f468-f031-70eb-b105-1e8f89aa061f"
+}
+
+## 2. Amplify Gen 3 Deploy Summary (aws amplifygen3 deploy --region ap-southeast-2)
+- App ARN: arn:aws:amplifygen3:ap-southeast-2:062472745494:app/surface-lab
+- Migrations applied: 2 applied (4m 41s)
+  - 20261225140000_create_surface_presets (applied)
+  - 20261225140100_seed_curated_presets (applied)
+- Web build: Built in 11s (npm ci && npm run build -> dist/)
+- Deploy: Deployed in 1.3s (Total 4m 56s)
+- Backend status: READY on branch source-upload; /health answers 200 after 1s
+- Site status: https://preview-p7ul--surface-lab.amplify.app answers 200 after 2s
+- Managed WAF Firewall: Secured by default
+- IAM Role Mode: SCOPED (least-privilege session policy)
+
+## 3. HTTP 200 Verification (curl -sI)
+HTTP/2 200 
+server: CloudFront
+content-type: text/html
+content-length: 2568
+date: Fri, 25 Dec 2026 14:09:14 GMT
+etag: "e341c6a883cdbe3ca93c99247919e6d0"
+cache-control: no-cache
+x-amplify-cache: Miss
+accept-ranges: bytes
+x-cache: Miss from cloudfront
+via: 1.1 797df79630b7d1b80c027735720fa8a4.cloudfront.net (CloudFront)
+x-amz-cf-pop: IAD61-P14
+x-amz-cf-id: GkTcfUEX7Qo3RJDG58kdBn6tyGcPRTge05YzWAOjMDEq0pzRCl06gg==
+age: 0
+x-content-type-options: nosniff
+--- /zh/ ---
+HTTP/2 200 
+server: CloudFront
+content-type: text/html
+content-length: 2568
+date: Fri, 25 Dec 2026 14:09:14 GMT
+etag: "e341c6a883cdbe3ca93c99247919e6d0"
+cache-control: no-cache
+x-amplify-cache: Miss
+accept-ranges: bytes
+x-cache: Miss from cloudfront
+
+## 4. Database Security Lint (aws amplifygen3 db lint --env preview --region ap-southeast-2)
+- All tables in public schema have Row Level Security (RLS) enabled.
+- Explicit column-level UPDATE grant restricts anonymous updates solely to likes_count.
+- 0 errors; 1 expected informational warning on public community upvote policy (public_upvote_surface_presets).
+
+## 5. Headless Chrome Live E2E Verification (https://preview-p7ul--surface-lab.amplify.app)
+PASS  Live EN HTTP 200 — status=200
+PASS  Cloud backend badge shows Live Postgres — Amplify Gen 3 · Live Postgres
+PASS  Curated Postgres presets loaded (>=3) — count=3
+PASS  Published new recipe to Amplify Postgres — slug=amplify-e2e-smoke-7441-ib43
+PASS  Recipe persisted in Postgres across full reload — Amplify E2E Smoke 7441
+PASS  Upvote persisted via RLS column grant — ▲ 1
+PASS  Live /zh/ SPA fallback HTTP 200 — status=200
+PASS  ZH localized Cloud Gallery heading rendered — 云端光影配方库
+PASS  Zero console errors on live Amplify site
+PASS  Zero page errors on live Amplify site
+CREATED_SLUG=amplify-e2e-smoke-7441-ib43
+
+## 6. Post-E2E Database State (smoke test row cleaned up by exact slug)
+DELETE 1
+
+slug                   title                            likes_count
+---------------------  -------------------------------  -----------
+editorial-paper-light  Editorial Paper · Crisp Contact  14         
+obsidian-rim-dark      Obsidian Rim · Dark Step 0.07    11         
+cobalt-liquid-glass    Cobalt Liquid Glass · APCA Safe  9          
+(3 rows)

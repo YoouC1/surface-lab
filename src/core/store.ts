@@ -102,6 +102,13 @@ export function resetLab(key: 'l1' | 'l2' | 'l3' | 'l4' | 'l5' | 'l6' | 'l7' | '
   setAppState((prev) => ({ ...prev, [key]: { ...DEFAULT_STATE[key] } }));
 }
 
+export function loadState(next: AppState) {
+  state = structuredCloneState(next);
+  applyThemeToDom(state.theme);
+  persistTheme(state.theme);
+  emit();
+}
+
 export function resetAll(keepTheme = true) {
   const fresh = structuredCloneState(DEFAULT_STATE);
   if (keepTheme) fresh.theme = state.theme;

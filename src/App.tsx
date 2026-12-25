@@ -12,6 +12,7 @@ import { Lab6BlurScrim } from './labs/Lab6BlurScrim';
 import { Lab7Refraction } from './labs/Lab7Refraction';
 import { Lab8Stage } from './labs/Lab8Stage';
 import { ExportWorkbench } from './labs/ExportWorkbench';
+import { CloudPresetGallery } from './labs/CloudPresetGallery';
 
 function langFromPath(pathname: string): Lang {
   return /^\/zh(\/|$)/i.test(pathname) ? 'zh' : 'en';
@@ -309,6 +310,7 @@ function Essay() {
         <Lab7Refraction />
         <Lab8Stage />
         <ExportWorkbench />
+        <CloudPresetGallery />
         <References />
         <Footer />
       </div>
