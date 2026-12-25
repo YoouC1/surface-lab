@@ -4,6 +4,7 @@ import { setLab, useAppState } from '../core/store';
 import { apcaLc, clamp, contrastRatio, mixRgb, rgbToCss, type RGB } from '../core/color';
 import { BLUR_BACKDROPS, type BlurBackdrop } from '../core/state';
 import { LabFrame, LabSection, Segmented, Slider } from '../components/ui';
+import { AnnoLabel } from '../components/annotations';
 
 const CW = 640;
 const CH = 360;
@@ -254,11 +255,12 @@ export function Lab6BlurScrim() {
       takeaway={c.takeaway}
     >
       <LabFrame
-        title={c.title}
+        fig={c.fig}
+        caption={c.caption}
         onReset={() => setLab('l6', { blur: 14, saturate: 1.6, scrim: 0.35, scrimColor: 'light', backdrop: 'gradient', x: 50, y: 50 })}
       >
         <div
-          className="relative w-full overflow-hidden rounded-xl border border-hairline"
+          className="lab-stage relative w-full overflow-hidden"
           style={{ height: 360, background: sceneBg }}
         >
           <canvas ref={canvasRef} width={CW} height={CH} className="absolute inset-0 h-full w-full" aria-hidden="true" />
@@ -277,8 +279,8 @@ export function Lab6BlurScrim() {
             aria-hidden="true"
           />
           <span
-            className="anno anno-box pointer-events-none absolute"
-            style={{ left: `calc(${s.x - (PANEL_W * 100) / 2}% + 4px)`, top: `calc(${s.y - (PANEL_H * 100) / 2}% - 22px)` }}
+            className="anno anno-box pointer-events-none absolute left-3 top-3"
+            data-anno
             aria-hidden="true"
           >
             {c.sampleRegion} {metrics ? rgbToCss(metrics.region) : '—'}
@@ -323,27 +325,27 @@ export function Lab6BlurScrim() {
           </div>
         </div>
 
-        {/* Readouts */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-hairline bg-subtle p-3">
-            <div className="anno">{c.wcag}</div>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-semibold tabular">{wcag.toFixed(2)}:1</span>
+        {/* Readouts — margin annotations, not KPI cards */}
+        <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3 border-t border-hairline pt-3">
+          <div>
+            <AnnoLabel>{c.wcag}</AnnoLabel>
+            <div className="mt-0.5 flex items-baseline gap-2">
+              <span className="text-[22px] font-semibold leading-none tabular">{wcag.toFixed(2)}:1</span>
               <span className="anno">{pass ? c.pass : c.fail}</span>
             </div>
           </div>
-          <div className="rounded-xl border border-hairline bg-subtle p-3">
-            <div className="anno">{c.apca}</div>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-semibold tabular">{lc.toFixed(0)}</span>
+          <div>
+            <AnnoLabel>{c.apca}</AnnoLabel>
+            <div className="mt-0.5 flex items-baseline gap-2">
+              <span className="text-[22px] font-semibold leading-none tabular">{lc.toFixed(0)}</span>
               <span className="anno">{Math.abs(lc) >= 60 ? c.pass : c.fail}</span>
             </div>
           </div>
-          <div className="rounded-xl border border-hairline bg-subtle p-3">
-            <div className="anno">{c.sampleRegion}</div>
-            <div className="mt-2 flex items-center gap-2">
+          <div>
+            <AnnoLabel>{c.composited ?? c.sampleRegion}</AnnoLabel>
+            <div className="mt-1 flex items-center gap-2">
               <span
-                className="h-7 w-7 flex-none rounded-md border border-hairline"
+                className="h-5 w-5 flex-none rounded-[3px] border border-hairline"
                 style={{ background: metrics ? rgbToCss(metrics.composited) : 'transparent' }}
                 aria-hidden="true"
               />

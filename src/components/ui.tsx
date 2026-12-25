@@ -1,9 +1,9 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { useT } from '../i18n';
 import { copyText } from '../lib/clipboard';
-import { IconCheck, IconCopy, IconReset } from './icons';
+import { IconCheck, IconCopy } from './icons';
 import { useToast } from './Toast';
-import { PRESET_IDS, type PresetId } from '../core/shadow';
+import { PRESET_IDS } from '../core/shadow';
 import { setLab, useAppState } from '../core/store';
 
 /* ------------------------------------------------------------------ */
@@ -186,31 +186,30 @@ export function CodeBlock({
 /* ------------------------------------------------------------------ */
 
 export function LabFrame({
-  title,
+  fig,
+  caption,
   onReset,
   children,
 }: {
-  title: string;
+  fig: string;
+  caption: string;
   onReset: () => void;
   children: ReactNode;
 }) {
   const { t } = useT();
   return (
-    <div className="lab-frame">
-      <div className="lab-head">
-        <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
-          <span className="red-pill" aria-hidden="true" />
-          {t.ui.interactive}
-          <span className="hidden text-hairline-strong sm:inline">/</span>
-          <span className="hidden normal-case tracking-normal text-muted sm:inline">{title}</span>
-        </span>
-        <button type="button" className="btn btn-sm btn-ghost" onClick={onReset} aria-label={t.ui.resetAria}>
-          <IconReset width={13} height={13} />
+    <figure className="lab-frame">
+      <div className="lab-body">{children}</div>
+      <figcaption className="plate-foot">
+        <p className="plate-caption">
+          <b>{fig}</b>
+          {caption}
+        </p>
+        <button type="button" className="plate-reset" onClick={onReset} aria-label={t.ui.resetAria}>
           {t.ui.reset}
         </button>
-      </div>
-      <div className="lab-body">{children}</div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -265,13 +264,15 @@ export function PresetPicker() {
   const { t } = useT();
   const preset = useAppState((s) => s.l3.preset);
   return (
-    <Segmented<PresetId>
-      label={t.ui.presets}
-      ariaLabel={t.ui.presets}
-      value={preset}
-      options={PRESET_IDS.map((id) => ({ value: id, label: t.presets[id] }))}
-      onChange={(v) => setLab('l3', { preset: v })}
-    />
+    <div className="field">
+      <span className="field-label">{t.ui.presets}</span>
+      <div className="preset-grid" role="group" aria-label={t.ui.presets}>
+        {PRESET_IDS.map((id) => (
+          <button key={id} type="button" aria-pressed={preset === id} onClick={() => setLab('l3', { preset: id })}>
+            {t.presets[id]}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
-

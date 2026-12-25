@@ -26,3 +26,7 @@ npm-debug.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# phase audit scratch (not for commit)
+docs/audit-phase1/
+docs/upgrade-phase1-visual-craft.md

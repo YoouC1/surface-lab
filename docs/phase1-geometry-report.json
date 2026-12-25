@@ -1,0 +1,1632 @@
+{
+  "generatedAt": "2026-12-25T14:58:53.016Z",
+  "combos": {
+    "en_light_1440": {
+      "labelCount": 58,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+        ],
+        "visible": true,
+        "width": 680
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.24,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 3698
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "consoleErrors": [],
+      "opticsDiff": {
+        "w": 281,
+        "h": 137,
+        "meanAbsDiff": 12.15
+      }
+    },
+    "zh_dark_1440": {
+      "labelCount": 58,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+        ],
+        "visible": true,
+        "width": 680
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.64,
+          "fg": "rgb(58,60,63)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 3698
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "consoleErrors": [],
+      "opticsDiff": {
+        "w": 281,
+        "h": 137,
+        "meanAbsDiff": 12.21
+      }
+    },
+    "en_dark_1440": {
+      "labelCount": 58,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+        ],
+        "visible": true,
+        "width": 680
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.64,
+          "fg": "rgb(58,60,63)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 3698
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "consoleErrors": [],
+      "opticsDiff": null
+    },
+    "zh_light_1440": {
+      "labelCount": 58,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+        ],
+        "visible": true,
+        "width": 680
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.24,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 3698
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "consoleErrors": [],
+      "opticsDiff": null
+    },
+    "en_light_768": {
+      "labelCount": 58,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+        ],
+        "visible": true,
+        "width": 680
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.24,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 5362
+      },
+      "scrollW": 768,
+      "clientW": 768,
+      "consoleErrors": [],
+      "opticsDiff": null
+    },
+    "zh_dark_768": {
+      "labelCount": 58,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+        ],
+        "visible": true,
+        "width": 680
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.64,
+          "fg": "rgb(58,60,63)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 5362
+      },
+      "scrollW": 768,
+      "clientW": 768,
+      "consoleErrors": [],
+      "opticsDiff": null
+    },
+    "en_light_390": {
+      "labelCount": 59,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+        ],
+        "visible": true,
+        "width": 350
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.27,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.24,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(229,228,226)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 5418
+      },
+      "scrollW": 390,
+      "clientW": 390,
+      "consoleErrors": [],
+      "opticsDiff": null
+    },
+    "zh_dark_390": {
+      "labelCount": 59,
+      "issues": [],
+      "dimChecks": [
+        {
+          "section": "intro",
+          "orientation": "h",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-1",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        },
+        {
+          "section": "lab-3",
+          "orientation": "v",
+          "endpointsMatch": true,
+          "refOk": true
+        }
+      ],
+      "heroTags": {
+        "count": 3,
+        "identical": true,
+        "styles": [
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23",
+          "anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+        ],
+        "visible": true,
+        "width": 350
+      },
+      "specimens": [
+        {
+          "section": "lab-1",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-2",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,48)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-3",
+          "ratio": 1.64,
+          "fg": "rgb(58,60,63)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.33,
+          "fg": "rgb(45,46,49)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.52,
+          "fg": "rgb(53,55,58)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 1.74,
+          "fg": "rgb(62,64,67)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.01,
+          "fg": "rgb(72,73,76)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.32,
+          "fg": "rgb(81,82,86)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-4",
+          "ratio": 2.71,
+          "fg": "rgb(91,92,96)",
+          "bg": "rgb(21,22,24)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-5",
+          "ratio": 1.31,
+          "fg": "rgb(252,250,244)",
+          "bg": "rgb(225,220,209)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.42,
+          "fg": "rgb(253,252,251)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.37,
+          "fg": "rgb(249,248,247)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.41,
+          "fg": "rgb(251,251,250)",
+          "bg": "rgb(214,214,212)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.48,
+          "fg": "rgb(47,48,51)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 2.27,
+          "fg": "rgb(74,76,79)",
+          "bg": "rgb(11,12,14)"
+        },
+        {
+          "section": "lab-8",
+          "ratio": 1.69,
+          "fg": "rgb(56,57,60)",
+          "bg": "rgb(11,12,14)"
+        }
+      ],
+      "optics": {
+        "liquidFilter": "url(\"#sl-lens-refraction\") blur(3px) saturate(1.6)",
+        "frostedFilter": "blur(8px) saturate(1.6)",
+        "displacementMaps": 3,
+        "specular": 1,
+        "mapHrefLength": 5418
+      },
+      "scrollW": 390,
+      "clientW": 390,
+      "consoleErrors": [],
+      "opticsDiff": null
+    }
+  },
+  "summary": {
+    "issues": 0,
+    "checks": [
+      {
+        "name": "en_light_1440: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "58 labels"
+      },
+      {
+        "name": "en_light_1440: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 1440 / clientW 1440"
+      },
+      {
+        "name": "en_light_1440: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "en_light_1440: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+      },
+      {
+        "name": "en_light_1440: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "en_light_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+      },
+      {
+        "name": "en_light_1440: Lab 7 liquid vs frosted rendered pixels differ",
+        "ok": true,
+        "detail": "{\"w\":281,\"h\":137,\"meanAbsDiff\":12.15}"
+      },
+      {
+        "name": "zh_dark_1440: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "58 labels"
+      },
+      {
+        "name": "zh_dark_1440: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 1440 / clientW 1440"
+      },
+      {
+        "name": "zh_dark_1440: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "zh_dark_1440: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+      },
+      {
+        "name": "zh_dark_1440: dark specimen vs stage contrast >= 1.25:1",
+        "ok": true,
+        "detail": "20 specimens, min 1.31"
+      },
+      {
+        "name": "zh_dark_1440: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "zh_dark_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+      },
+      {
+        "name": "zh_dark_1440: Lab 7 liquid vs frosted rendered pixels differ",
+        "ok": true,
+        "detail": "{\"w\":281,\"h\":137,\"meanAbsDiff\":12.21}"
+      },
+      {
+        "name": "en_dark_1440: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "58 labels"
+      },
+      {
+        "name": "en_dark_1440: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 1440 / clientW 1440"
+      },
+      {
+        "name": "en_dark_1440: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "en_dark_1440: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+      },
+      {
+        "name": "en_dark_1440: dark specimen vs stage contrast >= 1.25:1",
+        "ok": true,
+        "detail": "20 specimens, min 1.31"
+      },
+      {
+        "name": "en_dark_1440: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "en_dark_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+      },
+      {
+        "name": "zh_light_1440: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "58 labels"
+      },
+      {
+        "name": "zh_light_1440: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 1440 / clientW 1440"
+      },
+      {
+        "name": "zh_light_1440: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "zh_light_1440: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+      },
+      {
+        "name": "zh_light_1440: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "zh_light_1440: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 3698 chars"
+      },
+      {
+        "name": "en_light_768: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "58 labels"
+      },
+      {
+        "name": "en_light_768: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 768 / clientW 768"
+      },
+      {
+        "name": "en_light_768: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "en_light_768: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+      },
+      {
+        "name": "en_light_768: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "en_light_768: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 5362 chars"
+      },
+      {
+        "name": "zh_dark_768: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "58 labels"
+      },
+      {
+        "name": "zh_dark_768: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 768 / clientW 768"
+      },
+      {
+        "name": "zh_dark_768: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "zh_dark_768: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+      },
+      {
+        "name": "zh_dark_768: dark specimen vs stage contrast >= 1.25:1",
+        "ok": true,
+        "detail": "20 specimens, min 1.31"
+      },
+      {
+        "name": "zh_dark_768: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "zh_dark_768: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 5362 chars"
+      },
+      {
+        "name": "en_light_390: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "59 labels"
+      },
+      {
+        "name": "en_light_390: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 390 / clientW 390"
+      },
+      {
+        "name": "en_light_390: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "en_light_390: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.585846 0.222063 17.5871 / 0.4)|oklch(0.955 0.003 90)|10px|23"
+      },
+      {
+        "name": "en_light_390: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "en_light_390: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 5418 chars"
+      },
+      {
+        "name": "zh_dark_390: 0 label overlaps / clipping / viewport overflow",
+        "ok": true,
+        "detail": "59 labels"
+      },
+      {
+        "name": "zh_dark_390: no horizontal overflow",
+        "ok": true,
+        "detail": "scrollW 390 / clientW 390"
+      },
+      {
+        "name": "zh_dark_390: dimension lines anchored to measured edges",
+        "ok": true,
+        "detail": "3 dimension lines"
+      },
+      {
+        "name": "zh_dark_390: hero tags identical & visible",
+        "ok": true,
+        "detail": "3 tags, anno anno-box absolute|1px|oklch(0.689147 0.194857 13.0571 / 0.4)|oklch(0.19 0.004 270)|10px|23"
+      },
+      {
+        "name": "zh_dark_390: dark specimen vs stage contrast >= 1.25:1",
+        "ok": true,
+        "detail": "20 specimens, min 1.31"
+      },
+      {
+        "name": "zh_dark_390: 0 console/page errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "zh_dark_390: Lab 7 real lens filter (3-pass dispersion + specular + SDF map)",
+        "ok": true,
+        "detail": "displacementMaps 3, specular 1, map 5418 chars"
+      }
+    ]
+  }
+}

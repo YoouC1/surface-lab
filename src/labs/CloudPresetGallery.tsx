@@ -4,6 +4,7 @@ import { decodeState } from '../core/urlState';
 import { useT } from '../i18n';
 import { useToast } from '../components/Toast';
 import { copyText } from '../lib/clipboard';
+import { layersToBoxShadow, multiLayerShadow } from '../core/shadow';
 import {
   getPresetBySlug,
   listPresets,
@@ -25,40 +26,43 @@ function PresetMiniSpecimen({ preset }: { preset: SurfacePreset }) {
   const elevation = preset.preview_meta?.elevation ?? 2;
   const blur = preset.preview_meta?.blur ?? 16;
   const hue = preset.preview_meta?.hue ?? 220;
-  const rad = ((angle - 90) * Math.PI) / 180;
-  const dx = Math.round(Math.cos(rad) * (2 + elevation * 2.2));
-  const dy = Math.round(Math.sin(rad) * (2 + elevation * 2.2));
-  const spreadBlur = 8 + elevation * 6;
-  const shadowColor = dark
-    ? `hsla(${hue}, 38%, 4%, 0.65)`
-    : `hsla(${hue}, 32%, 22%, 0.20)`;
+  const layers = multiLayerShadow({
+    elevation: Math.min(1, Math.max(0.18, elevation / 5)),
+    layers: 4,
+    hue,
+    chroma: dark ? 0.03 : 0.04,
+    colorL: dark ? 0.1 : 0.22,
+    blurScale: 0.85,
+    offsetScale: 0.75,
+    opacityBase: dark ? 0.5 : 0.32,
+    opacityFalloff: 0.62,
+    spread: 0.3,
+  });
+  const shadowCss = layersToBoxShadow(layers);
 
   return (
     <div
-      className="relative flex h-24 items-center justify-center overflow-hidden rounded-xl border border-hairline"
+      className="relative flex h-[112px] items-center justify-center overflow-hidden rounded-[10px] border border-hairline"
       style={{
         background: dark
-          ? `radial-gradient(circle at 22% 18%, hsla(${hue}, 42%, 26%, 0.5), transparent 62%), #111317`
-          : `radial-gradient(circle at 22% 18%, hsla(${hue}, 65%, 86%, 0.65), transparent 62%), #f3f3f1`,
+          ? `radial-gradient(circle at 22% 18%, oklch(0.3 0.03 ${hue} / 0.5), transparent 62%), oklch(0.2 0.006 270)`
+          : `radial-gradient(circle at 22% 18%, oklch(0.92 0.04 ${hue} / 0.7), transparent 62%), oklch(0.9 0.003 90)`,
       }}
       aria-hidden="true"
     >
       <div
-        className="flex h-12 w-28 items-center justify-between rounded-lg px-3"
+        className="flex h-[56px] w-[124px] items-center justify-between rounded-[12px] px-3"
         style={{
-          background: dark ? 'rgba(28, 31, 38, 0.84)' : 'rgba(255, 255, 255, 0.86)',
-          backdropFilter: `blur(${Math.min(18, Math.max(4, Math.round(blur * 0.6)))}px)`,
-          border: dark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(17,17,17,0.08)',
-          boxShadow: `0 1px 2px rgba(0,0,0,0.12), ${dx}px ${dy}px ${spreadBlur}px ${shadowColor}`,
+          background: dark ? 'oklch(0.31 0.006 270)' : '#ffffff',
+          border: dark ? '1px solid oklch(1 0 0 / 0.1)' : '1px solid oklch(0 0 0 / 0.08)',
+          boxShadow: dark ? `inset 0 1px 0 oklch(1 0 0 / 0.1), ${shadowCss}` : shadowCss,
+          backdropFilter: `blur(${Math.min(18, Math.max(4, Math.round(blur * 0.4)))}px)`,
         }}
       >
-        <span
-          className="h-2.5 w-2.5 rounded-full"
-          style={{ background: `hsl(${hue}, 72%, ${dark ? 62 : 52}%)` }}
-        />
+        <span className="h-2.5 w-2.5 rounded-full" style={{ background: `oklch(0.62 0.16 ${hue})` }} />
         <span
           className="font-mono text-[10px] tracking-[0.08em]"
-          style={{ color: dark ? '#e7e8ec' : '#1b1d22' }}
+          style={{ color: dark ? 'oklch(0.86 0.004 270)' : 'oklch(0.24 0.006 270)' }}
         >
           L{elevation} · {angle}°
         </span>
@@ -319,36 +323,31 @@ export function CloudPresetGallery() {
             className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
             data-testid="cloud-preset-list"
           >
-            {items.map((preset) => {
+            {items.map((preset, index) => {
               const isLoaded = activeSlug === preset.slug;
               return (
                 <article
                   key={preset.id}
                   data-testid="cloud-preset-card"
-                  className="flex flex-col justify-between rounded-2xl border border-hairline bg-paper p-4 transition-colors"
+                  className="lab-frame flex min-w-0 flex-col"
                   style={isLoaded ? { borderColor: 'var(--sl-ink)' } : undefined}
                 >
-                  <div>
+                  <div className="lab-body">
                     <PresetMiniSpecimen preset={preset} />
-                    <div className="mt-3 flex items-start justify-between gap-2">
-                      <h4 className="text-[14px] font-semibold leading-snug text-ink">
-                        {preset.title}
-                      </h4>
-                      <span className="flex-none rounded-md border border-hairline px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted">
-                        {preset.theme}
-                      </span>
-                    </div>
-                    <p className="mt-1 font-mono text-[10.5px] text-muted">
-                      {preset.author_name} · #{preset.slug}
+                    <h4 className="mt-3 text-[13.5px] font-semibold leading-snug text-ink" style={{ textWrap: 'balance' } as React.CSSProperties}>
+                      {preset.title}
+                    </h4>
+                    <p
+                      className="mt-1 truncate font-mono text-[10px] text-muted"
+                      title={`${preset.author_name} · #${preset.slug} · ${preset.theme}`}
+                    >
+                      No. {String(index + 1).padStart(2, '0')} · {preset.author_name} · #{preset.slug} · {preset.theme}
                     </p>
                     {preset.note ? (
-                      <p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-ink-soft">
-                        {preset.note}
-                      </p>
+                      <p className="mt-2 text-[12px] leading-relaxed text-ink-soft">{preset.note}</p>
                     ) : null}
                   </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
+                  <div className="mt-auto flex flex-wrap items-center gap-2 px-4 pb-3 sm:px-[22px]">
                     <button
                       type="button"
                       className="btn btn-sm btn-primary flex-1 justify-center"

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { dicts, LangContext, useT, type Lang } from './i18n';
 import { setTheme, useAppState } from './core/store';
 import { IconArrow, IconClose, IconMenu, IconMoon, IconSun } from './components/icons';
+import { AnnoLabel, DimLine } from './components/annotations';
+import { useElementSize } from './lib/useElementSize';
 import { ToastProvider } from './components/Toast';
 import { Lab1Light } from './labs/Lab1Light';
 import { Lab2Layers } from './labs/Lab2Layers';
@@ -168,38 +170,68 @@ function SidebarContent({
 }
 
 function HeroSpecimen() {
+  const [ref, size] = useElementSize<HTMLDivElement>();
+  const w = size.w || 660;
+  const h = 232;
+  const pad = 12;
+  const cardW = Math.min(150, Math.max(78, w * 0.22));
+  const xs = [pad + w * 0.03, pad + w * 0.34, pad + w * 0.655];
+  const tops = [46, 46, 46];
+  const heights = [82, 94, 106];
+  const dimY = 198;
+  const cards = [
+    { label: 'L0', shadow: 'none' },
+    {
+      label: 'L2',
+      shadow: '0 1px 2px rgba(0,0,0,.07), 0 3px 6px rgba(0,0,0,.05), 0 12px 24px -8px rgba(0,0,0,.16)',
+    },
+    {
+      label: 'L4',
+      shadow: '0 1px 2px rgba(0,0,0,.09), 0 6px 12px -2px rgba(0,0,0,.08), 0 18px 34px -10px rgba(0,0,0,.2), 0 36px 60px -18px rgba(0,0,0,.15)',
+    },
+  ];
+  const mid = Math.round((xs[0]! + (xs[2]! + cardW)) / 2);
   return (
-    <div className="relative hidden h-[220px] overflow-hidden rounded-2xl border border-hairline bg-subtle hairline-grid sm:block">
-      <div className="absolute left-[9%] top-[18%] w-[120px] rounded-xl border border-hairline bg-paper p-3">
-        <div className="h-1.5 w-10 rounded-full bg-subtle-2" />
-        <div className="mt-3 h-1.5 w-16 rounded-full bg-subtle" />
-        <span className="anno absolute -top-5 left-0">L0</span>
-      </div>
-      <div
-        className="absolute left-[34%] top-[26%] w-[140px] rounded-xl border border-hairline bg-paper p-3"
-        style={{ boxShadow: '0 1px 2px rgba(0,0,0,.06), 0 3px 6px rgba(0,0,0,.05), 0 12px 24px -8px rgba(0,0,0,.16)' }}
-      >
-        <div className="h-1.5 w-12 rounded-full bg-subtle-2" />
-        <div className="mt-3 h-1.5 w-20 rounded-full bg-subtle" />
-        <div className="mt-2 h-1.5 w-12 rounded-full bg-subtle" />
-        <span className="anno anno-box absolute -top-6 left-0">L2</span>
-      </div>
-      <div
-        className="absolute left-[63%] top-[14%] w-[150px] rounded-xl border border-hairline bg-paper p-3"
-        style={{ boxShadow: '0 1px 2px rgba(0,0,0,.08), 0 6px 12px -2px rgba(0,0,0,.07), 0 18px 34px -10px rgba(0,0,0,.18), 0 36px 60px -18px rgba(0,0,0,.14)' }}
-      >
-        <div className="h-1.5 w-14 rounded-full bg-subtle-2" />
-        <div className="mt-3 h-1.5 w-24 rounded-full bg-subtle" />
-        <div className="mt-2 h-1.5 w-16 rounded-full bg-subtle" />
-        <span className="anno anno-box absolute -top-6 left-0">L4</span>
-      </div>
-      {/* red measurement guide */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="64" y1="196" x2="660" y2="196" stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="3 5" />
-        <line x1="64" y1="190" x2="64" y2="202" stroke="var(--sl-red)" strokeWidth="1" />
-        <line x1="660" y1="190" x2="660" y2="202" stroke="var(--sl-red)" strokeWidth="1" />
+    <div ref={ref} className="lab-stage hairline-grid relative w-full overflow-hidden" style={{ height: h }} data-hero-specimen>
+      {cards.map((card, i) => (
+        <div
+          key={card.label}
+          className="specimen-surface absolute rounded-[12px] p-3"
+          style={{ left: xs[i], top: tops[i], width: cardW, height: heights[i], boxShadow: card.shadow === 'none' ? undefined : card.shadow }}
+        >
+          <div className="h-1.5 w-8 rounded-full" style={{ background: 'var(--sl-subtle-2)' }} />
+          <div className="mt-3 h-1.5 rounded-full" style={{ background: 'var(--sl-subtle)', width: '68%' }} />
+          <div className="mt-2 h-1.5 rounded-full" style={{ background: 'var(--sl-subtle)', width: '44%' }} />
+        </div>
+      ))}
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+        <DimLine
+          orientation="h"
+          at={dimY}
+          from={xs[0]!}
+          to={xs[2]! + cardW}
+          extensionLines={cards.map((_, i) => ({
+            from: { x: xs[i]! + cardW / 2, y: tops[i]! + heights[i]! },
+            to: { x: xs[i]! + cardW / 2, y: dimY },
+          }))}
+        />
+        {/* shadow extents below the raised cards */}
+        <line x1={xs[1]!} y1={tops[1]! + heights[1]!} x2={xs[1]! + cardW} y2={tops[1]! + heights[1]!} stroke="var(--sl-red)" strokeWidth="1" strokeOpacity="0.8" />
+        <line x1={xs[2]!} y1={tops[2]! + heights[2]!} x2={xs[2]! + cardW} y2={tops[2]! + heights[2]!} stroke="var(--sl-red)" strokeWidth="1" strokeOpacity="0.8" />
       </svg>
-      <span className="anno anno-box absolute bottom-3 right-3">elevation · 0 → 4</span>
+      {/* identical pill styling and baseline for all three elevation tags */}
+      {cards.map((card, i) => (
+        <AnnoLabel
+          key={card.label}
+          className="anno anno-box absolute"
+          style={{ left: xs[i], top: tops[i]! - 24, lineHeight: '16px' }}
+        >
+          {card.label}
+        </AnnoLabel>
+      ))}
+      <AnnoLabel className="anno anno-box absolute" style={{ left: mid, top: dimY - 9, transform: 'translateX(-50%)' }}>
+        elevation · 0 → 4
+      </AnnoLabel>
     </div>
   );
 }
@@ -215,7 +247,7 @@ function Intro() {
           {c.title}
         </h1>
         <p className="mt-5 text-[1.18rem] leading-relaxed text-ink-soft">{c.lede}</p>
-        <div className="mt-6 hidden sm:block">
+        <div className="mt-6">
           <HeroSpecimen />
         </div>
         <div className="essay-prose mt-6">
@@ -225,24 +257,21 @@ function Intro() {
         </div>
       </div>
 
-      <div className="essay-col mt-8">
-        <div className="rounded-2xl border border-hairline bg-paper p-5 sm:p-6">
-          <h2 className="text-[15px] font-semibold">{c.principlesTitle}</h2>
-          <ol className="mt-4 grid gap-4 sm:grid-cols-3">
-            {c.principles.map((p, i) => (
-              <li key={i}>
-                <span className="font-mono text-[10.5px] tabular text-muted">0{i + 1}</span>
-                <h3 className="mt-1 text-[13.5px] font-semibold">{p.title}</h3>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{p.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-hairline bg-subtle p-4">
-          <span className="red-pill mt-1.5 flex-none" aria-hidden="true" />
+      <div className="essay-col mt-10">
+        <h2 className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">{c.principlesTitle}</h2>
+        <ol className="mt-4 grid gap-5 sm:grid-cols-3">
+          {c.principles.map((p, i) => (
+            <li key={i} className="border-t border-ink pt-3">
+              <span className="font-mono text-[10.5px] tabular text-muted">0{i + 1}</span>
+              <h3 className="mt-1 text-[13.5px] font-semibold">{p.title}</h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 flex items-start gap-3 border-l border-red-anno pl-3">
           <div>
-            <p className="text-[13px] font-semibold">{c.legendTitle}</p>
-            <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">{c.legendBody}</p>
+            <p className="anno" data-anno>{c.legendTitle}</p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{c.legendBody}</p>
           </div>
         </div>
         <p className="mt-4 text-[12.5px] leading-relaxed text-muted">{c.startHint}</p>

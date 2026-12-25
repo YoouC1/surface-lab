@@ -209,26 +209,31 @@ async function main() {
   );
 
   // 2c. Mobile drawer + TOC accessible? (skip here, covered in render)
-  // 2d. Export suite: click copy buttons and verify clipboard contents
-  const exportButtons = page.locator('#export .lab-body button');
-  const exportCount = await exportButtons.count();
+  // 2d. Export suite (tabbed appendix): click each format tab, then its copy button, verify clipboard
+  const tabs = page.locator('#export [data-format-tab]');
+  const tabCount = await tabs.count();
   const exportTexts = {};
-  for (let i = 0; i < exportCount; i++) {
-    const btn = exportButtons.nth(i);
-    const label = (await btn.innerText()).trim();
-    if (label.includes('PNG') || label.includes('下载 .json')) continue;
-    await btn.scrollIntoViewIfNeeded();
-    await btn.click();
+  for (let i = 0; i < tabCount; i++) {
+    const tab = tabs.nth(i);
+    const fmt = await tab.getAttribute('data-format-tab');
+    await tab.scrollIntoViewIfNeeded();
+    await tab.click();
+    await page.waitForTimeout(90);
+    if (fmt === 'png') continue;
+    const paneBtn = page.locator('#export [role="tabpanel"] button').first();
+    const label = (await paneBtn.innerText()).trim();
+    await paneBtn.click();
     await page.waitForTimeout(150);
     const text = await page.evaluate(() => navigator.clipboard.readText());
     exportTexts[label] = text.length;
-    check(`export "${label}" copies non-empty text`, typeof text === 'string' && text.length > 20, `${text.length} chars`);
+    check(`export "${fmt}" copies non-empty text`, typeof text === 'string' && text.length > 20, `${label}: ${text.length} chars`);
   }
-  const cssText = await page.evaluate(() => navigator.clipboard.readText());
-  check('copied export contains valid-looking output', cssText.length > 0, '');
+  check('all five text exports produced output', Object.keys(exportTexts).length === 5, JSON.stringify(exportTexts));
 
   // 2e. PNG download
-  const pngBtn = page.locator('#export button', { hasText: /PNG/ }).first();
+  await tabs.nth(tabCount - 1).click();
+  await page.waitForTimeout(90);
+  const pngBtn = page.locator('#export [role="tabpanel"] button').first();
   await pngBtn.scrollIntoViewIfNeeded();
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), pngBtn.click()]);
   const pngPath = await download.path();
@@ -237,7 +242,10 @@ async function main() {
   check('PNG specimen downloads a non-empty image', pngSize > 5000, `${pngSize} bytes (${download.suggestedFilename()})`);
 
   // 2f. Tokens JSON download
-  const jsonBtn = page.locator('#export button', { hasText: /下载 \.json/ }).first();
+  const tokensTab = page.locator('#export [data-format-tab="tokens"]');
+  await tokensTab.click();
+  await page.waitForTimeout(90);
+  const jsonBtn = page.locator('#export [role="tabpanel"] button', { hasText: /\.json/ }).first();
   await jsonBtn.scrollIntoViewIfNeeded();
   const [jsonDl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), jsonBtn.click()]);
   const jsonPath = await jsonDl.path();
@@ -254,7 +262,9 @@ async function main() {
   check('tokens JSON download parses as valid DTCG JSON', jsonOk, jsonPath ? `${fs.statSync(jsonPath).size} bytes` : 'no file');
 
   // 2g. Share URL restores state after reload
-  const shareBtn = page.locator('#export button', { hasText: /分享链接/ }).first();
+  await page.locator('#export [data-format-tab="share"]').click();
+  await page.waitForTimeout(90);
+  const shareBtn = page.locator('#export [role="tabpanel"] button').first();
   await shareBtn.scrollIntoViewIfNeeded();
   await shareBtn.click();
   await page.waitForTimeout(150);

@@ -18,9 +18,9 @@ function naiveShadow(elevation: number): string {
 
 function Specimen({ boxShadow, label }: { boxShadow: string; label: string }) {
   return (
-    <div className="relative flex h-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-hairline bg-subtle hairline-grid">
+    <div className="lab-stage relative flex h-[210px] flex-col items-center justify-center overflow-hidden hairline-grid">
       <div
-        className="flex h-[92px] w-[164px] items-center justify-center rounded-2xl border border-hairline bg-paper"
+        data-specimen="card" className="specimen-surface flex h-[92px] w-[164px] items-center justify-center rounded-2xl"
         style={{ boxShadow }}
       >
         <div className="space-y-1.5">
@@ -76,7 +76,7 @@ export function Lab2Layers() {
       paragraphs={c.paragraphs}
       takeaway={c.takeaway}
     >
-      <LabFrame title={c.title} onReset={() => setLab('l2', { elevation: 3, isolated: -1 })}>
+      <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l2', { elevation: 3, isolated: -1 })}>
         <div className="grid gap-3 sm:grid-cols-2">
           <Specimen boxShadow={naiveCss} label={c.naive} />
           <Specimen boxShadow={multiCss || 'none'} label={c.physical} />
@@ -165,14 +165,14 @@ export function Lab2Layers() {
                 onClick={() => selectLayer(i)}
                 aria-label={`${c.isolate} ${i + 1}`}
                 aria-pressed={isolated === i}
-                className="relative flex h-[92px] flex-col items-center justify-center overflow-hidden rounded-lg border bg-subtle"
+                className="lab-stage relative flex h-[104px] flex-col items-center justify-center overflow-hidden"
                 style={{
                   borderColor: isolated === i ? 'var(--sl-red)' : 'var(--sl-hairline)',
                 }}
               >
                 <div
-                  className="h-8 w-14 rounded-lg border border-hairline bg-paper"
-                  style={{ boxShadow: layerToCss(layer) }}
+                  className="specimen-surface h-9 w-16 rounded-lg"
+                  style={{ boxShadow: layerToCss(layer), transform: 'translateY(-8px)' }}
                 />
                 <span className="anno absolute left-1.5 top-1 font-mono">L{i + 1}</span>
               </button>

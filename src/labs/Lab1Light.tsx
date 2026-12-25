@@ -4,6 +4,7 @@ import { setLab, useAppState } from '../core/store';
 import { lightToShadow, layersToBoxShadow } from '../core/shadow';
 import { useElementSize } from '../lib/useElementSize';
 import { LabFrame, LabSection, Slider, Switch } from '../components/ui';
+import { AnnoLabel, DimLine } from '../components/annotations';
 
 function normalizeAngle(a: number): number {
   return ((a % 360) + 360) % 360;
@@ -28,15 +29,17 @@ export function Lab1Light() {
   const c = t.labs.l1;
   const s = useAppState((st) => st.l1);
   const [boxRef, size] = useElementSize<HTMLDivElement>();
-  const orbRef = useRef<HTMLButtonElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const draggingRef = useRef(false);
 
   const w = size.w || 640;
-  const h = size.h || 360;
+  const h = size.h || 340;
+  const compact = w > 0 && w < 480;
   const cx = w / 2;
   const cy = h / 2;
-  const orbit = Math.min(w, h) * (0.27 + 0.17 * s.height);
+  const cardW = Math.min(180, w * 0.32);
+  const cardH = cardW * 0.66;
+  const orbit = Math.min(w, h) * (0.26 + 0.17 * s.height);
   const orb = polar(cx, cy, orbit, s.angle);
   const shadow = useMemo(
     () =>
@@ -106,24 +109,26 @@ export function Lab1Light() {
 
   function handleKeyDown(e: ReactKeyboardEvent<HTMLButtonElement>) {
     const step = e.shiftKey ? 15 : 5;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+    if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      if (e.key === 'ArrowLeft') setLab('l1', { angle: Math.round(normalizeAngle(s.angle + step)) });
-      else setLab('l1', { height: Math.max(0, Math.round((s.height - 0.05) * 100) / 100) });
-    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      setLab('l1', { angle: Math.round(normalizeAngle(s.angle + step)) });
+    } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      if (e.key === 'ArrowRight') setLab('l1', { angle: Math.round(normalizeAngle(s.angle - step)) });
-      else setLab('l1', { height: Math.min(1, Math.round((s.height + 0.05) * 100) / 100) });
+      setLab('l1', { angle: Math.round(normalizeAngle(s.angle - step)) });
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setLab('l1', { height: Math.max(0, Math.round((s.height - 0.05) * 100) / 100) });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setLab('l1', { height: Math.min(1, Math.round((s.height + 0.05) * 100) / 100) });
     }
   }
 
-  const arrowLen = shadow.ambientOffset + 26;
+  const arrowLen = shadow.ambientOffset + 24;
   const arrowEnd = {
     x: cx + shadow.away.x * arrowLen,
     y: cy + shadow.away.y * arrowLen,
   };
-  const cardW = Math.min(180, w * 0.32);
-  const cardH = cardW * 0.66;
 
   return (
     <LabSection
@@ -134,138 +139,193 @@ export function Lab1Light() {
       paragraphs={c.paragraphs}
       takeaway={c.takeaway}
     >
-      <LabFrame title={c.title} onReset={() => setLab('l1', { angle: 135, height: 0.5, softness: 0.5, intensity: 0.75, contact: true, ambient: true })}>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
-          <div
-            ref={boxRef}
-            className="relative w-full overflow-hidden rounded-xl border border-hairline bg-subtle hairline-grid"
-            style={{ height: 380 }}
+      <LabFrame
+        fig={c.fig}
+        caption={c.caption}
+        onReset={() => setLab('l1', { angle: 135, height: 0.5, softness: 0.5, intensity: 0.75, contact: true, ambient: true })}
+      >
+        <div
+          ref={boxRef}
+          className="lab-stage relative w-full overflow-hidden"
+          style={{ height: compact ? 300 : 360 }}
+        >
+          <svg
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox={`0 0 ${w} ${h}`}
+            aria-hidden="true"
           >
-            <svg
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              viewBox={`0 0 ${w} ${h}`}
-              aria-hidden="true"
-            >
-              <defs>
-                <marker id="l1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--sl-red)" />
-                </marker>
-              </defs>
-              {/* vector from card to light */}
-              <line x1={cx} y1={cy} x2={orb.x} y2={orb.y} stroke="var(--sl-red)" strokeWidth="1.2" strokeDasharray="3 4" />
-              {/* angle arc */}
-              <path d={arcPath(cx, cy, 46, 0, s.angle)} fill="none" stroke="var(--sl-red)" strokeWidth="1.2" />
-              <line x1={cx} y1={cy} x2={cx + 62} y2={cy} stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="2 4" opacity="0.5" />
-              {/* shadow direction arrow */}
-              <line
-                x1={cx}
-                y1={cy}
-                x2={arrowEnd.x}
-                y2={arrowEnd.y}
-                stroke="var(--sl-red)"
-                strokeWidth="1.3"
-                strokeDasharray="4 3"
-                markerEnd="url(#l1-arrow)"
-                opacity="0.9"
-              />
-              {/* offset dimension: horizontal + vertical from center */}
-              {s.ambient ? (
-                <g opacity="0.85">
-                  <line
-                    x1={cx}
-                    y1={cy + arrowEnd.y - cy + 12}
-                    x2={cx + shadow.ambient.x}
-                    y2={cy + arrowEnd.y - cy + 12}
-                    stroke="var(--sl-red)"
-                    strokeWidth="1"
-                    strokeDasharray="2 3"
-                  />
-                  <line
-                    x1={cx + arrowEnd.x - cx + 12}
-                    y1={cy}
-                    x2={cx + arrowEnd.x - cx + 12}
-                    y2={cy + shadow.ambient.y}
-                    stroke="var(--sl-red)"
-                    strokeWidth="1"
-                    strokeDasharray="2 3"
-                  />
-                </g>
-              ) : null}
-            </svg>
+            <defs>
+              <marker id="l1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--sl-red)" />
+              </marker>
+              <marker id="l1-ray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--sl-red)" opacity="0.85" />
+              </marker>
+            </defs>
+            {/* light vector: card centre → light, with arrowhead at the light */}
+            <line
+              x1={cx}
+              y1={cy}
+              x2={orb.x}
+              y2={orb.y}
+              stroke="var(--sl-red)"
+              strokeWidth="1"
+              strokeOpacity="0.8"
+              strokeDasharray="4 3"
+              markerEnd="url(#l1-ray)"
+            />
+            {/* angle arc from the +x axis to the light vector */}
+            <path d={arcPath(cx, cy, 42, 0, s.angle)} fill="none" stroke="var(--sl-red)" strokeWidth="1" strokeOpacity="0.8" />
+            <line x1={cx} y1={cy} x2={cx + 54} y2={cy} stroke="var(--sl-red)" strokeWidth="1" strokeOpacity="0.4" strokeDasharray="2 4" />
+            {/* shadow direction arrow */}
+            <line
+              x1={cx}
+              y1={cy}
+              x2={arrowEnd.x}
+              y2={arrowEnd.y}
+              stroke="var(--sl-red)"
+              strokeWidth="1"
+              strokeDasharray="4 3"
+              markerEnd="url(#l1-arrow)"
+            />
+            {/* offset dimension lines: horizontal & vertical components of the ambient offset */}
+            {s.ambient ? (
+              <>
+                <DimLine
+                  orientation="v"
+                  at={cx + shadow.ambient.x + 34}
+                  from={cy}
+                  to={cy + shadow.ambient.y}
+                  extensionLines={[{ from: { x: cx, y: cy + shadow.ambient.y }, to: { x: cx + shadow.ambient.x + 34, y: cy + shadow.ambient.y } }]}
+                />
+              </>
+            ) : null}
+          </svg>
 
-            {/* specimen card */}
-            <div
-              className="absolute left-1/2 top-1/2 rounded-2xl border border-hairline bg-paper"
-              style={{
-                width: cardW,
-                height: cardH,
-                transform: 'translate(-50%, -50%)',
-                boxShadow: boxShadow === 'none' ? 'none' : boxShadow,
-              }}
-            >
-              <div className="flex h-full flex-col justify-between p-3">
-                <div className="h-2 w-10 rounded-full bg-subtle-2" />
-                <div>
-                  <div className="h-1.5 w-3/4 rounded-full bg-subtle-2" />
-                  <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-subtle" />
-                </div>
+          {/* specimen card */}
+          <div
+            className="specimen-surface absolute left-1/2 top-1/2 rounded-2xl"
+            data-specimen="card"
+            style={{
+              width: cardW,
+              height: cardH,
+              transform: 'translate(-50%, -50%)',
+              boxShadow: boxShadow === 'none' ? undefined : boxShadow,
+            }}
+          >
+            <div className="flex h-full flex-col justify-between p-3">
+              <div className="h-2 w-10 rounded-full" style={{ background: 'var(--sl-subtle-2)' }} />
+              <div>
+                <div className="h-1.5 w-3/4 rounded-full" style={{ background: 'var(--sl-subtle-2)' }} />
+                <div className="mt-1.5 h-1.5 w-1/2 rounded-full" style={{ background: 'var(--sl-subtle)' }} />
               </div>
             </div>
+          </div>
 
-            {/* light orb */}
-            <button
-              ref={orbRef}
-              type="button"
-              role="slider"
-              aria-label={c.orbAria}
-              aria-valuemin={0}
-              aria-valuemax={360}
-              aria-valuenow={Math.round(s.angle)}
-              aria-valuetext={`${Math.round(s.angle)}°, ${t.labs.l1.height} ${Math.round(s.height * 100)}%`}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onKeyDown={handleKeyDown}
-              className="grab absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-red-anno bg-paper"
-              style={{ left: orb.x, top: orb.y, boxShadow: '0 0 0 6px color-mix(in oklch, var(--sl-red) 14%, transparent)' }}
-            >
-              <span className="block h-3 w-3 rounded-full bg-red-anno" aria-hidden="true" />
-            </button>
+          {/* light orb */}
+          <button
+            type="button"
+            role="slider"
+            aria-label={c.orbAria}
+            aria-valuemin={0}
+            aria-valuemax={360}
+            aria-valuenow={Math.round(s.angle)}
+            aria-valuetext={`${Math.round(s.angle)}°, ${t.labs.l1.height} ${Math.round(s.height * 100)}%`}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onKeyDown={handleKeyDown}
+            className="grab absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-red-anno"
+            style={{
+              left: orb.x,
+              top: orb.y,
+              background: 'var(--sl-specimen)',
+              boxShadow: '0 0 0 6px color-mix(in oklch, var(--sl-red) 14%, transparent)',
+            }}
+          >
+            <span className="block h-3 w-3 rounded-full bg-red-anno" aria-hidden="true" />
+          </button>
 
-            {/* live annotations */}
-            <span className="anno anno-box absolute" style={{ left: Math.min(Math.max(orb.x + 14, 6), w - 64), top: Math.max(orb.y - 26, 6) }}>
+          {/* margin annotations — fixed corner slots so they can never collide */}
+          {!compact ? (
+            <>
+              <AnnoLabel className="anno anno-box absolute left-3 top-3">
+                {c.lightMarker} · {Math.round(s.angle)}°
+              </AnnoLabel>
+              <AnnoLabel className="anno anno-box absolute right-3 top-3">
+                θ {Math.round(s.angle)}°
+              </AnnoLabel>
+              <AnnoLabel className="anno anno-box absolute right-3 bottom-3">
+                {c.shadowArrow} {Math.round(shadow.shadowAngleDeg)}°
+              </AnnoLabel>
+              <div className="absolute bottom-3 left-3 flex flex-col items-start gap-1">
+                {s.contact ? (
+                  <AnnoLabel>
+                    {c.contactTag} {c.offsetLabel} {Math.round(shadow.contactOffset)}px
+                  </AnnoLabel>
+                ) : null}
+                {s.ambient ? (
+                  <AnnoLabel>
+                    {c.ambientTag} {c.offsetLabel} {Math.round(shadow.ambientOffset)}px
+                  </AnnoLabel>
+                ) : null}
+              </div>
+            </>
+          ) : (
+            <AnnoLabel className="anno anno-box absolute left-3 top-3">
               {c.lightMarker} · {Math.round(s.angle)}°
+            </AnnoLabel>
+          )}
+          {!compact ? (
+            <span className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 font-mono text-[10px] text-muted">
+              {c.orbHint}
             </span>
-            <span className="anno anno-box absolute" style={{ left: cx + 56, top: cy - 10 }}>
-              θ {Math.round(s.angle)}°
-            </span>
-            <span
-              className="anno anno-box absolute"
-              style={{
-                left: Math.min(Math.max(cx + shadow.away.x * (arrowLen + 28) - 30, 6), w - 132),
-                top: Math.min(Math.max(cy + shadow.away.y * (arrowLen + 28) + 6, 6), h - 26),
-              }}
-            >
+          ) : null}
+        </div>
+
+        {/* Mobile caption row: readouts live outside the stage in normal flow */}
+        {compact ? (
+          <div className="mt-2 flex flex-wrap gap-1.5" data-anno-row>
+            <AnnoLabel>θ {Math.round(s.angle)}°</AnnoLabel>
+            <AnnoLabel>
               {c.shadowArrow} {Math.round(shadow.shadowAngleDeg)}°
-            </span>
-            {s.ambient ? (
-              <span className="anno absolute" style={{ left: Math.min(Math.max(cx - cardW / 2, 6), w - 140), top: Math.min(Math.max(cy + cardH / 2 + 30, 6), h - 22) }}>
-                {c.ambientTag} {c.offsetLabel} {Math.round(shadow.ambientOffset)}px
-              </span>
-            ) : null}
+            </AnnoLabel>
             {s.contact ? (
-              <span
-                className="anno absolute"
-                style={{
-                  left: Math.min(Math.max(cx - cardW / 2, 6), w - 140),
-                  top: Math.min(Math.max(cy + cardH / 2 + 10, 6), h - 22),
-                }}
-              >
+              <AnnoLabel>
                 {c.contactTag} {c.offsetLabel} {Math.round(shadow.contactOffset)}px
-              </span>
+              </AnnoLabel>
             ) : null}
-            <span className="pointer-events-none absolute bottom-2 left-3 font-mono text-[10px] text-muted">{c.orbHint}</span>
+            {s.ambient ? (
+              <AnnoLabel>
+                {c.ambientTag} {c.offsetLabel} {Math.round(shadow.ambientOffset)}px
+              </AnnoLabel>
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_220px]">
+          <div className="grid grid-cols-2 gap-3 self-start">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{c.contactTag}</div>
+              <div className="mt-1 font-mono text-[10.5px] tabular leading-relaxed text-ink-soft">
+                offset {Math.round(shadow.contactOffset)}px · blur {Math.round(shadow.contact.blur)}px · α {shadow.contact.opacity.toFixed(2)}
+              </div>
+            </div>
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{c.ambientTag}</div>
+              <div className="mt-1 font-mono text-[10.5px] tabular leading-relaxed text-ink-soft">
+                offset {Math.round(shadow.ambientOffset)}px · blur {Math.round(shadow.ambient.blur)}px · α {shadow.ambient.opacity.toFixed(2)}
+              </div>
+            </div>
+            <div className="codeblock col-span-2">
+              <div className="codeblock-head">
+                <span>box-shadow</span>
+              </div>
+              <pre style={{ maxHeight: 140 }} tabIndex={0}>
+                <code>{boxShadow === 'none' ? 'box-shadow: none;' : `box-shadow:\n    ${boxShadow};`}</code>
+              </pre>
+            </div>
           </div>
 
           <div className="control-panel">
@@ -278,36 +338,6 @@ export function Lab1Light() {
               <Switch label={c.ambient} checked={s.ambient} onChange={(v) => setLab('l1', { ambient: v })} />
             </div>
           </div>
-        </div>
-
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-hairline bg-subtle p-3">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-              <span>{c.contactTag}</span>
-              <span className="tabular text-ink">{Math.round(shadow.contact.x)}px / {Math.round(shadow.contact.y)}px / {Math.round(shadow.contact.blur)}px</span>
-            </div>
-            <div className="mt-1 font-mono text-[10.5px] leading-relaxed text-muted">
-              offset {Math.round(shadow.contactOffset)}px · blur {Math.round(shadow.contact.blur)}px · α {shadow.contact.opacity.toFixed(2)}
-            </div>
-          </div>
-          <div className="rounded-xl border border-hairline bg-subtle p-3">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-              <span>{c.ambientTag}</span>
-              <span className="tabular text-ink">{Math.round(shadow.ambient.x)}px / {Math.round(shadow.ambient.y)}px / {Math.round(shadow.ambient.blur)}px</span>
-            </div>
-            <div className="mt-1 font-mono text-[10.5px] leading-relaxed text-muted">
-              offset {Math.round(shadow.ambientOffset)}px · blur {Math.round(shadow.ambient.blur)}px · α {shadow.ambient.opacity.toFixed(2)}
-            </div>
-          </div>
-        </div>
-
-        <div className="codeblock mt-4">
-          <div className="codeblock-head">
-            <span>box-shadow</span>
-          </div>
-          <pre style={{ maxHeight: 140 }} tabIndex={0}>
-            <code>{boxShadow === 'none' ? 'box-shadow: none;' : `box-shadow:\n    ${boxShadow};`}</code>
-          </pre>
         </div>
       </LabFrame>
     </LabSection>

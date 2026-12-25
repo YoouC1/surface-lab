@@ -1,10 +1,11 @@
-import { useMemo, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { stageShadow } from '../core/export';
 import { elevationScale, darkSurface, ELEVATION_PRESETS } from '../core/shadow';
 import { STAGE_COMPONENTS, type StageComponent } from '../core/state';
 import { LabFrame, LabSection, PresetPicker, Segmented, Slider } from '../components/ui';
+import { AnnoLabel, DimLine } from '../components/annotations';
 
 function ComponentSpecimen({
   component,
@@ -13,6 +14,7 @@ function ComponentSpecimen({
   rimAlpha,
   borderColor,
   labels,
+  innerRef,
 }: {
   component: StageComponent;
   surface: CSSProperties;
@@ -20,6 +22,7 @@ function ComponentSpecimen({
   rimAlpha: number;
   borderColor: string;
   labels: { title: string; body: string; items: string[]; confirm: string; cancel: string; toastTitle: string; toastBody: string; statLabel: string; statUnit: string };
+  innerRef: RefObject<HTMLDivElement | null>;
 }) {
   const base: CSSProperties = {
     ...surface,
@@ -30,7 +33,7 @@ function ComponentSpecimen({
 
   if (component === 'card') {
     return (
-      <div className="w-[250px] rounded-2xl p-4" style={base}>
+      <div ref={innerRef} data-specimen="card" className="w-[250px] rounded-2xl p-4" style={base}>
         <div className="flex items-center justify-between">
           <span className="text-[13px] font-semibold">{labels.title}</span>
           <span className="h-2 w-2 rounded-full bg-hairline-strong" />
@@ -45,7 +48,7 @@ function ComponentSpecimen({
   }
   if (component === 'dropdown') {
     return (
-      <div className="w-[220px] rounded-xl p-1.5" style={base}>
+      <div ref={innerRef} data-specimen="card" className="w-[220px] rounded-xl p-1.5" style={base}>
         {labels.items.slice(0, 4).map((item, i) => (
           <div
             key={item}
@@ -61,7 +64,7 @@ function ComponentSpecimen({
   }
   if (component === 'popover') {
     return (
-      <div className="relative">
+      <div ref={innerRef} data-specimen="card" className="relative">
         <div className="w-[260px] rounded-2xl p-3.5" style={base}>
           <div className="text-[13px] font-semibold">{labels.title}</div>
           <p className="mt-1 text-[12px] leading-relaxed text-muted">{labels.body}</p>
@@ -70,16 +73,12 @@ function ComponentSpecimen({
             <span className="h-2 w-8 rounded-full bg-subtle" />
           </div>
         </div>
-        <div
-          className="absolute -bottom-1.5 left-10 h-3 w-3 rotate-45"
-          style={{ ...surface, borderRight: `1px solid ${borderColor}`, borderBottom: `1px solid ${borderColor}` }}
-        />
       </div>
     );
   }
   if (component === 'modal') {
     return (
-      <div className="w-[300px] rounded-2xl p-5 sm:w-[340px]" style={base}>
+      <div ref={innerRef} data-specimen="card" className="w-[300px] rounded-2xl p-5 sm:w-[340px]" style={base}>
         <div className="text-[14px] font-semibold">{labels.title}</div>
         <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{labels.body}</p>
         <div className="mt-4 flex justify-end gap-2">
@@ -90,7 +89,7 @@ function ComponentSpecimen({
     );
   }
   return (
-    <div className="flex w-[280px] items-center gap-3 rounded-xl p-3" style={base}>
+    <div ref={innerRef} data-specimen="card" className="flex w-[280px] items-center gap-3 rounded-xl p-3" style={base}>
       <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-subtle-2 text-[12px]">✓</span>
       <div>
         <div className="text-[12.5px] font-semibold">{labels.toastTitle}</div>
@@ -98,6 +97,15 @@ function ComponentSpecimen({
       </div>
     </div>
   );
+}
+
+interface Geo {
+  w: number;
+  h: number;
+  cardRight: number;
+  cardBottom: number;
+  cardLeft: number;
+  cardTop: number;
 }
 
 export function Lab3Elevation() {
@@ -109,20 +117,55 @@ export function Lab3Elevation() {
   const state = useAppState((st) => st);
   const preset = ELEVATION_PRESETS[s.preset];
 
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [geo, setGeo] = useState<Geo>({ w: 0, h: 0, cardRight: 0, cardBottom: 0, cardLeft: 0, cardTop: 0 });
+
   const tokens = elevationScale(s.level, theme, s.preset);
   const shadow = stageShadow(s.level, theme, s.preset, state);
   const surfaceStyle: CSSProperties =
     theme === 'dark'
-      ? {
-          background: `oklch(${l4.step * 2 + 0.18 + s.level * l4.step} 0.006 270)`,
-        }
+      ? { background: `oklch(${0.32 + s.level * l4.step * 0.5} 0.006 270)` }
       : { background: tokens.surfaceBg };
   const rimAlpha = theme === 'dark' ? darkSurface(s.level, preset).rimAlpha * l4.rim * 1.6 : 0;
 
   const extent = useMemo(() => {
     if (tokens.level === 0) return 0;
-    return Math.round(Math.max(...tokens.layers.map((l) => l.y + l.blur * 0.5 + Math.abs(Math.min(0, l.spread)))));
+    return Math.round(Math.max(...tokens.layers.map((l) => l.y + l.blur * 0.45 + Math.abs(Math.min(0, l.spread)))));
   }, [tokens]);
+
+  const measure = useCallback(() => {
+    const stage = stageRef.current;
+    const card = cardRef.current;
+    if (!stage || !card) return;
+    const sr = stage.getBoundingClientRect();
+    const cr = card.getBoundingClientRect();
+    const next: Geo = {
+      w: Math.round(sr.width),
+      h: Math.round(sr.height),
+      cardRight: Math.round(cr.right - sr.left),
+      cardBottom: Math.round(cr.bottom - sr.top),
+      cardLeft: Math.round(cr.left - sr.left),
+      cardTop: Math.round(cr.top - sr.top),
+    };
+    setGeo((prev) =>
+      prev.w === next.w && prev.h === next.h && prev.cardRight === next.cardRight && prev.cardBottom === next.cardBottom && prev.cardLeft === next.cardLeft && prev.cardTop === next.cardTop
+        ? prev
+        : next,
+    );
+  }, []);
+
+  useEffect(() => {
+    measure();
+  }, [measure, s.level, s.component, s.preset, theme, l4.step, l4.rim]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [measure]);
 
   const app = t.labs.l8.app;
   const labels = {
@@ -137,6 +180,11 @@ export function Lab3Elevation() {
     statUnit: `${s.level}`,
   };
 
+  const compact = geo.w > 0 && geo.w < 520;
+  const dimBottom = geo.cardBottom + Math.max(extent, 10);
+  const dimX = geo.w > 0 ? Math.min(geo.cardRight + (compact ? 16 : 46), geo.w - (compact ? 8 : 138)) : 0;
+  const dimMid = Math.round((geo.cardBottom + dimBottom) / 2);
+
   return (
     <LabSection
       id="lab-3"
@@ -146,17 +194,12 @@ export function Lab3Elevation() {
       paragraphs={c.paragraphs}
       takeaway={c.takeaway}
     >
-      <LabFrame title={c.title} onReset={() => setLab('l3', { level: 2, component: 'card', preset: 'apple' })}>
+      <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l3', { level: 2, component: 'card', preset: 'apple' })}>
         <div
-          className="relative flex h-[330px] items-center justify-center overflow-hidden rounded-xl border border-hairline"
-          style={{
-            background:
-              theme === 'dark'
-                ? 'radial-gradient(circle at 50% 35%, oklch(0.22 0.004 270), oklch(0.16 0.004 270))'
-                : 'radial-gradient(circle at 50% 35%, oklch(0.985 0.002 90), oklch(0.94 0.003 90))',
-          }}
+          ref={stageRef}
+          className="lab-stage relative flex h-[300px] items-center justify-center overflow-hidden"
         >
-          <div className="translate-y-[-8px]">
+          <div className="translate-y-[-14px]">
             <ComponentSpecimen
               component={s.component}
               surface={surfaceStyle}
@@ -164,25 +207,58 @@ export function Lab3Elevation() {
               rimAlpha={rimAlpha}
               borderColor={tokens.border}
               labels={labels}
+              innerRef={cardRef}
             />
           </div>
 
-          {/* red elevation badge */}
-          <span className="anno anno-box absolute left-3 top-3">
-            {t.ui.level} {s.level} · {t.presets[s.preset]}
-          </span>
-          {/* shadow extent dimension */}
-          <div className="pointer-events-none absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-1.5" aria-hidden="true">
-            <svg width="14" height="120" viewBox="0 0 14 120">
-              <line x1="7" y1="10" x2="7" y2="110" stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="2 3" />
-              <line x1="2" y1="10" x2="12" y2="10" stroke="var(--sl-red)" strokeWidth="1" />
-              <line x1="2" y1="110" x2="12" y2="110" stroke="var(--sl-red)" strokeWidth="1" />
+          <AnnoLabel className="anno anno-box absolute left-3 top-3">
+            L{s.level} · {t.presets[s.preset]}
+          </AnnoLabel>
+
+          {/* Swiss dimension: from the card's bottom edge to the shadow boundary, with extension lines */}
+          {geo.w > 0 && extent > 0 ? (
+            <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden="true">
+              <DimLine
+                orientation="v"
+                at={dimX}
+                from={geo.cardBottom}
+                to={dimBottom}
+                refFrom="[data-specimen]"
+                extensionLines={[
+                  { from: { x: geo.cardRight, y: geo.cardBottom }, to: { x: dimX + 4, y: geo.cardBottom } },
+                  { from: { x: geo.cardLeft, y: dimBottom }, to: { x: dimX + 4, y: dimBottom } },
+                ]}
+              />
+              <line
+                x1={geo.cardLeft}
+                y1={geo.cardBottom}
+                x2={geo.cardRight}
+                y2={geo.cardBottom}
+                stroke="var(--sl-red)"
+                strokeWidth="1"
+                strokeOpacity="0.8"
+                shapeRendering="crispEdges"
+              />
             </svg>
-            <span className="anno anno-box">{c.extent} {extent}px</span>
-          </div>
+          ) : null}
+
+          {!compact && extent > 0 ? (
+            <AnnoLabel className="anno anno-box absolute" style={{ left: dimX + 10, top: dimMid - 9 }}>
+              {c.extent} {extent}px
+            </AnnoLabel>
+          ) : null}
         </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {compact && extent > 0 ? (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <AnnoLabel>
+              {c.extent} {extent}px
+            </AnnoLabel>
+            <AnnoLabel>y {Math.round(tokens.layers[0]?.y ?? 0)}px · blur {Math.round(tokens.layers[0]?.blur ?? 0)}px</AnnoLabel>
+          </div>
+        ) : null}
+
+        <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="control-panel">
             <Slider label={t.ui.level} value={s.level} min={0} max={5} step={1} onChange={(v) => setLab('l3', { level: Math.round(v) })} format={(v) => `L${v}`} />
             <Segmented<StageComponent>
@@ -192,26 +268,11 @@ export function Lab3Elevation() {
               onChange={(v) => setLab('l3', { component: v })}
             />
             <PresetPicker />
-            <div className="flex flex-wrap gap-1.5">
-              {[0, 1, 2, 3, 4, 5].map((lv) => (
-                <button
-                  key={lv}
-                  type="button"
-                  className="anno-chip"
-                  aria-pressed={s.level === lv}
-                  aria-label={`${t.ui.level} ${lv}`}
-                  onClick={() => setLab('l3', { level: lv })}
-                  style={{ opacity: s.level === lv ? 1 : 0.5 }}
-                >
-                  L{lv}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div>
-            <p className="mb-1.5 text-[12px] font-medium text-muted">{c.badges}</p>
-            <div className="overflow-hidden rounded-xl border border-hairline">
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{c.badges}</p>
+            <div className="overflow-hidden rounded-[10px] border border-hairline">
               {tokens.level === 0 ? (
                 <div className="px-3 py-3 font-mono text-[11px] text-muted">box-shadow: none</div>
               ) : (

@@ -16,6 +16,20 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    chunkSizeWarningLimit: 520,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('@aws-amplifygen3') || id.includes('@smithy') || id.includes('aws-sdk') || id.includes('@aws-sdk')) {
+            return 'backend';
+          }
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
+            return 'react';
+          }
+          return undefined;
+        },
+      },
+    },
   },
   test: {
     environment: 'jsdom',

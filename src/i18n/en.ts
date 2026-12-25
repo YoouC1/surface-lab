@@ -99,6 +99,8 @@ export const en = {
     l1: {
       title: 'Light Source & Shadow Anatomy',
       kicker: 'Lab 01',
+      fig: 'Fig. 01',
+      caption: 'Drag the light orb. The shadow always falls away from it; the contact layer anchors the card, while the ambient layer tells you how high it floats.',
       lede: 'One card, one light. Drag the orb and watch a single shadow split into the two parts your eye actually reads.',
       paragraphs: [
         'A physically plausible drop shadow is not one blur — it is a family. The contact shadow is tight and dark, born where the object meets the surface; it is what anchors the card so it does not look pasted on. The ambient shadow is wide, faint and thrown far from the object; it is what tells you the card is floating.',
@@ -123,6 +125,8 @@ export const en = {
     l2: {
       title: 'Single-Layer vs Multi-Layer Shadows',
       kicker: 'Lab 02',
+      fig: 'Fig. 02',
+      caption: 'Same perceived height, two shadows. Stack four layers whose offset and blur double while their opacity falls away.',
       lede: 'Same perceived height, two very different shadows: a naive one-layer blur beside a four-layer exponential stack.',
       paragraphs: [
         'One big blurred shadow is the default in most design tools, and it shows: the penumbra looks uniformly muddy, the object appears to hover in fog, and nothing gets sharper near the contact point. Real light does not work that way.',
@@ -145,6 +149,8 @@ export const en = {
     l3: {
       title: 'Elevation Scale 0–5',
       kicker: 'Lab 03',
+      fig: 'Fig. 03',
+      caption: 'Six ranks of height. Pick a component, then step it up the scale and read the shadow extent.',
       lede: 'A scale, not a pile of one-offs: six levels applied to the components that actually need them.',
       paragraphs: [
         'Most product surfaces only need six heights. Level 0 is flat — the page. Level 1 is barely lifted: a resting card. By level 3 you are in popover territory, and levels 4 and 5 belong to modals and toasts that interrupt the flow of the page.',
@@ -159,6 +165,8 @@ export const en = {
     l4: {
       title: 'Dark-Mode Depth & Rim Light',
       kicker: 'Lab 04',
+      fig: 'Fig. 04',
+      caption: 'In dark mode, height comes from lightness, a 1px top rim and a quiet hairline — not from black shadow.',
       lede: 'On a dark page a black shadow is almost invisible. Height has to come from light instead.',
       paragraphs: [
         'Take a light-mode card and simply invert its colours and you get a dark card that looks sunken rather than raised. That is because the elevation cue was in the shadow, and the shadow is black on near-black.',
@@ -180,6 +188,8 @@ export const en = {
     l5: {
       title: 'Coloured OKLCH Shadows',
       kicker: 'Lab 05',
+      fig: 'Fig. 05',
+      caption: 'Black is rarely the colour of a shadow. Tint it in OKLCH from the backdrop and watch the surface stay saturated.',
       lede: 'Black is rarely the colour of a shadow. Tint it from the backdrop and the surface stops looking glued on.',
       paragraphs: [
         'A pure black shadow desaturates whatever it lands on, which is why it can look like a smudge on a warm paper or a brand-coloured card. Shadows in the real world carry the hue of the surface they fall across.',
@@ -201,6 +211,8 @@ export const en = {
     l6: {
       title: 'Backdrop Blur & Scrim Readability',
       kicker: 'Lab 06',
+      fig: 'Fig. 06',
+      caption: 'Drag the glass panel. Contrast is measured on the composited colour behind it, not on the glass alone.',
       lede: 'Glass looks best over detail and reads worst over noise. Drag the panel and watch contrast change underneath it.',
       paragraphs: [
         'Backdrop blur is beautiful because it hides detail — and that is also why text on top of it becomes unpredictable. The blur averages whatever is behind the glass, but the text still has to clear a threshold against the composited result.',
@@ -222,6 +234,7 @@ export const en = {
       pass: 'AA pass',
       fail: 'Below AA',
       sampleRegion: 'sampled region',
+      composited: 'Composited colour',
       thresholdNote: 'Large text · AA ≥ 3:1 · Lc 60 is comfortable body text',
       takeaway:
         'Never trust glass with text by eye alone. Raise the scrim until the composited contrast clears AA, and treat backdrop blur as a design ingredient with a measurable cost.',
@@ -229,6 +242,8 @@ export const en = {
     l7: {
       title: 'Glass & Refraction Optics',
       kicker: 'Lab 07',
+      fig: 'Fig. 07',
+      caption: 'Frosted glass blurs the backdrop; liquid glass bends it with an SDF displacement map and chromatic dispersion.',
       lede: 'Frosted glass dims what is behind it. Liquid glass bends it. Both are one wrapper away from each other.',
       paragraphs: [
         'Frosted glass is backdrop blur with a saturation boost and a bright edge: the backdrop turns to fog and the specular border tells your eye there is a surface there. Liquid glass goes one step further and displaces the backdrop, as if the panel were a lens bending the light that passes through it.',
@@ -241,6 +256,9 @@ export const en = {
       grain: 'Grain',
       edge: 'Edge lensing',
       specular: 'Specular highlight',
+      showMap: 'Show displacement map',
+      mapLabel: 'SDF displacement map',
+      mapNote: 'R = x displacement · G = y displacement · B = bevel height',
       fallbackActive: 'SVG backdrop filter is not supported in this browser — showing the frosted fallback.',
       nativeActive: 'SVG refraction filter active — the backdrop is being displaced.',
       lens: 'lens',
@@ -248,8 +266,10 @@ export const en = {
         'Liquid glass is a garnish on top of frosted glass, not a replacement. Ship the frosted layer first, add refraction only where it is supported, and always keep the specular border.',
     },
     l8: {
-      title: 'Unified Component Stage & Export Workbench',
+      title: 'Unified Component Stage',
       kicker: 'Lab 08',
+      fig: 'Fig. 08',
+      caption: 'Everything you set in Labs 1–7, applied to one small app — then packed for production.',
       lede: 'Everything you set in Labs 1–7, applied to one small app — then packed for production.',
       paragraphs: [
         'A scale only proves itself in context. Below, a miniature product UI — sidebar, cards, a command palette, a modal, a toast — runs on the preset, elevation scale, tint, rim light and glass you chose earlier in this essay.',
@@ -298,6 +318,9 @@ export const en = {
     tintBlack: 'pure black',
     glass: 'Glass blur',
     sectionTitle: 'Export Suite',
+    formatNames: { css: 'CSS', tailwind: 'Tailwind v4', tokens: 'DTCG JSON', svg: 'SVG filter', share: 'URL', png: 'PNG' },
+    appendix: 'Appendix',
+    fileLabel: 'Format',
     items: {
       css: {
         title: 'CSS custom properties',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:22:06.931Z",
+  "generatedAt": "2026-12-25T14:58:52.651Z",
   "total": 27,
   "failed": 0,
   "results": [
@@ -74,34 +74,34 @@
       "detail": "{\"urlAfter\":\"/zh/\",\"langAfter\":\"zh-CN\",\"angleBefore\":\"210°\",\"angleAfter\":\"210°\",\"levelBefore\":\"L4\",\"levelAfter\":\"L4\"}"
     },
     {
-      "name": "export \"复制 CSS\" copies non-empty text",
+      "name": "export \"css\" copies non-empty text",
       "ok": true,
-      "detail": "3645 chars"
+      "detail": "复制 CSS: 3645 chars"
     },
     {
-      "name": "export \"复制 Tailwind v4\" copies non-empty text",
+      "name": "export \"tailwind\" copies non-empty text",
       "ok": true,
-      "detail": "3069 chars"
+      "detail": "复制 Tailwind v4: 3069 chars"
     },
     {
-      "name": "export \"复制 JSON\" copies non-empty text",
+      "name": "export \"tokens\" copies non-empty text",
       "ok": true,
-      "detail": "11253 chars"
+      "detail": "复制 JSON: 11253 chars"
     },
     {
-      "name": "export \"复制 SVG 滤镜\" copies non-empty text",
+      "name": "export \"svg\" copies non-empty text",
       "ok": true,
-      "detail": "2310 chars"
+      "detail": "复制 SVG 滤镜: 2310 chars"
     },
     {
-      "name": "export \"复制分享链接\" copies non-empty text",
+      "name": "export \"share\" copies non-empty text",
       "ok": true,
-      "detail": "268 chars"
+      "detail": "复制分享链接: 268 chars"
     },
     {
-      "name": "copied export contains valid-looking output",
+      "name": "all five text exports produced output",
       "ok": true,
-      "detail": ""
+      "detail": "{\"复制 CSS\":3645,\"复制 Tailwind v4\":3069,\"复制 JSON\":11253,\"复制 SVG 滤镜\":2310,\"复制分享链接\":268}"
     },
     {
       "name": "PNG specimen downloads a non-empty image",

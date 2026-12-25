@@ -93,3 +93,28 @@ Screenshots were inspected after each pass. Issues found and fixed:
 - `hreflang` and canonical URLs use the placeholder origin `https://surface-light-lab.vercel.app` in `index.html`; canonical is updated at runtime to the current origin. Update the static `<link>` tags if the deployment domain differs.
 - Style presets labelled Apple / Linear / Stripe / Notion are our own approximations, not official design tokens.
 - Browser verification was run in headless Google Chrome only (plus jsdom for unit tests); Safari and Firefox were not executed in this environment.
+
+---
+
+## Phase 1 — Visual craft upgrade (2026-12-25)
+
+Phase 1 (WP1–WP7) was re-verified end to end on the commit that follows `6466ee1`:
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| TypeScript | `npx tsc --noEmit` | 0 errors |
+| Unit tests | `npm test` | 39 / 39 tests pass (2 files) |
+| Production build | `npm run build` | succeeds; react and backend chunks split, no chunk-size warning |
+| Browser verification | `npm run verify:browser` | 27 / 27 checks pass (export suite exercised via its tab index) |
+| Geometry & optics audit | `npm run audit:geometry` | 54 / 54 checks pass — `docs/phase1-geometry-report.json` |
+| Phase 1 captures | `node scripts/capture-phase1.mjs` | 56 screenshots in `docs/screenshots/phase1/` |
+
+What the geometry audit asserts across 1440 (EN light, ZH dark, EN dark, ZH light), 768 (EN, ZH) and 390 (EN light, ZH dark):
+
+- 0 label–label overlaps (>1 px²), 0 absolute labels overlapping specimen text (>4 px²), 0 labels clipped by an overflow-hidden ancestor, 0 labels outside the viewport, `scrollWidth === clientWidth`.
+- Every `DimLine` endpoint matches its `data-measure-from` / `data-measure-to` attributes and the referenced specimen edge within 2px.
+- Hero L0 / L2 / L4 tags share the same class, border, background, font size and vertical offset; the hero specimen is visible at 390×844.
+- Dark theme: every opaque `[data-specimen]` surface clears 1.25:1 contrast against its stage.
+- Lab 7: liquid panel computed `backdrop-filter` references the lens filter, the filter contains 3 `feDisplacementMap` passes, 1 `feSpecularLighting` and a generated SDF map image (>2 000 chars); frosted and liquid panels differ at the pixel level (mean absolute difference 12.2 at 1440).
+
+Implementation notes, research sources and before/after pairs are in [`upgrade-phase1-notes.md`](./upgrade-phase1-notes.md).

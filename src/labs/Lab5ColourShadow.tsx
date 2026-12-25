@@ -17,9 +17,9 @@ interface BackdropDef {
 
 const BACKDROPS: Record<ShadowBackdrop, BackdropDef> = {
   white: { bg: 'oklch(1 0 0)', card: 'oklch(1 0 0)', text: 'oklch(0.2 0.005 90)', muted: 'oklch(0.5 0.005 90)', border: 'oklch(0.9 0.003 90)', hex: '#ffffff' },
-  paper: { bg: 'oklch(0.955 0.016 86)', card: 'oklch(0.985 0.008 86)', text: 'oklch(0.22 0.01 86)', muted: 'oklch(0.5 0.01 86)', border: 'oklch(0.88 0.012 86)', hex: oklchToHex({ l: 0.955, c: 0.016, h: 86 }) },
+  paper: { bg: 'oklch(0.895 0.016 86)', card: 'oklch(0.985 0.008 86)', text: 'oklch(0.22 0.01 86)', muted: 'oklch(0.5 0.01 86)', border: 'oklch(0.88 0.012 86)', hex: oklchToHex({ l: 0.955, c: 0.016, h: 86 }) },
   brand: { bg: 'oklch(0.55 0.16 265)', card: 'oklch(0.99 0.005 265)', text: 'oklch(0.2 0.01 265)', muted: 'oklch(0.5 0.01 265)', border: 'oklch(0.9 0.01 265)', hex: oklchToHex({ l: 0.55, c: 0.16, h: 265 }) },
-  dark: { bg: 'oklch(0.17 0.012 270)', card: 'oklch(0.245 0.012 270)', text: 'oklch(0.93 0.004 270)', muted: 'oklch(0.68 0.006 270)', border: 'oklch(1 0 0 / 0.1)', hex: oklchToHex({ l: 0.17, c: 0.012, h: 270 }) },
+  dark: { bg: 'oklch(0.17 0.012 270)', card: 'oklch(0.31 0.012 270)', text: 'oklch(0.95 0.004 270)', muted: 'oklch(0.74 0.006 270)', border: 'oklch(1 0 0 / 0.14)', hex: oklchToHex({ l: 0.17, c: 0.012, h: 270 }) },
 };
 
 export function Lab5ColourShadow() {
@@ -76,6 +76,7 @@ export function Lab5ColourShadow() {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-2 p-4">
         <div
+          data-specimen="card"
           className="flex h-[112px] w-[168px] flex-col justify-between rounded-2xl p-3"
           style={{
             background: backdrop.card,
@@ -90,11 +91,7 @@ export function Lab5ColourShadow() {
             <div className="h-1.5 w-12 rounded-full" style={{ background: backdrop.muted, opacity: 0.25 }} />
           </div>
         </div>
-        {kind === 'tint' ? (
-          <span className="anno anno-box">{oklchLabel}</span>
-        ) : (
-          <span className="anno anno-chip">oklch(0.10 0 0)</span>
-        )}
+        <span className="anno anno-box">{kind === 'tint' ? oklchLabel : 'oklch(0.10 0 0)'}</span>
       </div>
     );
   }
@@ -109,16 +106,17 @@ export function Lab5ColourShadow() {
       takeaway={c.takeaway}
     >
       <LabFrame
-        title={c.title}
+        fig={c.fig}
+        caption={c.caption}
         onReset={() => setLab('l5', { hue: 250, chroma: 0.06, derive: true, backdrop: 'paper', tinted: true })}
       >
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="relative overflow-hidden rounded-xl border border-hairline" style={{ background: backdrop.bg }}>
-            <span className="anno anno-box absolute left-3 top-3">{c.pure}</span>
+            <span className="anno anno-box absolute left-3 top-3" data-anno>{c.pure}</span>
             {renderCard('black')}
           </div>
           <div className="relative overflow-hidden rounded-xl border border-hairline" style={{ background: backdrop.bg }}>
-            <span className="anno anno-box absolute left-3 top-3">{s.tinted ? c.okTint : `${c.okTint} · off`}</span>
+            <span className="anno anno-box absolute left-3 top-3" data-anno>{s.tinted ? c.okTint : `${c.okTint} · off`}</span>
             {renderCard('tint')}
           </div>
         </div>

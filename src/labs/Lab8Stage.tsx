@@ -8,12 +8,12 @@ import { LabFrame, LabSection, Segmented, Switch } from '../components/ui';
 
 const SCOPES: Record<'light' | 'dark', CSSProperties> = {
   light: {
-    '--sl-page': 'oklch(0.975 0.002 90)',
+    '--sl-page': 'oklch(0.875 0.003 90)',
     '--sl-paper': 'oklch(1 0 0)',
-    '--sl-subtle': 'oklch(0.955 0.003 90)',
-    '--sl-subtle-2': 'oklch(0.93 0.003 90)',
-    '--sl-hairline': 'oklch(0.9 0.003 90)',
-    '--sl-hairline-strong': 'oklch(0.82 0.003 90)',
+    '--sl-subtle': 'oklch(0.86 0.003 90)',
+    '--sl-subtle-2': 'oklch(0.83 0.003 90)',
+    '--sl-hairline': 'oklch(0.82 0.003 90)',
+    '--sl-hairline-strong': 'oklch(0.76 0.003 90)',
     '--sl-ink': 'oklch(0.2 0.005 90)',
     '--sl-ink-soft': 'oklch(0.34 0.005 90)',
     '--sl-muted': 'oklch(0.5 0.005 90)',
@@ -38,7 +38,7 @@ function elevStyle(level: number, mode: 'light' | 'dark', state: AppState, prese
   const shadow = stageShadow(level, mode, preset, state);
   const p = ELEVATION_PRESETS[preset];
   const dark = darkSurface(level, p);
-  const bg = mode === 'dark' ? `oklch(${(0.2 + level * state.l4.step).toFixed(4)} 0.006 270)` : tokens.surfaceBg;
+  const bg = mode === 'dark' ? `oklch(${(0.24 + level * state.l4.step).toFixed(4)} 0.006 270)` : tokens.surfaceBg;
   const rim = mode === 'dark' ? Math.min(0.65, dark.rimAlpha * state.l4.rim * 1.6) : 0;
   return {
     background: bg,
@@ -88,9 +88,9 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
         {/* app window */}
         <div className="relative flex min-h-[292px] min-w-0 flex-1 overflow-hidden rounded-xl border border-hairline" style={{ background: 'var(--sl-page)' }}>
           {/* decorative colour field so glass has something to blur */}
-          <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full" style={{ background: 'radial-gradient(circle, rgba(124,92,255,0.5), transparent 68%)' }} aria-hidden="true" />
-          <div className="pointer-events-none absolute -bottom-14 right-20 h-44 w-44 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,110,168,0.42), transparent 68%)' }} aria-hidden="true" />
-          <div className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full" style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.34), transparent 68%)' }} aria-hidden="true" />
+          <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full" style={{ background: 'radial-gradient(circle, rgba(124,92,255,0.24), transparent 68%)', filter: 'blur(8px)' }} aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-14 right-20 h-44 w-44 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,110,168,0.2), transparent 68%)', filter: 'blur(8px)' }} aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full" style={{ background: 'radial-gradient(circle, rgba(34,211,238,0.16), transparent 68%)', filter: 'blur(8px)' }} aria-hidden="true" />
 
           <aside className="relative z-10 hidden w-[108px] flex-none flex-col gap-0.5 p-2 sm:flex" style={sidebarStyle}>
             <div className="mb-2 flex items-center gap-1.5 px-1.5 pt-1">
@@ -112,11 +112,11 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
             <div className="text-[15px] font-semibold">{c.heading}</div>
             <div className="mt-0.5 text-[11px] text-muted">{c.subheading}</div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              <div className="rounded-xl p-2.5" style={cardStyle}>
+              <div data-specimen="stage-card" className="rounded-xl p-2.5" style={cardStyle}>
                 <div className="text-[11.5px] font-semibold">{c.cardTitle}</div>
                 <div className="mt-1 text-[10.5px] leading-snug text-muted">{c.cardBody}</div>
               </div>
-              <div className="rounded-xl p-2.5" style={elevStyle(Math.min(5, cardLevel), mode, state, preset)}>
+              <div data-specimen="stage-card" className="rounded-xl p-2.5" style={elevStyle(Math.min(5, cardLevel), mode, state, preset)}>
                 <div className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted">{c.statLabel}</div>
                 <div className="mt-1 flex items-baseline gap-1">
                   <span className="text-[22px] font-semibold leading-none tabular">{state.l3.level}</span>
@@ -133,8 +133,8 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
         {/* overlay tray */}
         <div className="flex flex-none flex-col justify-center gap-2.5 sm:w-[206px]">
           <div className="relative rounded-xl p-2.5" style={paletteStyle}>
-            <span className="anno anno-box absolute -right-2 -top-2.5">L{paletteLevel}</span>
-            <div className="text-[11.5px] font-semibold">{c.paletteTitle}</div>
+            <span className="anno anno-box absolute right-1.5 top-1.5" data-anno>L{paletteLevel}</span>
+            <div className="pr-8 text-[11.5px] font-semibold">{c.paletteTitle}</div>
             <div className="mt-1.5 rounded-md border border-hairline px-2 py-1 text-[10.5px] text-muted" style={{ background: 'var(--sl-subtle)' }}>
               {c.palettePlaceholder}
             </div>
@@ -148,9 +148,9 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
             <div className="mt-1.5 font-mono text-[9px] text-muted">{c.paletteHint}</div>
           </div>
 
-          <div className="relative rounded-2xl p-3" style={modalStyle}>
-            <span className="anno anno-box absolute -right-2 -top-2.5">L{modalLevel}</span>
-            <div className="text-[12px] font-semibold">{c.modalTitle}</div>
+          <div data-specimen="stage-modal" className="relative rounded-2xl p-3" style={modalStyle}>
+            <span className="anno anno-box absolute right-1.5 top-1.5" data-anno>L{modalLevel}</span>
+            <div className="pr-8 text-[12px] font-semibold">{c.modalTitle}</div>
             <div className="mt-1 text-[10.5px] leading-snug text-muted">{c.modalBody}</div>
             <div className="mt-2.5 flex justify-end gap-1.5">
               <span className="rounded-md border border-hairline px-2 py-1 text-[10px] text-muted">{c.modalCancel}</span>
@@ -158,11 +158,11 @@ function MiniApp({ mode, state, t }: { mode: 'light' | 'dark'; state: AppState; 
             </div>
           </div>
 
-          <div className="relative flex items-center gap-2 rounded-xl p-2.5" style={toastStyle}>
-            <span className="anno anno-box absolute -right-2 -top-2.5">L{toastLevel}</span>
+          <div data-specimen="stage-toast" className="relative flex items-center gap-2 rounded-xl p-2.5" style={toastStyle}>
+            <span className="anno anno-box absolute right-1.5 top-1.5" data-anno>L{toastLevel}</span>
             <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full text-[10px]" style={{ background: 'var(--sl-subtle-2)' }}>✓</span>
             <div>
-              <div className="text-[11px] font-semibold">{c.toastTitle}</div>
+              <div className="pr-8 text-[11px] font-semibold">{c.toastTitle}</div>
               <div className="text-[10px] text-muted">{c.toastBody}</div>
             </div>
           </div>
@@ -190,7 +190,7 @@ export function Lab8Stage() {
       paragraphs={c.paragraphs}
       takeaway={c.takeaway}
     >
-      <LabFrame title={c.title} onReset={() => setLab('l8', { mode: 'split', glass: true })}>
+      <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l8', { mode: 'split', glass: true })}>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <Segmented<'split' | 'light' | 'dark'>
             label={c.mode}

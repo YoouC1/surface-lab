@@ -1,8 +1,10 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { setLab, useAppState } from '../core/store';
 import { elevationScale } from '../core/shadow';
 import { round } from '../core/color';
 import { LabFrame, LabSection, Slider, Switch } from '../components/ui';
+import { AnnoLabel, Leader } from '../components/annotations';
 
 const LEVELS = [0, 1, 2, 3, 4, 5];
 
@@ -12,9 +14,51 @@ export function Lab4DarkDepth() {
   const s = useAppState((st) => st.l4);
   const preset = useAppState((st) => st.l3.preset);
 
-  const darkL = (i: number) => round(0.2 + i * s.step, 4);
+  const darkL = (i: number) => round(0.3 + i * s.step, 4);
   const rimAlpha = (i: number) => round(Math.min(0.65, (0.025 + 0.055 * i) * s.rim), 3);
   const hairlineAlpha = (i: number) => round(Math.min(0.28, (0.05 + 0.022 * i) * s.hairline), 3);
+
+  const darkPanelRef = useRef<HTMLDivElement | null>(null);
+  const l5Ref = useRef<HTMLDivElement | null>(null);
+  const labelRef = useRef<HTMLSpanElement | null>(null);
+  const [leader, setLeader] = useState<{ from: { x: number; y: number }; to: { x: number; y: number }; w: number; h: number } | null>(null);
+
+  const measure = useCallback(() => {
+    const panel = darkPanelRef.current;
+    const tile = l5Ref.current;
+    const label = labelRef.current;
+    if (!panel || !tile || !label) return;
+    const pr = panel.getBoundingClientRect();
+    const tr = tile.getBoundingClientRect();
+    const lr = label.getBoundingClientRect();
+    const next = {
+      w: Math.round(pr.width),
+      h: Math.round(pr.height),
+      from: { x: tr.left - pr.left + tr.width / 2, y: tr.top - pr.top },
+      to: { x: lr.left - pr.left + Math.min(22, lr.width / 2), y: lr.bottom - pr.top },
+    };
+    setLeader((prev) =>
+      prev && prev.w === next.w && prev.h === next.h && Math.abs(prev.from.x - next.from.x) < 0.6 && Math.abs(prev.from.y - next.from.y) < 0.6 && Math.abs(prev.to.x - next.to.x) < 0.6 && Math.abs(prev.to.y - next.to.y) < 0.6
+        ? prev
+        : next,
+    );
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+  }, [measure]);
+
+  useEffect(() => {
+    const panel = darkPanelRef.current;
+    if (!panel || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(panel);
+    const t = window.setTimeout(measure, 120);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(t);
+    };
+  }, [measure]);
 
   return (
     <LabSection
@@ -25,10 +69,10 @@ export function Lab4DarkDepth() {
       paragraphs={c.paragraphs}
       takeaway={c.takeaway}
     >
-      <LabFrame title={c.title} onReset={() => setLab('l4', { step: 0.035, rim: 0.5, hairline: 0.5, shadow: true })}>
+      <LabFrame fig={c.fig} caption={c.caption} onReset={() => setLab('l4', { step: 0.035, rim: 0.5, hairline: 0.5, shadow: true })}>
         <div className="grid gap-4 lg:grid-cols-2">
           {/* Light side */}
-          <div className="relative overflow-hidden rounded-xl border border-hairline p-4" style={{ background: 'oklch(0.955 0.003 90)' }}>
+          <div className="relative overflow-hidden rounded-[10px] border border-hairline p-4" style={{ background: 'oklch(0.92 0.003 90)' }}>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.5 0.005 90)' }}>
               {c.lightSide}
             </span>
@@ -46,7 +90,10 @@ export function Lab4DarkDepth() {
                         color: 'oklch(0.2 0.005 90)',
                       }}
                     >
-                      <span className="h-1.5 w-8 rounded-full" style={{ background: 'oklch(0.9 0.003 90)' }} />
+                      <span
+                        className="h-1.5 w-8 rounded-full"
+                        style={{ background: `oklch(0.86 0.003 90 / ${round(0.9 - i * 0.08, 2)})` }}
+                      />
                       <span className="font-mono text-[9px] tabular" style={{ color: 'oklch(0.5 0.005 90)' }}>
                         L{i}
                       </span>
@@ -61,17 +108,14 @@ export function Lab4DarkDepth() {
           </div>
 
           {/* Dark side */}
-          <div className="relative overflow-hidden rounded-xl border border-hairline p-4" style={{ background: 'oklch(0.155 0.004 270)' }}>
+          <div ref={darkPanelRef} className="relative overflow-hidden rounded-[10px] border border-hairline p-4" style={{ background: 'oklch(0.2 0.004 270)' }}>
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.68 0.004 270)' }}>
                 {c.darkSide}
               </span>
-              <span className="anno anno-box" aria-hidden="true">
-                <svg width="20" height="10" viewBox="0 0 20 10">
-                  <path d="M 0 2 L 13 2 M 13 2 L 18 8" fill="none" stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="2 2" />
-                </svg>
-                {c.rimCallout}
-              </span>
+              <AnnoLabel className="anno anno-box" style={{ opacity: 1 }}>
+                <span ref={labelRef}>{c.rimCallout}</span>
+              </AnnoLabel>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {LEVELS.map((i) => {
@@ -80,25 +124,26 @@ export function Lab4DarkDepth() {
                 return (
                   <div key={i} className="flex flex-col items-center gap-1.5">
                     <div
+                      ref={i === 5 ? l5Ref : undefined}
+                      data-specimen="dark-tile"
                       className="relative flex h-[74px] w-full flex-col justify-between rounded-xl p-2"
                       style={{
                         background: `oklch(${darkL(i)} 0.006 270)`,
-                        border: `1px solid oklch(1 0 0 / ${ha + 0.03})`,
+                        border: `1px solid oklch(1 0 0 / ${round(ha + 0.04, 3)})`,
                         boxShadow: s.shadow
-                          ? `inset 0 1px 0 oklch(1 0 0 / ${ra}), 0 ${4 + i * 2}px ${10 + i * 4}px -2px rgb(0 0 0 / ${round(0.45 * (1 - i * 0.1), 2)})`
-                          : `inset 0 1px 0 oklch(1 0 0 / ${ra})`,
+                          ? `inset 0 1px 0 oklch(1 0 0 / ${ra}), inset 0 0 0 1px oklch(1 0 0 / 0.04), 0 ${4 + i * 2}px ${10 + i * 4}px -2px rgb(0 0 0 / ${round(0.5 * (1 - i * 0.1), 2)})`
+                          : `inset 0 1px 0 oklch(1 0 0 / ${ra}), inset 0 0 0 1px oklch(1 0 0 / 0.04)`,
                       }}
                     >
                       <span
                         className="h-1.5 w-8 rounded-full"
-                        style={{ background: `oklch(1 0 0 / ${round(0.16 + i * 0.02, 2)})` }}
+                        style={{ background: `oklch(1 0 0 / ${round(0.22 + i * 0.025, 3)})` }}
                       />
-                      <span className="font-mono text-[9px] tabular" style={{ color: 'oklch(0.74 0.004 270)' }}>
+                      <span className="font-mono text-[9px] tabular" style={{ color: 'oklch(0.86 0.004 270)' }}>
                         L{i}
                       </span>
-                      <span className="anno absolute right-1.5 top-1.5">{darkL(i).toFixed(3)}</span>
                     </div>
-                    <span className="font-mono text-[9.5px] tabular" style={{ color: 'oklch(0.6 0.004 270)' }}>
+                    <span className="font-mono text-[9.5px] tabular" style={{ color: 'oklch(0.68 0.004 270)' }}>
                       {c.surfaceCallout} {darkL(i).toFixed(3)}
                     </span>
                   </div>
@@ -106,10 +151,15 @@ export function Lab4DarkDepth() {
               })}
             </div>
 
+            {leader ? (
+              <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${leader.w} ${leader.h}`} aria-hidden="true">
+                <Leader from={leader.from} to={leader.to} />
+              </svg>
+            ) : null}
           </div>
         </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="control-panel">
             <Slider
               label={c.step}
@@ -125,7 +175,7 @@ export function Lab4DarkDepth() {
             <Switch label={c.shadow} checked={s.shadow} onChange={(v) => setLab('l4', { shadow: v })} />
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-hairline">
+          <div className="overflow-hidden rounded-[10px] border border-hairline">
             <div className="border-b border-hairline bg-subtle px-3 py-2 text-[11px] font-medium text-muted">{c.readoutTitle}</div>
             <div className="grid grid-cols-3 gap-px bg-hairline font-mono text-[10.5px] tabular">
               {LEVELS.map((i) => (

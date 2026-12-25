@@ -3,14 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Surface & Light Lab — a bilingual interactive design-engineering essay on light, shadow, elevation and glass.",
+  "description": "Surface & Light Lab \u2014 a bilingual interactive design-engineering essay on light, shadow, elevation and glass.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify:browser": "node scripts/verify.mjs"
+    "verify:browser": "node scripts/verify.mjs",
+    "audit:geometry": "node scripts/audit-annotations.mjs"
   },
   "dependencies": {
     "@aws-amplifygen3/backend-client-js": "^1.0.0",

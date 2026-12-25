@@ -94,6 +94,15 @@ Everything reflects the **live** lab state:
 
 More captures (full-page, 360 px drawer) are in [`docs/screenshots/`](docs/screenshots/).
 
+## Visual craft (Phase 1)
+
+- Each lab is a **specimen plate** (monograph tray + inner stage) with a figure caption (`Fig. 01 — …`) and a discreet reset, not a dashboard card.
+- Live red marks come from one drafting vocabulary: Swiss dimension lines with extension lines, leaders with target dots, and a single hairline label style that stays in the plate margin.
+- Dark-mode specimens step up to `oklch(0.30 0.004 270)` on a `0.20` stage with a 1px top rim and inner hairline (≥ 1.25:1 contrast, audited).
+- Lab 7 builds a real **SDF lens displacement map** on a canvas (`feImage` → three `feDisplacementMap` passes for chromatic dispersion → blur → `feSpecularLighting`), with a "Show displacement map" switch and the Chromium-only gating + frosted fallback kept intact.
+- Typography: 680px measure, 17px/1.75 prose with `text-wrap: pretty`, `hanging-punctuation`, and CJK `font-feature-settings: "halt"`; code previews wrap instead of clipping.
+- Automated geometry + optics audit: `npm run audit:geometry` (54 checks across 8 viewport/theme/language combos).
+
 ## Tech stack
 
 - **AWS Amplify Gen 3** (`amplify.jsonc`, `aws amplifygen3`, `@aws-amplifygen3/backend-client-js`) — Hosting + Managed Postgres + PostgREST Data API + Row Level Security.
