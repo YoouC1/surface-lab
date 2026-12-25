@@ -1,0 +1,146 @@
+import { useT } from '../i18n';
+import { setLab, useAppState } from '../core/store';
+import { elevationScale } from '../core/shadow';
+import { round } from '../core/color';
+import { LabFrame, LabSection, Slider, Switch } from '../components/ui';
+
+const LEVELS = [0, 1, 2, 3, 4, 5];
+
+export function Lab4DarkDepth() {
+  const { t } = useT();
+  const c = t.labs.l4;
+  const s = useAppState((st) => st.l4);
+  const preset = useAppState((st) => st.l3.preset);
+
+  const darkL = (i: number) => round(0.2 + i * s.step, 4);
+  const rimAlpha = (i: number) => round(Math.min(0.65, (0.025 + 0.055 * i) * s.rim), 3);
+  const hairlineAlpha = (i: number) => round(Math.min(0.28, (0.05 + 0.022 * i) * s.hairline), 3);
+
+  return (
+    <LabSection
+      id="lab-4"
+      kicker={c.kicker}
+      title={c.title}
+      lede={c.lede}
+      paragraphs={c.paragraphs}
+      takeaway={c.takeaway}
+    >
+      <LabFrame title={c.title} onReset={() => setLab('l4', { step: 0.035, rim: 0.5, hairline: 0.5, shadow: true })}>
+        <div className="grid gap-4 lg:grid-cols-2">
+          {/* Light side */}
+          <div className="relative overflow-hidden rounded-xl border border-hairline p-4" style={{ background: 'oklch(0.955 0.003 90)' }}>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.5 0.005 90)' }}>
+              {c.lightSide}
+            </span>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {LEVELS.map((i) => {
+                const tokens = elevationScale(i, 'light', preset);
+                return (
+                  <div key={i} className="flex flex-col items-center gap-1.5">
+                    <div
+                      className="flex h-[74px] w-full flex-col justify-between rounded-xl p-2"
+                      style={{
+                        background: tokens.surfaceBg,
+                        border: `1px solid ${tokens.border}`,
+                        boxShadow: tokens.boxShadow === 'none' ? undefined : tokens.boxShadow,
+                        color: 'oklch(0.2 0.005 90)',
+                      }}
+                    >
+                      <span className="h-1.5 w-8 rounded-full" style={{ background: 'oklch(0.9 0.003 90)' }} />
+                      <span className="font-mono text-[9px] tabular" style={{ color: 'oklch(0.5 0.005 90)' }}>
+                        L{i}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[9.5px] tabular" style={{ color: 'oklch(0.5 0.005 90)' }}>
+                      y {tokens.level === 0 ? 0 : tokens.layers[0]?.y.toFixed(0)}px
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Dark side */}
+          <div className="relative overflow-hidden rounded-xl border border-hairline p-4" style={{ background: 'oklch(0.155 0.004 270)' }}>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.68 0.004 270)' }}>
+              {c.darkSide}
+            </span>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {LEVELS.map((i) => {
+                const ra = rimAlpha(i);
+                const ha = hairlineAlpha(i);
+                return (
+                  <div key={i} className="flex flex-col items-center gap-1.5">
+                    <div
+                      className="relative flex h-[74px] w-full flex-col justify-between rounded-xl p-2"
+                      style={{
+                        background: `oklch(${darkL(i)} 0.006 270)`,
+                        border: `1px solid oklch(1 0 0 / ${ha + 0.03})`,
+                        boxShadow: s.shadow
+                          ? `inset 0 1px 0 oklch(1 0 0 / ${ra}), 0 ${4 + i * 2}px ${10 + i * 4}px -2px rgb(0 0 0 / ${round(0.45 * (1 - i * 0.1), 2)})`
+                          : `inset 0 1px 0 oklch(1 0 0 / ${ra})`,
+                      }}
+                    >
+                      <span
+                        className="h-1.5 w-8 rounded-full"
+                        style={{ background: `oklch(1 0 0 / ${round(0.16 + i * 0.02, 2)})` }}
+                      />
+                      <span className="font-mono text-[9px] tabular" style={{ color: 'oklch(0.74 0.004 270)' }}>
+                        L{i}
+                      </span>
+                      <span className="anno absolute -right-1 -top-2.5 scale-[0.9] origin-bottom-right">{darkL(i).toFixed(3)}</span>
+                    </div>
+                    <span className="font-mono text-[9.5px] tabular" style={{ color: 'oklch(0.6 0.004 270)' }}>
+                      {c.surfaceCallout} {darkL(i).toFixed(3)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* rim light callout */}
+            <div className="pointer-events-none absolute right-4 top-[70px] hidden sm:block" aria-hidden="true">
+              <div className="anno anno-box flex items-center gap-1">
+                <svg width="22" height="12" viewBox="0 0 22 12">
+                  <path d="M 0 2 L 14 2 M 14 2 L 20 8" fill="none" stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="2 2" />
+                </svg>
+                {c.rimCallout}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="control-panel">
+            <Slider
+              label={c.step}
+              value={s.step}
+              min={0.01}
+              max={0.06}
+              step={0.001}
+              onChange={(v) => setLab('l4', { step: v })}
+              format={(v) => `ΔL ${v.toFixed(3)}`}
+            />
+            <Slider label={c.rim} value={s.rim} min={0} max={1} step={0.01} onChange={(v) => setLab('l4', { rim: v })} format={(v) => `${Math.round(v * 100)}%`} />
+            <Slider label={c.hairline} value={s.hairline} min={0} max={1} step={0.01} onChange={(v) => setLab('l4', { hairline: v })} format={(v) => `${Math.round(v * 100)}%`} />
+            <Switch label={c.shadow} checked={s.shadow} onChange={(v) => setLab('l4', { shadow: v })} />
+          </div>
+
+          <div className="overflow-hidden rounded-xl border border-hairline">
+            <div className="border-b border-hairline bg-subtle px-3 py-2 text-[11px] font-medium text-muted">{c.readoutTitle}</div>
+            <div className="grid grid-cols-3 gap-px bg-hairline font-mono text-[10.5px] tabular">
+              {LEVELS.map((i) => (
+                <div key={i} className="bg-paper px-3 py-2">
+                  <div className="anno">L{i}</div>
+                  <div className="mt-1 text-ink">L {darkL(i).toFixed(3)}</div>
+                  <div className="text-muted">rim {Math.round(rimAlpha(i) * 100)}%</div>
+                  <div className="text-muted">line {Math.round(hairlineAlpha(i) * 100)}%</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </LabFrame>
+    </LabSection>
+  );
+}
