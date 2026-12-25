@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { getState, loadState, useAppState } from '../core/store';
 import { decodeState } from '../core/urlState';
+import {
+  buildPresetShareUrl,
+  hydratePresetFromSearch,
+  localePath,
+  readPresetLink,
+} from '../core/presetShare';
 import { useT } from '../i18n';
 import { useToast } from '../components/Toast';
 import { copyText } from '../lib/clipboard';
@@ -14,11 +20,6 @@ import {
   type SurfacePreset,
 } from '../lib/amplifyBackend';
 
-function presetShareUrl(slug: string, lang: 'en' | 'zh'): string {
-  const origin = typeof window !== 'undefined' && window.location ? window.location.origin : '';
-  const path = lang === 'zh' ? '/zh/' : '/';
-  return `${origin}${path}?preset=${encodeURIComponent(slug)}#cloud-gallery`;
-}
 
 function PresetMiniSpecimen({ preset }: { preset: SurfacePreset }) {
   const dark = preset.theme === 'dark';
@@ -87,6 +88,11 @@ export function CloudPresetGallery() {
   const [submitting, setSubmitting] = useState(false);
   const [upvotingId, setUpvotingId] = useState<string | null>(null);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [deepLink, setDeepLink] = useState<
+    | { status: 'loading' | 'loaded'; slug: string; title?: string }
+    | { status: 'missing'; slug: string }
+    | null
+  >(null);
 
   const [title, setTitle] = useState('');
   const [authorName, setAuthorName] = useState('');
@@ -105,24 +111,47 @@ export function CloudPresetGallery() {
     void refresh(sort);
   }, [refresh, sort]);
 
-  // Auto-load ?preset=<slug> deep links if present in URL
+  // Hydrate ?preset=<slug> (or ?recipe=<slug>) deep links from Amplify Gen 3 Postgres.
+  const hydrateFromLocation = useCallback(async (isCancelled: () => boolean) => {
+    const link = readPresetLink(window.location.search);
+    if (link.kind === 'none') {
+      setDeepLink(null);
+      return;
+    }
+    setDeepLink({ status: 'loading', slug: link.kind === 'slug' ? link.slug : link.raw.trim().slice(0, 48) });
+    const result = await hydratePresetFromSearch(window.location.search, getPresetBySlug);
+    if (isCancelled() || result.status === 'none') return;
+    if (result.status === 'loaded') {
+      loadState(decodeState(`?${result.preset.state_query}`));
+      setActiveSlug(result.preset.slug);
+      setDeepLink({ status: 'loaded', slug: result.preset.slug, title: result.preset.title });
+      toast.show(`${c.loadedToast}: ${result.preset.title}`);
+    } else {
+      setDeepLink({ status: 'missing', slug: result.slug });
+    }
+    // The browser resolves #cloud-gallery before React mounts the section, so scroll explicitly.
+    window.requestAnimationFrame(() => {
+      if (isCancelled()) return;
+      const el = document.getElementById('cloud-gallery');
+      if (!el) return;
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  }, [c.loadedToast, toast]);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('preset');
-    if (!slug) return;
     let cancelled = false;
-    void (async () => {
-      const preset = await getPresetBySlug(slug);
-      if (cancelled || !preset) return;
-      loadState(decodeState(`?${preset.state_query}`));
-      setActiveSlug(preset.slug);
-      toast.show(`${c.loadedToast}: ${preset.title}`);
-    })();
+    void hydrateFromLocation(() => cancelled);
+    const onPop = () => {
+      void hydrateFromLocation(() => cancelled);
+    };
+    window.addEventListener('popstate', onPop);
     return () => {
       cancelled = true;
+      window.removeEventListener('popstate', onPop);
     };
-  }, [c.loadedToast, toast]);
+  }, [hydrateFromLocation]);
 
   const handlePublish = async (e: FormEvent) => {
     e.preventDefault();
@@ -152,9 +181,13 @@ export function CloudPresetGallery() {
     const decoded = decodeState(`?${preset.state_query}`);
     loadState(decoded);
     setActiveSlug(preset.slug);
+    setDeepLink({ status: 'loaded', slug: preset.slug, title: preset.title });
     try {
-      const path = lang === 'zh' ? '/zh/' : '/';
-      window.history.replaceState(null, '', `${path}?preset=${encodeURIComponent(preset.slug)}#cloud-gallery`);
+      window.history.replaceState(
+        null,
+        '',
+        `${localePath(lang)}?preset=${encodeURIComponent(preset.slug)}#cloud-gallery`,
+      );
     } catch {
       /* ignore history restrictions */
     }
@@ -162,7 +195,7 @@ export function CloudPresetGallery() {
   };
 
   const handleCopyShare = async (preset: SurfacePreset) => {
-    const ok = await copyText(presetShareUrl(preset.slug, lang));
+    const ok = await copyText(buildPresetShareUrl(preset.slug, lang));
     toast.show(ok ? c.copiedLinkToast : c.copyFailedToast);
   };
 
@@ -202,6 +235,32 @@ export function CloudPresetGallery() {
           {c.title}
         </h2>
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">{c.lede}</p>
+
+        {deepLink ? (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="preset-deeplink-status"
+            data-status={deepLink.status}
+            className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-hairline bg-paper px-4 py-3 text-[13px] text-ink-soft"
+          >
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{
+                background:
+                  deepLink.status === 'missing' ? '#d97706' : deepLink.status === 'loaded' ? '#16a34a' : 'var(--sl-muted, #888)',
+              }}
+              aria-hidden="true"
+            />
+            <span className="min-w-0 break-words">
+              {deepLink.status === 'loading'
+                ? c.deepLinkLoading.replace('{slug}', deepLink.slug)
+                : deepLink.status === 'loaded'
+                  ? c.deepLinkLoaded.replace('{title}', deepLink.title ?? deepLink.slug)
+                  : c.missingPreset.replace('{slug}', deepLink.slug || '—')}
+            </span>
+          </div>
+        ) : null}
 
         {/* Publish form */}
         <form
@@ -360,6 +419,9 @@ export function CloudPresetGallery() {
                       className="btn btn-sm"
                       onClick={() => void handleCopyShare(preset)}
                       title={c.shareBtn}
+                      data-testid="preset-share-btn"
+                      data-share-slug={preset.slug}
+                      aria-label={`${c.shareAria} ${preset.title}`}
                     >
                       {c.shareBtn}
                     </button>

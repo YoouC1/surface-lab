@@ -447,6 +447,10 @@ export const en = {
     loadedToast: 'Loaded recipe',
     copiedLinkToast: 'Share link copied',
     copyFailedToast: 'Could not copy link',
+    shareAria: 'Copy share link for recipe',
+    deepLinkLoading: 'Loading shared recipe #{slug} from Amplify Postgres…',
+    deepLinkLoaded: 'Shared recipe loaded into every lab: {title}',
+    missingPreset: 'Shared recipe #{slug} was not found. It may have been removed — browse the gallery below instead.',
   },
   references: {
     eyebrow: 'References',

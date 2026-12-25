@@ -449,6 +449,10 @@ export const zh: Dict = {
     loadedToast: '已加载配方',
     copiedLinkToast: '分享链接已复制',
     copyFailedToast: '复制链接失败',
+    shareAria: '复制配方分享链接',
+    deepLinkLoading: '正在从 Amplify Postgres 加载分享的配方 #{slug}…',
+    deepLinkLoaded: '已将分享的配方加载到所有实验室：{title}',
+    missingPreset: '没有找到分享的配方 #{slug}，它可能已被移除，可以在下方配方库中浏览其他配方。',
   },
   references: {
     eyebrow: '参考文献',
