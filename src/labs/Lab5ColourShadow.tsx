@@ -70,7 +70,6 @@ export function Lab5ColourShadow() {
   const blackCss = layersToBoxShadow(blackLayers);
   const oklchLabel = s.tinted ? formatOklchLoose({ l: 0.22, c: chroma, h: hue }) : 'oklch(0.10 0 0)';
   const swatch = s.tinted ? oklchToHex({ l: 0.22, c: chroma, h: hue }) : '#1a1a1a';
-  const darkBackdrop = s.backdrop === 'dark';
 
   function renderCard(kind: 'black' | 'tint') {
     const shadowCss = kind === 'black' ? blackCss : tintedCss;
@@ -152,16 +151,16 @@ export function Lab5ColourShadow() {
                 aria-hidden="true"
               />
             </div>
-            <div className="relative h-2.5 w-full overflow-hidden rounded-full" style={{ background: backdrop.bg, border: '1px solid var(--sl-hairline)' }}>
-              <span className="absolute inset-y-0 left-0 w-1/2" style={{ background: darkBackdrop ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.35)' }} />
+            <div
+              className="relative h-2.5 w-full overflow-hidden rounded-full"
+              style={{ background: backdrop.bg, border: '1px solid var(--sl-hairline)' }}
+              aria-hidden="true"
+            >
+              <span className="absolute inset-y-0 left-0 w-1/2" style={{ background: 'rgba(0,0,0,0.4)' }} />
               <span
                 className="absolute inset-y-0 right-0 w-1/2"
-                style={{ background: s.tinted ? swatch : 'rgba(0,0,0,0.35)', opacity: 0.85 }}
+                style={{ background: s.tinted ? swatch : 'rgba(0,0,0,0.4)', opacity: 0.9 }}
               />
-              <span className="anno absolute inset-0 flex items-center justify-between px-2 mix-blend-normal">
-                <span>{c.pure}</span>
-                <span>{c.okTint}</span>
-              </span>
             </div>
             <div className="codeblock">
               <div className="codeblock-head">

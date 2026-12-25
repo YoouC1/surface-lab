@@ -264,7 +264,7 @@ export function renderSpecimenCard(state: AppState, lang: Lang, t: Dict): HTMLCa
     [t.exportRoom.png.tint, oklchToHex({ l: 0.18, c: tinted ? state.l5.chroma : 0, h: state.l5.hue })],
   ];
 
-  let ry = py + 56;
+  let ry = py + 48;
   for (const [label, value] of rows) {
     ctx.fillStyle = pal.muted;
     ctx.font = `500 15px ${mono}`;
@@ -272,20 +272,20 @@ export function renderSpecimenCard(state: AppState, lang: Lang, t: Dict): HTMLCa
     ctx.fillText(label.toUpperCase(), px + 34, ry);
     ctx.fillStyle = pal.ink;
     ctx.font = `500 24px ${fonts}`;
-    ctx.fillText(value, px + 34, ry + 34);
-    ry += 84;
+    ctx.fillText(value, px + 34, ry + 30);
+    ry += 72;
     ctx.strokeStyle = pal.hairline;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(px + 34, ry - 24);
-    ctx.lineTo(px + 436, ry - 24);
+    ctx.moveTo(px + 34, ry - 20);
+    ctx.lineTo(px + 436, ry - 20);
     ctx.stroke();
   }
 
   // Glass swatch at the bottom of the panel
   ctx.save();
-  roundRect(ctx, px + 34, py + 386, 110, 56, 14);
-  const gg = ctx.createLinearGradient(px + 34, py + 386, px + 144, py + 442);
+  roundRect(ctx, px + 34, py + 396, 104, 52, 14);
+  const gg = ctx.createLinearGradient(px + 34, py + 396, px + 138, py + 448);
   gg.addColorStop(0, '#7c5cff');
   gg.addColorStop(0.5, '#ff6ea8');
   gg.addColorStop(1, '#ffc46b');
@@ -293,22 +293,22 @@ export function renderSpecimenCard(state: AppState, lang: Lang, t: Dict): HTMLCa
   ctx.fill();
   ctx.restore();
   ctx.save();
-  roundRect(ctx, px + 34, py + 386, 110, 56, 14);
+  roundRect(ctx, px + 34, py + 396, 104, 52, 14);
   ctx.clip();
   ctx.fillStyle = 'rgba(255,255,255,0.22)';
-  ctx.fillRect(px + 34, py + 386, 110, 56);
+  ctx.fillRect(px + 34, py + 396, 104, 52);
   ctx.restore();
   ctx.strokeStyle = 'rgba(255,255,255,0.55)';
   ctx.lineWidth = 1.5;
-  roundRect(ctx, px + 34, py + 386, 110, 56, 14);
+  roundRect(ctx, px + 34, py + 396, 104, 52, 14);
   ctx.stroke();
 
   ctx.fillStyle = pal.muted;
   ctx.font = `500 15px ${mono}`;
-  ctx.fillText('GLASS', px + 164, py + 410);
+  ctx.fillText('GLASS', px + 158, py + 418);
   ctx.fillStyle = pal.ink;
   ctx.font = `500 20px ${mono}`;
-  ctx.fillText(`blur ${Math.round(state.l7.blur)}px`, px + 164, py + 436);
+  ctx.fillText(`blur ${Math.round(state.l7.blur)}px`, px + 158, py + 444);
 
   // Footer
   ctx.strokeStyle = pal.hairline;

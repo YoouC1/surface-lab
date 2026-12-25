@@ -62,9 +62,17 @@ export function Lab4DarkDepth() {
 
           {/* Dark side */}
           <div className="relative overflow-hidden rounded-xl border border-hairline p-4" style={{ background: 'oklch(0.155 0.004 270)' }}>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.68 0.004 270)' }}>
-              {c.darkSide}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: 'oklch(0.68 0.004 270)' }}>
+                {c.darkSide}
+              </span>
+              <span className="anno anno-box" aria-hidden="true">
+                <svg width="20" height="10" viewBox="0 0 20 10">
+                  <path d="M 0 2 L 13 2 M 13 2 L 18 8" fill="none" stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="2 2" />
+                </svg>
+                {c.rimCallout}
+              </span>
+            </div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {LEVELS.map((i) => {
                 const ra = rimAlpha(i);
@@ -88,7 +96,7 @@ export function Lab4DarkDepth() {
                       <span className="font-mono text-[9px] tabular" style={{ color: 'oklch(0.74 0.004 270)' }}>
                         L{i}
                       </span>
-                      <span className="anno absolute -right-1 -top-2.5 scale-[0.9] origin-bottom-right">{darkL(i).toFixed(3)}</span>
+                      <span className="anno absolute right-1.5 top-1.5">{darkL(i).toFixed(3)}</span>
                     </div>
                     <span className="font-mono text-[9.5px] tabular" style={{ color: 'oklch(0.6 0.004 270)' }}>
                       {c.surfaceCallout} {darkL(i).toFixed(3)}
@@ -98,15 +106,6 @@ export function Lab4DarkDepth() {
               })}
             </div>
 
-            {/* rim light callout */}
-            <div className="pointer-events-none absolute right-4 top-[70px] hidden sm:block" aria-hidden="true">
-              <div className="anno anno-box flex items-center gap-1">
-                <svg width="22" height="12" viewBox="0 0 22 12">
-                  <path d="M 0 2 L 14 2 M 14 2 L 20 8" fill="none" stroke="var(--sl-red)" strokeWidth="1" strokeDasharray="2 2" />
-                </svg>
-                {c.rimCallout}
-              </div>
-            </div>
           </div>
         </div>
 

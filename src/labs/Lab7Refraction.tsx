@@ -127,7 +127,7 @@ export function Lab7Refraction() {
           <GlassPanel variant="liquid" supported={supported} />
         </div>
 
-        <p className="anno anno-box mt-4 whitespace-normal" role="status">
+        <p className="anno anno-box anno-wrap mt-4" role="status">
           {supported ? c.nativeActive : c.fallbackActive}
         </p>
 

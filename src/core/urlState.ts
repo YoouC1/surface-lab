@@ -182,10 +182,14 @@ export function structuredCloneState(state: AppState): AppState {
   };
 }
 
-export function buildShareUrl(state: AppState, base?: string): string {
-  const origin =
-    base ??
-    (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://surface-light-lab.vercel.app');
-  const path = typeof window !== 'undefined' && window.location ? window.location.pathname.replace(/\/zh\/?$/, '/') : '/';
-  return `${origin.replace(/\/$/, '')}${path}?${encodeState(state)}`;
+export function buildShareUrl(state: AppState, origin?: string, lang?: 'en' | 'zh'): string {
+  const orig = (
+    origin ??
+    (typeof window !== 'undefined' && window.location ? window.location.origin : 'https://surface-light-lab.vercel.app')
+  ).replace(/\/$/, '');
+  const inferredLang =
+    lang ??
+    (typeof window !== 'undefined' && window.location && /^\/zh(\/|$)/i.test(window.location.pathname) ? 'zh' : 'en');
+  const path = inferredLang === 'zh' ? '/zh/' : '/';
+  return `${orig}${path}?${encodeState(state)}`;
 }

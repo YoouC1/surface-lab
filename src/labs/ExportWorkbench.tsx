@@ -51,7 +51,10 @@ export function ExportWorkbench() {
   const tailwind = useMemo(() => generateTailwindTheme(state), [state]);
   const tokens = useMemo(() => generateTokensJson(state), [state]);
   const svg = useMemo(() => generateSvgFilter(state), [state]);
-  const shareUrl = useMemo(() => buildShareUrl(state), [state]);
+  const shareUrl = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://surface-light-lab.vercel.app';
+    return buildShareUrl(state, origin, lang);
+  }, [state, lang]);
 
   async function copy(kind: keyof typeof e.toast, text: string) {
     const ok = await copyText(text);

@@ -723,3 +723,23 @@ input[type='range'].range:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Grid children inside specimens must be allowed to shrink below their content width */
+.lab-frame .grid > * {
+  min-width: 0;
+}
+
+.lab-frame .segmented {
+  max-width: 100%;
+}
+
+.field {
+  min-width: 0;
+}
+
+.anno-wrap {
+  white-space: normal;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.5;
+}

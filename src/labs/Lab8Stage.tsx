@@ -205,8 +205,8 @@ export function Lab8Stage() {
           <Switch label={c.glass} checked={s.glass} onChange={(v) => setLab('l8', { glass: v })} />
         </div>
 
-        <div className="grid gap-3" style={{ gridTemplateColumns: showLight && showDark ? undefined : '1fr' }}>
-          <div className={showLight && showDark ? 'grid gap-3 xl:grid-cols-2' : 'grid gap-3'}>
+        <div className="grid gap-6">
+          <div className="grid gap-6">
             {showLight ? (
               <div>
                 <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{c.modeLight}</p>

@@ -243,14 +243,14 @@ export function Lab1Light() {
             <span
               className="anno anno-box absolute"
               style={{
-                left: Math.min(Math.max(arrowEnd.x - 24, 6), w - 128),
-                top: Math.min(Math.max(arrowEnd.y + 8, 6), h - 26),
+                left: Math.min(Math.max(cx + shadow.away.x * (arrowLen + 28) - 30, 6), w - 132),
+                top: Math.min(Math.max(cy + shadow.away.y * (arrowLen + 28) + 6, 6), h - 26),
               }}
             >
               {c.shadowArrow} {Math.round(shadow.shadowAngleDeg)}°
             </span>
             {s.ambient ? (
-              <span className="anno absolute" style={{ left: Math.min(Math.max(cx + shadow.ambient.x - 40, 6), w - 140), top: Math.min(Math.max(cy + shadow.ambient.y + 16, 6), h - 22) }}>
+              <span className="anno absolute" style={{ left: Math.min(Math.max(cx - cardW / 2, 6), w - 140), top: Math.min(Math.max(cy + cardH / 2 + 30, 6), h - 22) }}>
                 {c.ambientTag} {c.offsetLabel} {Math.round(shadow.ambientOffset)}px
               </span>
             ) : null}
@@ -258,8 +258,8 @@ export function Lab1Light() {
               <span
                 className="anno absolute"
                 style={{
-                  left: Math.min(Math.max(cx + shadow.contact.x + 130, 6), w - 140),
-                  top: Math.min(Math.max(cy + shadow.contact.y + 22, 6), h - 22),
+                  left: Math.min(Math.max(cx - cardW / 2, 6), w - 140),
+                  top: Math.min(Math.max(cy + cardH / 2 + 10, 6), h - 22),
                 }}
               >
                 {c.contactTag} {c.offsetLabel} {Math.round(shadow.contactOffset)}px
