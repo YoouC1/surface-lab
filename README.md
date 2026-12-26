@@ -61,7 +61,7 @@ All deployment, schema migration, RLS security lint, and live E2E verification a
 | 4 | **Dark-Mode Depth & Rim Light** | See black shadows vanish on dark surfaces; dial OKLCH lightness steps, 1px top rim light, inner hairline and optional shadow, side by side with light mode. |
 | 5 | **Coloured OKLCH Shadows** | Compare pure black vs OKLCH-tinted shadows across white, warm paper, brand-tinted and dark backdrops; derive hue from the backdrop. |
 | 6 | **Backdrop Blur & Scrim Readability** | Drag a glass panel over stripes, checker, gradient or a procedurally drawn photo scene; live WCAG 2.x and APCA Lc readouts on the sampled composited colour. |
-| 7 | **Glass & Refraction Optics** | Frosted Glass vs Liquid Glass (SVG `feTurbulence` → `feDisplacementMap` → `feGaussianBlur`), with refraction scale, edge lensing, specular border, grain and a runtime-checked fallback. |
+| 7 | **Glass & Refraction Optics** | Frosted Glass vs Liquid Glass built on a real canvas-generated SDF lens displacement map (`feImage` → three-pass RGB chromatic dispersion `feDisplacementMap` → blur → `feSpecularLighting`), with a "Show displacement map" switch, specular border, grain, and runtime-checked frosted fallback. |
 | 8 | **Unified Component Stage** | A miniature app — sidebar, cards, command palette, modal, toast — in Light and Dark, running on your preset, elevation scale, tint, rim light and glass settings. |
 | 9 | **Cloud Surface Preset Gallery** | Publish your tuned 8-lab recipe to AWS Amplify Gen 3 Managed Postgres, browse by Newest or Most Upvoted, upvote via RLS column grants, load into all labs, or share `?preset=<slug>` links. |
 
@@ -114,7 +114,7 @@ More captures (full-page, 360 px drawer) are in [`docs/screenshots/`](docs/scree
 - **AWS Amplify Gen 3** (`amplify.jsonc`, `aws amplifygen3`, `@aws-amplifygen3/backend-client-js`) — Hosting + Managed Postgres + PostgREST Data API + Row Level Security.
 - **Vite 7** + **React 19** + **TypeScript (strict)** — `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`.
 - **Tailwind CSS v4** via `@tailwindcss/vite`, CSS-first tokens (`@theme inline`) on top of OKLCH custom properties.
-- **Vitest** + jsdom + Testing Library for unit tests (39 passing tests).
+- **Vitest** + jsdom + Testing Library for unit tests (58 passing tests).
 - **playwright-core** driving headless Google Chrome for end-to-end verification against both local builds and the live Amplify URL.
 
 ### Project layout
@@ -138,7 +138,7 @@ docs/          aws-amplify-proof/, VERIFICATION.md, verification-report.json, sc
 ```bash
 npm install
 npm run dev                                     # Vite dev server (graceful local fallback)
-npx tsc --noEmit && npm test                    # Type check + 39 unit tests
+npx tsc --noEmit && npm test                    # Type check + 58 unit tests
 npm run build                                   # Production bundle -> dist/
 aws amplifygen3 deploy --region ap-southeast-2  # Deploy web + Postgres migrations
 ```
@@ -173,7 +173,7 @@ Routes: English at `/`, Chinese at `/zh/` (also accepts `/zh`). SPA fallback is 
 npm install
 npm run dev              # 本地开发
 npx tsc --noEmit         # 严格 TypeScript 检查
-npm test                 # 39 个单元测试
+npm test                 # 58 个单元测试
 npm run build            # 构建 dist/
 ```
 

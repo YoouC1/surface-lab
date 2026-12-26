@@ -1,11 +1,29 @@
 # AWS Amplify Gen 3 Deployment & Live Verification Proof
-Captured: 2026-12-25 (UTC+8, Asia/Shanghai)
+Updated: 2026-12-26 14:12 (UTC+8, Asia/Shanghai)
 App Name: surface-lab
 Region: ap-southeast-2 (Sydney)
 Live Public URL: https://preview-p7ul--surface-lab.amplify.app
-Console Monitor URL: https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/surface-lab/deployments/preview/anoiqhrhh7
-Deployment ID: anoiqhrhh7
+Active Deployment ID: 6ezglwcb7o (Phase 3 — SUCCEEDED 2026-12-26 01:05 UTC+8)
+Active Console Monitor URL: https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/surface-lab/deployments/preview/6ezglwcb7o
 Environment: preview (AUTO_ROUTE_TO_LATEST)
+
+## Active Deployment Verification (6ezglwcb7o — 2026-12-26)
+- Status: SUCCEEDED (2026-12-26 01:05 UTC+8)
+- Includes: Phase 1 (visual craft + SDF lens refraction), Phase 2 (one-click Before/After contrasts in all 8 labs, frame-timing probe, SDF SVG export), and Phase 3 (cloud preset ?preset=<slug> / ?recipe=<slug> deep-link hydration from Managed Postgres with locale-preserving copy & graceful fallback).
+- Live HTTP 200 check (2026-12-26 14:12 UTC+8):
+  - GET https://preview-p7ul--surface-lab.amplify.app/ -> HTTP/2 200 (CloudFront, content-length: 2722)
+  - GET https://preview-p7ul--surface-lab.amplify.app/zh/ -> HTTP/2 200 (CloudFront, content-length: 2722)
+- Automated verification gates (commit 9c7e26b + docs/canonical polish):
+  - npx tsc --noEmit: 0 errors
+  - vitest run: 58/58 unit tests passed
+  - vite build: succeeded
+
+---
+
+## Initial Deployment History (anoiqhrhh7 — 2026-12-25)
+Captured: 2026-12-25 (UTC+8, Asia/Shanghai)
+Initial Console Monitor URL: https://ap-southeast-2.console.aws.amazon.com/amplifygen3/apps/surface-lab/deployments/preview/anoiqhrhh7
+Initial Deployment ID: anoiqhrhh7
 
 ## 1. AWS Caller Identity (aws sts get-caller-identity)
 {
